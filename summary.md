@@ -1,16 +1,17 @@
 # (주)플로우 — 진행 요약
 
-> 기준일: 2026-11-02 18:40 KST · 발송대상: woonjjang@textconsulting.io, woonjjang@ictact.kr  
+> 기준일: 2026-11-27 18:40 KST · 발송대상: woonjjang@ictact.kr  
 > 출처: `archivej/flow/work-log.md`  
 > 사이트: https://flow-brand.tcgc.uk  
 > 발송: **수동** (agent 자동 발송 없음)
 
 ## 한눈에 보기
 
-완료 6 · 진행 0 · 예정 1
+완료 7 · 진행 0 · 예정 1
 
 ## (주)플로우 브랜드 사이트 (flow-brand.tcgc.uk)
 
+- **완료**: 구글 검색엔진(Google Search Console)에 사이트 등록·검증을 마치고 검색어 확인 설정을 추가했습니다 — 검색 노출 점검이 자동으로 진행됩니다 (11-27)
 - **완료**: 공식 사이트 배포 완료 — `flow-brand.tcgc.uk`에서 바로 열람 가능
 - **완료**: 메인 화면을 **서비스 현황**으로 개편 — 회사 서비스의 현재 상태를 한눈에 볼 수 있게 정리
 - **완료**: 서비스 구성 정보 반영 — 관리 화면과 DB를 별도로 운영하는 현재 구조를 안내에 포함
