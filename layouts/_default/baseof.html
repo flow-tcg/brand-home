@@ -1,155 +1,58 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html>
+  {{ $documentsPage := site.GetPage "/documents" }}
+  {{ $isEnglish := eq .Site.Language.Lang "en" }}
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>{{ block "title" . }}{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}" />
     <link rel="canonical" href="{{ .Permalink }}">
-    <meta name="robots" content="index, follow" />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      :root {
-        --ink: #000;
-        --muted: #333;
-        --line: #000;
-        --paper: #fff;
-        --accent: #000;
-        --blue: #000;
-        --green: #000;
-      }
-      body {
-        font-family: Georgia, 'Times New Roman', serif;
-        line-height: 1.55;
-        color: var(--ink);
-        background: var(--paper);
-        max-width: none;
-        margin: 0 auto;
-        padding: 1.5rem clamp(1.25rem, 4vw, 4rem);
-      }
-      a {
-        color: var(--ink);
-        text-decoration: none;
-        border-bottom: 1px solid var(--line);
-        transition: border-color 0.2s;
-      }
-      a:hover {
-        border-color: var(--ink);
-      }
-      nav {
-        max-width: 1200px;
-        margin: 0 auto 8rem;
-        padding-bottom: 1.25rem;
-        border-bottom: 1px solid var(--line);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-      }
-      nav a {
-        border-bottom: 0;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        transition: opacity 0.2s;
-      }
-      nav a:first-child { color: var(--ink); font-size: 1rem; }
-      nav a:nth-child(2), nav a:nth-child(3) { color: var(--ink); }
-      nav a:hover {
-        opacity: 1;
-      }
-      h1 {
-        font-size: clamp(3.5rem, 10vw, 8.5rem);
-        font-weight: 400;
-        margin-bottom: 1rem;
-        line-height: 0.95;
-        letter-spacing: -0.06em;
-        color: var(--ink);
-      }
-      h2 {
-        font-size: 1.5rem;
-        font-weight: 600;
-        margin-top: 2rem;
-        margin-bottom: 1rem;
-        color: var(--ink);
-        text-decoration: underline;
-        text-decoration-color: var(--ink);
-        text-decoration-thickness: 0.12em;
-        text-underline-offset: 0.12em;
-      }
-      p {
-        margin-bottom: 1rem;
-        color: var(--muted);
-      }
-      ul {
-        list-style: none;
-        padding: 0;
-      }
-      li {
-        margin-bottom: 0.5rem;
-        padding: 0.5rem 0;
-        border-bottom: 1px solid var(--line);
-      }
-      pre {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 4px;
-        padding: 1rem;
-        overflow-x: auto;
-        font-size: 0.9rem;
-        color: var(--ink);
-      }
-      code {
-        font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
-      }
-      footer {
-        max-width: 1200px;
-        margin: 10rem auto 0;
-        padding-top: 1rem;
-        border-top: 1px solid var(--line);
-        font-size: 0.8rem;
-        color: var(--muted);
-      }
-      ::selection { color: #fff; background: #000; }
-      main { max-width: 1200px; margin: 0 auto; }
-      @media (max-width: 640px) {
-        body { padding: 1.25rem 1rem; text-align: center; }
-        nav {
-          margin-bottom: 5.5rem;
-          padding-bottom: 1rem;
-          justify-content: center;
-        }
-        nav a { font-size: 0.9rem; }
-        nav a:last-child { display: none; }
-        h1 {
-          font-size: clamp(4.25rem, 22vw, 7rem);
-          line-height: 0.9;
-          margin-bottom: 1.5rem;
-        }
-        h2 { font-size: 2rem; margin-top: 3rem; }
-        p, li { font-size: 1.15rem; }
-        p { margin-bottom: 1.5rem; }
-        ul { text-align: left; }
-        pre { text-align: left; font-size: 1rem; }
-        footer { margin-top: 7rem; }
-      }
-    </style>
+    {{- if hugo.IsMultilingual }}
+    {{- range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+    {{- end }}
+    {{- $defaultLang := hugo.Sites.Default.Language.Lang -}}
+    {{- $xd := . -}}
+    {{- range .AllTranslations }}{{ if eq .Language.Lang $defaultLang }}{{ $xd = . }}{{ end }}{{ end }}
+    <link rel="alternate" hreflang="x-default" href="{{ $xd.Permalink }}">
+    {{- end }}
+    {{ hugo.Generator }}
+    {{- $robots := "index, follow" -}}
+    {{- if not hugo.IsProduction -}}
+      {{- $robots = "noindex, nofollow" -}}
+    {{- end -}}
+    {{- if eq .Layout "search" -}}
+      {{- $robots = "noindex, nofollow" -}}
+    {{- end -}}
+    {{- with .Params.robots -}}
+      {{- $robots = . -}}
+    {{- end -}}
+    <meta name="robots" content="{{ $robots }}" />
+    {{- template "_internal/google_analytics.html" . -}}
+    {{- template "_internal/opengraph.html" . -}}
+    {{- template "_internal/twitter_cards.html" . -}}
+    {{- template "_internal/schema.html" . -}}
+    {{- partial "json-ld" . -}}
+    {{- partial "google-fonts" .Site.Params -}}
+    {{- block "headCss" . }}{{ end -}}
+    {{- /* 1. 먼저 템플릿으로 실행하여 동적 변수 주입 */ -}}
+    {{- $styles := resources.Get "style.css" | resources.ExecuteAsTemplate "style.tmp.css" . -}}
+    {{- /* 2. PostCSS 및 Minify 적용 (PostProcess는 제거하거나 맨 마지막에) */ -}}
+    {{- $styles = $styles | postCSS (dict "inlineImports" true) | minify -}}
+    {{- /* 3. 결과물 출력 */ -}}
+    <link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
+    {{- $js := resources.Get "index.js" | js.Build (dict "targetPath" "assets/index.js") -}}
+    {{- if hugo.IsProduction }}{{ $js = $js | minify }}{{ end -}}
+    <script src="{{ $js.RelPermalink }}" defer></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   </head>
   <body>
-    <nav>
-      <a href="/">홈</a>
-      <a href="/services-dashboard/">서비스</a>
-      <a href="/about/">소개</a>
-    </nav>
-    {{ block "main" . }}{{ end }}
-    <footer>
-      <p>&copy; 2026 (주)플로우</p>
-    </footer>
+    {{- block "header" . }}{{- end }}
+    <div class="facwa-layout-divider" aria-hidden="true"></div>
+    {{- block "main" . }}{{- end }}
+    <div class="facwa-layout-divider" aria-hidden="true"></div>
+    {{- block "footer" . }}{{- end }}
+    {{- block "footerJs" . }}{{ end -}}
   </body>
 </html>
