@@ -19,7 +19,7 @@
 - `tcg-seoul/stevej/flow/eflow-docu/`: eflow 문서 통합 관리
 - `tcg-seoul/stevej/flow/eflow-android-app/`: eflow Android 앱 개발
 - `tcg-seoul/stevej/flow/eflow-java-api/`: eflow Java API 개발
-- `tcg-seoul/stevej/flow-office/`: 회사 운영 시스템
+- `ax-samcheock-office/flow/flow-office/`: 회사 운영 시스템
 
 ### dev 폴더 내 (/Users/woonjjang/dev/)
 - `eflow-API/`: Java API 후보 프로젝트 (SmartTpAdmin, Servers)
@@ -52,3 +52,8 @@
 2. 구체적인 CSS 속성값 (색상, 폰트, 간격 등) 명시
 3. 레이아웃 구조를 명확하게 설명
 4. 디자인 전문 에이전트(ms) 활용 검토
+
+## 작업 시작 규칙 (2026-12-14 woonjjang)
+
+- **최신 commit 맞추기**: 작업을 시작할 때 `git fetch origin` 후 원격 최신 상태로 맞춘다 (`git pull` — 충돌·분기 시 작업하지 말고 소유자 보고). 구버전 위에서 작업하지 않는다.
+- **최신 open 이슈 확인·보고**: 최근 열린 이슈를 확인해 보고한다 — `gh issue list -R <repo> --state open --limit 10`. 관련 이슈가 있으면 그 이슈 단위로 작업한다.
