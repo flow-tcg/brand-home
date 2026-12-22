@@ -2,7 +2,7 @@
 
 (주)플로우의 브랜드 홈페이지. Hugo 기반 정적 사이트로, 회사 소개·서비스 현황·시스템 구조·Android 앱 다운로드를 제공한다.
 
-- **라이브**: https://flow-brand.tcgc.uk (Cloudflare Pages 프로젝트 `flow`)
+- **라이브**: https://e-flow.co.kr (Cloudflare Pages 프로젝트 `flow`)
 - **GitHub**: https://github.com/flow-tcg/brand-home
 - **디자인**: jydh(facwa 스타일) 벤치마크 — 모노크롬(#111) + 헤어라인(rgba(0,0,0,.12)) + 화이트 서피스 + 다크 푸터, Noto Sans KR
 
