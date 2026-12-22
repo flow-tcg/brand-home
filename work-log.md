@@ -2,6 +2,10 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-22 — GSC e-flow.co.kr 등록 완료 및 flow-brand 속성 삭제 (#4)
+
+- 기존 GSC 계정(plans/gsc)에 `https://e-flow.co.kr/` 속성 추가 → META 검증 완료(siteOwner) → sitemap.xml 제출(errors 0). 기존 `https://flow-brand.tcgc.uk/` 속성 삭제 — e-flow.co.kr 단일 통일. 절차는 AGENTS.md "GSC 운영" 절에 기록.
+
 ## 2026-12-22 — about 페이지 내용을 회사소개서 기반으로 전면 교체 (#4)
 
 - 소유자 지시로 `content/about.md`를 비우고 회사소개서(`flow-context/docs/회사소개서/회사소개서_국문.md` V2.0) 기반으로 교체: **회사 정체성**(슬로건·개요 표·사업 도메인), **FLOW History**(2019–2025 연혁 2개 표), **제품 라인업**(SPM GIS·SLU·SLU Panel·Pipe Guard FT-500·TP GUARD), **기술 키워드**(기술 스택·시스템 네트워크·보유 인증).
