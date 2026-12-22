@@ -1,6 +1,7 @@
 ---
 title: "Android 앱 다운로드"
-description: "(주)플로우 Android 앱을 내려받을 수 있습니다."
+description: "열수송관 TP 측정을 위한 (주)플로우 EFLOW SmartTP Android 앱(1.1.4, APK) 다운로드 및 설치 안내입니다."
+keywords: ["SmartTP", "EFLOW", "Android 앱", "APK 다운로드", "BLE", "FBL", "열수송관 TP 측정", "누수감시 앱"]
 date: 2026-10-16
 layout: "android"
 type: "page"

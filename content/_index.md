@@ -1,11 +1,12 @@
 ---
 title: "(주)플로우"
-description: "다양한 형태의 서비스를 운영하는 회사입니다."
+description: "열수송관 누수감시 시스템 전문 기업 (주)플로우 — SPM GIS, SLU, Pipe Guard, TP GUARD 및 EFLOW 서비스 소개."
+keywords: ["(주)플로우", "㈜플로우", "열수송관", "열수송관 누수감시 시스템", "열배관 누수감시", "무선열배관감시장치", "지역난방", "SPM GIS", "SLU", "SLU Panel", "Pipe Guard", "FT-500", "TP GUARD", "EFLOW", "KCMVP"]
 ---
 
 # (주)플로우
 
-다양한 형태의 서비스를 운영하는 회사입니다.
+열수송관 누수감시 시스템 전문 기업 (주)플로우입니다.
 
 ## 서비스
 

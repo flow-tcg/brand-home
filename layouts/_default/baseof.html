@@ -4,11 +4,136 @@
     <meta charset="utf-8">
     <meta name="google-site-verification" content="jGcdOT07rvhqsi_WGBcM4TapGl2LkPWbNBA3lQEfqtE" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {{- $siteBase := strings.TrimRight "/" .Site.BaseURL -}}
+    {{- $pageTitle := cond .IsHome (printf "%s — 열수송관 누수감시 시스템 전문 기업" .Site.Title) (printf "%s | %s" .Title .Site.Title) -}}
+    {{- $pageDesc := .Description | default (cond (not (eq .Summary "")) (.Summary | plainify | truncate 160) .Site.Params.description) -}}
+    {{- $pageKeywords := .Params.keywords | default .Site.Params.keywords -}}
+    {{- $canonicalURL := .Permalink -}}
+    {{- $logoURL := printf "%s/images/flow-logo.png" $siteBase -}}
+    {{- $ogImageURL := printf "%s/images/og-image.png" $siteBase -}}
     <title>{{ block "title" . }}{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}</title>
-    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}" />
-    <link rel="canonical" href="{{ .Permalink }}">
-    <meta name="robots" content="index, follow" />
+    <meta name="description" content="{{ $pageDesc }}" />
+    <meta name="keywords" content="{{ delimit $pageKeywords ", " }}" />
+    <link rel="canonical" href="{{ $canonicalURL }}" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#ffffff" />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+    <meta property="og:site_name" content="{{ .Site.Title }}" />
+    <meta property="og:title" content="{{ $pageTitle }}" />
+    <meta property="og:description" content="{{ $pageDesc }}" />
+    <meta property="og:url" content="{{ $canonicalURL }}" />
+    <meta property="og:image" content="{{ $ogImageURL }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="(주)플로우 — 열수송관 누수감시 시스템" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ $pageTitle }}" />
+    <meta name="twitter:description" content="{{ $pageDesc }}" />
+    <meta name="twitter:image" content="{{ $ogImageURL }}" />
+
+    <!-- AEO / SEO Structured Data (JSON-LD) -->
+    {{- $org := dict
+      "@type" "Organization"
+      "@id" (printf "%s/#organization" $siteBase)
+      "name" "(주)플로우"
+      "alternateName" (slice "㈜플로우" "Flow Co., Ltd." "FLOW")
+      "url" (printf "%s/" $siteBase)
+      "logo" (dict "@type" "ImageObject" "url" $logoURL "width" 633 "height" 183)
+      "image" $ogImageURL
+      "description" .Site.Params.description
+      "slogan" "기술을 선도하는 기업"
+      "foundingDate" "2019-06-17"
+      "email" .Site.Params.contactEmail
+      "telephone" .Site.Params.phone
+      "faxNumber" .Site.Params.fax
+      "address" (dict
+        "@type" "PostalAddress"
+        "streetAddress" .Site.Params.address
+        "addressLocality" "안양시"
+        "addressRegion" "경기도"
+        "addressCountry" "KR"
+      )
+      "founder" (dict "@type" "Person" "name" "한경수" "jobTitle" "대표이사")
+      "areaServed" (dict "@type" "Country" "name" "대한민국")
+      "knowsAbout" (slice
+        "열수송관"
+        "열수송관 누수감시 시스템"
+        "열배관 누수감시"
+        "무선열배관감시장치"
+        "지역난방"
+        "SPM GIS"
+        "SLU"
+        "SLU Panel"
+        "Pipe Guard"
+        "FT-500"
+        "TP GUARD"
+        "OpenGIS"
+        "LTE"
+        "BLE"
+        "KCMVP"
+      )
+      "hasCredential" (slice
+        "KCMVP"
+        "ISO9001"
+        "ISO14001"
+        "MAIN-BIZ"
+        "PMS Level 3"
+        "기술평가 T3"
+        "KC 인증"
+        "SKT 모뎀 인증"
+      )
+      "hasOfferCatalog" (dict
+        "@type" "OfferCatalog"
+        "name" "열수송관 누수감시 시스템 제품 라인업"
+        "itemListElement" (slice
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "SPM GIS" "alternateName" "Smart Pipeline Monitoring GIS" "description" "OpenGIS 기반 열수송관 누수감시 서버 — 컬러코드 주제도, 시설물·점검/보수 이력, 루프 추이 조회, 미전송 알람, 반응형 웹"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "SLU" "alternateName" "Smart Leakdetect Unit" "description" "LTE(SKT)·BLE 기반 장수명 무선 열수송관 누수 측정장치 — 기존 WLU 호환, 750g 경량, MAGNETIC 탈부착, SURGE Protector 내장"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "SLU Panel" "description" "SUS304 1종·IP55 지주형 침수방어·조립형 분리 보수 무선측정장치 판넬 — 단결정 태양전지 10~20W, 발주사 CI 레이저 각인"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "Pipe Guard" "alternateName" "FT-500" "description" "470g 초경량 휴대용 현장측정장치 — 대화면 TFT COLOR LCD, Type-C 충전, 1회 충전 약 300회 측정"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "TP GUARD" "alternateName" "Test Point Panel Cover" "description" "디자인특허(30-1277427) Test Point 패널 커버 — 한국지역난방공사 인증승인, 주물·SUS TP 시설물 및 보행자 보호"))
+        )
+      )
+      "sameAs" (slice "https://github.com/flow-tcg/brand-home")
+    -}}
+    {{- $website := dict
+      "@type" "WebSite"
+      "@id" (printf "%s/#website" $siteBase)
+      "url" (printf "%s/" $siteBase)
+      "name" .Site.Title
+      "description" .Site.Params.description
+      "inLanguage" "ko-KR"
+      "publisher" (dict "@id" (printf "%s/#organization" $siteBase))
+    -}}
+    {{- $webpage := dict
+      "@type" "WebPage"
+      "@id" (printf "%s#webpage" $canonicalURL)
+      "url" $canonicalURL
+      "name" $pageTitle
+      "description" $pageDesc
+      "inLanguage" "ko-KR"
+      "isPartOf" (dict "@id" (printf "%s/#website" $siteBase))
+      "about" (dict "@id" (printf "%s/#organization" $siteBase))
+      "keywords" (delimit $pageKeywords ", ")
+    -}}
+    {{- $graph := slice $org $website $webpage -}}
+    {{- if not .IsHome -}}
+      {{- $breadcrumb := dict
+        "@type" "BreadcrumbList"
+        "@id" (printf "%s#breadcrumb" $canonicalURL)
+        "itemListElement" (slice
+          (dict "@type" "ListItem" "position" 1 "name" .Site.Title "item" (printf "%s/" $siteBase))
+          (dict "@type" "ListItem" "position" 2 "name" .Title "item" $canonicalURL)
+        )
+      -}}
+      {{- $graph = $graph | append $breadcrumb -}}
+    {{- end -}}
+    {{- $jsonld := dict "@context" "https://schema.org" "@graph" $graph -}}
+    <script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -108,25 +233,17 @@
       .brand-mark {
         display: inline-flex;
         align-items: center;
-        gap: 0.6rem;
         border: 0;
-        color: var(--ink);
-        font-size: 1.5rem;
-        font-weight: 900;
-        letter-spacing: -0.04em;
         line-height: 1;
+        flex-shrink: 0;
       }
-      .brand-mark::before {
-        content: '';
-        width: 1.1rem;
-        height: 1.1rem;
-        display: inline-block;
-        background: var(--ink);
-        border-radius: 50% 50% 50% 0;
-        transform: rotate(-45deg);
+      .brand-logo {
+        display: block;
+        width: auto;
+        height: 26px;
       }
       .brand-mark:hover {
-        color: var(--ink);
+        opacity: 0.82;
       }
       .site-nav-links {
         display: flex;
@@ -428,12 +545,8 @@
         grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
         padding: 80px 0 64px;
       }
-      .footer-brand .brand-mark {
-        color: var(--surface);
-        font-size: 1.5rem;
-      }
-      .footer-brand .brand-mark::before {
-        background: var(--surface);
+      .footer-brand .brand-logo {
+        height: 28px;
       }
       .footer-prompt {
         margin: 1.5rem 0 0;
@@ -534,7 +647,7 @@
           min-height: 0;
           padding: 0.75rem 0 0;
         }
-        .brand-mark { font-size: 1.25rem; }
+        .brand-logo { height: 22px; }
         .header-cta {
           margin-left: auto;
           padding: 0.5rem 0.95rem;
@@ -608,7 +721,9 @@
         <span>현장과 운영을 잇는 기술</span>
       </div>
       <nav class="site-nav" aria-label="주요 메뉴">
-        <a class="brand-mark" href="/">(주)플로우</a>
+        <a class="brand-mark" href="/" aria-label="(주)플로우">
+          <img src="/images/flow-logo.png" alt="(주)플로우" class="brand-logo" width="633" height="183">
+        </a>
         <div class="site-nav-links">
           <a href="/">홈</a>
           <a href="/about/">소개</a>
@@ -621,7 +736,9 @@
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div class="footer-brand">
-          <a class="brand-mark" href="/">(주)플로우</a>
+          <a class="brand-mark" href="/" aria-label="(주)플로우">
+            <img src="/images/flow-logo-white.png" alt="(주)플로우" class="brand-logo" width="633" height="183">
+          </a>
           <p class="footer-prompt">좋은 기술은<br><em>흐름을 바꿉니다.</em></p>
           <p>현장의 데이터와 사람의 일을 연결하는 서비스를 만듭니다.</p>
         </div>

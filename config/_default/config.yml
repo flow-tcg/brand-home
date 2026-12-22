@@ -1,6 +1,6 @@
 title: (주)플로우
-baseURL: https://flow-brand.tcgc.uk
-description: "(주)플로우는 다양한 형태의 서비스를 운영하는 회사입니다."
+baseURL: https://e-flow.co.kr
+description: "(주)플로우는 열수송관 누수감시 시스템(SPM GIS, SLU, Pipe Guard, TP GUARD)을 개발·생산·납품·설치·A/S 원스톱으로 제공하는 전문 기업입니다."
 
 locale: ko-kr
 defaultContentLanguage: ko
@@ -41,4 +41,26 @@ languages:
 
 params:
   author: (주)플로우
-  description: "(주)플로우는 다양한 형태의 서비스를 운영하는 회사입니다."
+  description: "(주)플로우는 열수송관 누수감시 시스템(SPM GIS, SLU, Pipe Guard, TP GUARD)을 개발·생산·납품·설치·A/S 원스톱으로 제공하는 전문 기업입니다."
+  contactEmail: "flow001@e-flow.co.kr"
+  phone: "031-8068-5055"
+  fax: "031-8068-5056"
+  address: "경기도 안양시 만안구 시민대로 6 비02호"
+  keywords:
+    - "(주)플로우"
+    - "㈜플로우"
+    - "열수송관"
+    - "열수송관 누수감시 시스템"
+    - "열배관 누수감시"
+    - "무선열배관감시장치"
+    - "지역난방"
+    - "SPM GIS"
+    - "SLU"
+    - "Smart Leakdetect Unit"
+    - "Pipe Guard"
+    - "FT-500"
+    - "TP GUARD"
+    - "OpenGIS"
+    - "LTE"
+    - "BLE"
+    - "KCMVP"

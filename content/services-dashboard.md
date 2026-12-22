@@ -1,6 +1,7 @@
 ---
 title: "(주)플로우 서비스 현황"
-description: "(주)플로우의 전체 서비스 위계와 현재 상태를 한눈에 확인할 수 있는 대시보드입니다."
+description: "(주)플로우의 공식 홈페이지, EFLOW 관리자 시스템, 모바일 앱, Cloudflare Workers·D1 및 레거시 API 서비스 운영 현황 대시보드입니다."
+keywords: ["(주)플로우 서비스 현황", "운영 시스템", "EFLOW", "Cloudflare Workers", "D1", "brand-home"]
 date: 2026-08-22
 layout: "services-dashboard"
 type: "page"
