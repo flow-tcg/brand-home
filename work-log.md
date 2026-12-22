@@ -2,6 +2,10 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-22 — summary.md 갱신 (e-flow.co.kr 통일·GSC·미해결 반영)
+
+- `summary.md` 기준일을 2026-12-22로 갱신: 사이트 주소 e-flow.co.kr 통일, 완료 11건(디자인 개편·QA·소개 개편·GSC 등록 등)과 미해결 2건(404 가드 #3, HTTP/HTTPS 혼선 재점검) 반영.
+
 ## 2026-12-22 — GSC e-flow.co.kr 등록 완료 및 flow-brand 속성 삭제 (#4)
 
 - 기존 GSC 계정(plans/gsc)에 `https://e-flow.co.kr/` 속성 추가 → META 검증 완료(siteOwner) → sitemap.xml 제출(errors 0). 기존 `https://flow-brand.tcgc.uk/` 속성 삭제 — e-flow.co.kr 단일 통일. 절차는 AGENTS.md "GSC 운영" 절에 기록.
