@@ -2,6 +2,10 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-22 — Markdown for Agents 앱 레벨 구현 (#8)
+
+- 존 기능(Pro+ 유료) 대신 앱 레벨로 콘텐츠 협상 구현(tcg 실증 방식 적용): Hugo MARKDOWN 출력 포맷으로 전 페이지 index.md 생성(7개) + `static/_worker.js`(Pages Advanced Mode)가 `Accept: text/markdown` 요청에 `text/markdown; charset=utf-8` + `Vary: Accept` 반환, HTML 기본 유지.
+
 ## 2026-12-22 — Link Response Headers 추가 (#7)
 
 - `static/_headers`에 홈(`/`) Link 헤더 4종 추가: `api-catalog`(→ /.well-known/api-catalog) · `service-desc`/`service-doc`(→ /llms.txt) · `describedby`(→ /about/).

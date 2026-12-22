@@ -64,3 +64,18 @@ params:
     - "LTE"
     - "BLE"
     - "KCMVP"
+
+# Markdown for Agents — Accept: text/markdown 콘텐츠 협상용 마크다운 출력 (#8)
+outputFormats:
+  MARKDOWN:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home: [HTML, MARKDOWN]
+  page: [HTML, MARKDOWN]
+  section: [HTML, MARKDOWN]
+  taxonomy: [HTML, MARKDOWN]
+  term: [HTML, MARKDOWN]
