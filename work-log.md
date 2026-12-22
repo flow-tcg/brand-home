@@ -2,6 +2,16 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-22 — jydh 디자인 벤치마킹 기반 디자인 전면 개선 + 반응형 보강
+
+- 소유자 지시로 jydh(`text-consulting-group/jydh`, facwa 스타일) 디자인을 벤치마킹해 brand-home 전체 디자인을 개선 ([issue #2](https://github.com/flow-tcg/brand-home/issues/2)).
+- 디자인 토큰 교체: 모노크롬(#111/#555/#777), 헤어라인 구분선(rgba(0,0,0,.12)), 8px 라운드, 화이트 서피스, 다크(#111) 푸터 — 기존 Blue Note(파랑/주황 그라데이션) 테마 폐기.
+- `layouts/_default/baseof.html` 전면 교체: 헤더(화이트+헤어라인, pill 메뉴), 본문 타이포·콘텐츠 페이지 스타일, jydh `facwa-footer`형 푸터(브랜드+3열 네비+하단 바).
+- `layouts/_default/index.html` 재스타일: 라이트 히어로(헤어라인 원형 아트), 헤어라인 섹션 구분, 화이트 카드(jydh hover: border+shadow+lift), 모노크롬 머신 리스트·플로우·컨택트.
+- 페이지 로컬 스타일 정리: about/android/services-dashboard의 구 테마(다크/2px 블랙) `<style>` 제거하고 baseof 새 시스템으로 통일.
+- 반응형 보강: 헤더 모바일 2줄 구성(브랜드+CTA / 가로 스크롤 메뉴), 푸터 900px 2열→640px 1열 폴백, 본문 이미지 max-width·테이블 가로 스크롤·다운로드 버튼 폭 등 body 영역 동기화.
+- 검증: `rm -rf public && hugo --minify` EXIT 0 (12페이지, 경고 0건).
+
 ## 2026-12-22 — `cf` CLI로 `flow@textconsulting.io` 계정 Pages 배포
 
 - `hugo --cleanDestinationDir --minify`로 클린 빌드 수행(산출물 12개 파일, `flow-android.apk` 6.6MB 포함).
