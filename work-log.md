@@ -2,6 +2,12 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-22 — 404 전용 페이지 추가 및 Cloudflare Pages 404 가드 적용 (#3)
+
+- 미존재 경로(`/nonexistent-xyz/`)가 HTTP 200(홈 폴백)을 반환하던 문제 해결을 위해 `layouts/404.html` 추가(기존 모노크롬 헤더·푸터·문서 카드 스타일 적용, 홈/소개/Android 이동 링크 제공).
+- `rm -rf public && hugo --cleanDestinationDir --minify` 클린 빌드 EXIT 0 및 `public/404.html` 생성 확인.
+- `cf` CLI로 Pages(`flow`, `https://e-flow.co.kr`) 배포 후 라이브 음수 경로(`/nonexistent-xyz/` → 404) 및 실존 경로(`/`, `/about/`, `/android/` → 200) 검증 완료.
+
 ## 2026-12-22 — summary.md 갱신 (e-flow.co.kr 통일·GSC·미해결 반영)
 
 - `summary.md` 기준일을 2026-12-22로 갱신: 사이트 주소 e-flow.co.kr 통일, 완료 11건(디자인 개편·QA·소개 개편·GSC 등록 등)과 미해결 2건(404 가드 #3, HTTP/HTTPS 혼선 재점검) 반영.
