@@ -71,6 +71,7 @@
         border-bottom: 1px solid var(--line);
       }
       .site-header-top {
+        position: relative;
         max-width: var(--container);
         margin: 0 auto;
         display: flex;
@@ -78,11 +79,18 @@
         justify-content: space-between;
         padding: 0.5rem 0;
         color: var(--subtle);
-        border-bottom: 1px solid var(--line);
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
+      }
+      .site-header-top::after {
+        content: '';
+        position: absolute;
+        left: calc(50% - 50vw);
+        width: 100vw;
+        bottom: 0;
+        border-bottom: 1px solid var(--line);
       }
       .site-nav {
         max-width: var(--container);
@@ -600,9 +608,9 @@
       <nav class="site-nav" aria-label="주요 메뉴">
         <a class="brand-mark" href="/">(주)플로우</a>
         <div class="site-nav-links">
-          <a href="/#machine">Machine</a>
-          <a href="/android/">Android</a>
+          <a href="/">홈</a>
           <a href="/about/">소개</a>
+          <a href="/android/">어플리케이션</a>
         </div>
         <a class="header-cta" href="/about/">플로우 알아보기 <span>↗</span></a>
       </nav>
