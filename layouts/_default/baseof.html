@@ -51,6 +51,7 @@
         max-width: none;
         margin: 0 auto;
         padding: 0 var(--page-gutter);
+        overflow-x: clip;
       }
       a {
         color: var(--ink);
@@ -63,7 +64,6 @@
 
       /* ---------- Header (jydh style: white surface + hairline) ---------- */
       .site-header {
-        width: 100vw;
         max-width: none;
         margin: 0 calc(var(--page-gutter) * -1);
         padding: 0 var(--page-gutter);
@@ -404,10 +404,9 @@
 
       /* ---------- Footer (jydh facwa-footer style) ---------- */
       .site-footer {
-        width: 100vw;
         max-width: none;
         margin: 5rem calc(var(--page-gutter) * -1) 0;
-        padding: 0;
+        padding: 0 var(--page-gutter);
         background: var(--footer);
         color: var(--footer-text);
       }
@@ -417,7 +416,7 @@
         display: grid;
         gap: 4rem;
         grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
-        padding: 80px var(--page-gutter) 64px;
+        padding: 80px 0 64px;
       }
       .footer-brand .brand-mark {
         color: var(--surface);
@@ -481,7 +480,7 @@
         justify-content: space-between;
         gap: 1.5rem;
         border-top: 1px solid var(--footer-divider);
-        padding: 1.75rem var(--page-gutter) 2rem;
+        padding: 1.75rem 0 2rem;
       }
       .footer-bottom p, .footer-bottom a {
         margin: 0;
@@ -608,7 +607,7 @@
         <a class="header-cta" href="/about/">플로우 알아보기 <span>↗</span></a>
       </nav>
     </header>
-    {{ block "main" . }}{{ end }}
+    <main>{{ block "main" . }}{{ end }}</main>
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div class="footer-brand">
