@@ -2,6 +2,17 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-22 — 디자인 QA·메뉴 조정·README·flow-brand.tcgc.uk 재배포·e-flow.co.kr 도메인 연결
+
+- gstack `/qa`로 디자인 QA: **컨테이너 정렬 불일치**(본문 무제한 vs 헤더·푸터 1170 캡) 수정 — `<main>` 래핑 + 풀블리드 섹션 100vw 트릭 + 푸터 패딩 정리. 머신 리스트 상세 4rem 열 갇힘·`+/−` 마커 행 래핑 수정 ([issue #2](https://github.com/flow-tcg/brand-home/issues/2)).
+- 헤더 상단 선 좌우 100% 적용, 메뉴를 **홈 / 소개 / 어플리케이션**으로 조정.
+- **README.md 최초 작성** — 페이지 구성·기술 스택·로컬 빌드·배포 절차·운영 규칙.
+- **CF direct upload 배포**: Pages 프로젝트 `flow`(flow-1cg.pages.dev = flow-brand.tcgc.uk)에 애셋 업로드 API(JWT upload-token → /pages/assets/upload) + `cf pages deployments create flow --manifest`로 production 배포(`910bbb7b`).
+  - **장애·복구**: 첫 업로드에서 `base64: true` 플래그 누락으로 base64 문자열이 그대로 저장돼 라이브가 깨짐 → 플래그 추가 재업로드. 그래도 index.html은 첫 업로드(오염) 해시에 영구 바인딩돼 갱신 무시됨 → `theme-color` 메타 추가로 전 페이지 해시 갱신 후 정상화. **교훈: direct upload 시 `base64: true` 필수, 동일 키 재업로드는 덮어쓰지 않음.**
+- **e-flow.co.kr 도메인 연결**: `cf pages domains create flow --name e-flow.co.kr` 완료 — 검증 대기(`CNAME record not set`). DNS(네임서버 chin/ashton.ns.cloudflare.com)가 **다른 Cloudflare 계정**에 있어 이 계정에서 레코드 추가 불가 — 해당 계정 존에 `CNAME e-flow.co.kr → flow-1cg.pages.dev` 설정 필요.
+- 임시 배포용 API 토큰(`brand-home-deploy-temp-20261222`, 1시간 만료)은 배포 후 삭제.
+- 검증: `rm -rf public && hugo --cleanDestinationDir --minify` EXIT 0 (13파일), 라이브 `flow-brand.tcgc.uk`에서 제목 `연결을 설계합니다`·`어플리케이션` 메뉴·신규 CSS 확인.
+
 ## 2026-12-22 — jydh 디자인 벤치마킹 기반 디자인 전면 개선 + 반응형 보강
 
 - 소유자 지시로 jydh(`text-consulting-group/jydh`, facwa 스타일) 디자인을 벤치마킹해 brand-home 전체 디자인을 개선 ([issue #2](https://github.com/flow-tcg/brand-home/issues/2)).
