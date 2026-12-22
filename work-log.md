@@ -2,6 +2,11 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-22 — robots.txt AI 크롤러 규칙 + Content Signals 추가 (#5)
+
+- AI 검색봇 6·학습봇 7·사용자트리거 6(총 19종) User-agent 그룹 전부 Allow로 명시, Sitemap 지시어 포함 — 라이브 반영 및 isitagentready 스캔 `robotsTxtAiRules: pass` 확인.
+- Content Signals 추가: `Content-Signal: ai-train=yes, search=yes, ai-input=yes` (`User-agent: *` 그룹 — 공개 브랜드 사이트 전면 허용 정책).
+
 ## 2026-12-22 — 404 전용 페이지 추가 및 Cloudflare Pages 404 가드 적용 (#3)
 
 - 미존재 경로(`/nonexistent-xyz/`)가 HTTP 200(홈 폴백)을 반환하던 문제 해결을 위해 `layouts/404.html` 추가(기존 모노크롬 헤더·푸터·문서 카드 스타일 적용, 홈/소개/Android 이동 링크 제공).

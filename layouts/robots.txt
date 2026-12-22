@@ -1,4 +1,5 @@
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
 # AI search crawlers — pages used in AI answers (allow: 공개 브랜드 사이트, GEO·AI 노출 정책)
