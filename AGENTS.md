@@ -57,3 +57,11 @@
 
 - **최신 commit 맞추기**: 작업을 시작할 때 `git fetch origin` 후 원격 최신 상태로 맞춘다 (`git pull` — 충돌·분기 시 작업하지 말고 소유자 보고). 구버전 위에서 작업하지 않는다.
 - **최신 open 이슈 확인·보고**: 최근 열린 이슈를 확인해 보고한다 — `gh issue list -R <repo> --state open --limit 10`. 관련 이슈가 있으면 그 이슈 단위로 작업한다.
+
+## GSC(Google Search Console) 운영 (2026-12-22 woonjjang)
+
+- **속성 = `https://e-flow.co.kr/` 단일** (URL-prefix, siteOwner, 소유자 woonjjang@textconsulting.io). **기존 `https://flow-brand.tcgc.uk/` 속성은 삭제 완료** — 도메인은 e-flow.co.kr로 통일(2026-12-22).
+- **도구**: `plans/gsc/gsc_tool.py` (`sites`/`add`/`sitemap`/`keywords`/`sync`) — OAuth `plans/gsc/token.json` 사용. Site Verification API 절차·주의사항은 메모리 `MEMORY-gsc-verification-ops.md` 참조.
+- **검증 방식 = META**: `layouts/_default/baseof.html` `<head>`에 `google-site-verification` 메타 삽입 → 빌드·push(다른 CF 계정 git 파이프라인 자동 배포) → `POST siteVerification/v1/webResource?verificationMethod=META` insert. 현재 메타(`jGcdOT07…`)가 baseof에 유지돼 있어야 검증이 유지된다 — **삭제 금지**.
+- **sitemap**: `https://e-flow.co.kr/sitemap.xml` 제출 완료(errors 0). baseURL(`config/_default/config.yml`)이 e-flow.co.kr 기준으로 유지되어야 sitemap URL이 일치한다.
+- **주의**: sitemap·searchAnalytics는 검증 직후 수십 초 403(권한 전파) — 대기 후 재시도. `sc-domain:tcgc.uk`는 tcgc.uk 전체 속성이므로 brand-home 작업에서 건드리지 않는다.
