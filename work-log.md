@@ -12,6 +12,7 @@
 - **e-flow.co.kr 도메인 연결**: `cf pages domains create flow --name e-flow.co.kr` 완료 — 검증 대기(`CNAME record not set`). DNS(네임서버 chin/ashton.ns.cloudflare.com)가 **다른 Cloudflare 계정**에 있어 이 계정에서 레코드 추가 불가 — 해당 계정 존에 `CNAME e-flow.co.kr → flow-1cg.pages.dev` 설정 필요.
 - 임시 배포용 API 토큰(`brand-home-deploy-temp-20261222`, 1시간 만료)은 배포 후 삭제.
 - 검증: `rm -rf public && hugo --cleanDestinationDir --minify` EXIT 0 (13파일), 라이브 `flow-brand.tcgc.uk`에서 제목 `연결을 설계합니다`·`어플리케이션` 메뉴·신규 CSS 확인.
+- **최종 대조**: 라이브 `flow-brand.tcgc.uk` ↔ `2444736d.flow-3rx.pages.dev` 정규화 비교 — generator meta·theme-color·CSS minifier 공백·CF 이메일 난독화 4가지만 차이(전부 비가시), **화면 디자인 동일**. `e-flow.co.kr`도 동일 디자인 서빙(200). 미존재 경로 404 가드 부재(200 반환)는 미해결로 이슈 #2에 기록.
 
 ## 2026-12-22 — jydh 디자인 벤치마킹 기반 디자인 전면 개선 + 반응형 보강
 
