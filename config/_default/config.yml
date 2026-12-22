@@ -28,9 +28,15 @@ languages:
         - name: 서비스 현황
           pageRef: /services-dashboard
           weight: 1
+        - name: 시스템 구조
+          pageRef: /system-structure
+          weight: 2
+        - name: Android
+          pageRef: /android
+          weight: 3
         - name: 소개
           pageRef: /about
-          weight: 2
+          weight: 4
 
 params:
   author: (주)플로우

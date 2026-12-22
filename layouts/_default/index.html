@@ -1,6 +1,190 @@
-{{ define "title" }}서비스 현황 | {{ .Site.Title }}{{ end }}
+{{ define "title" }}{{ .Site.Title }} — 연결을 설계합니다{{ end }}
 
 {{ define "main" }}
-<meta http-equiv="refresh" content="0; url={{ "services-dashboard/" | relURL }}">
-<p>서비스 현황으로 이동합니다. <a href="{{ "services-dashboard/" | relURL }}">바로가기</a></p>
+<div class="home-page">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero-kicker"><span class="status-dot"></span> FLOW / 2026</div>
+    <h1 id="home-title">복잡한 현장을<br><em>명확한 흐름</em>으로.</h1>
+    <div class="hero-bottom">
+      <p class="hero-lede">(주)플로우는 현장의 데이터와 사람의 일을 연결하는 서비스를 만듭니다.</p>
+      <a class="arrow-link" href="#machine">Machine 보기 <span>↘</span></a>
+    </div>
+  </section>
+
+  <section class="home-intro" aria-label="플로우 소개">
+    <p class="section-label">01 / WHAT WE DO</p>
+    <div class="intro-grid">
+      <h2>현장에서 시작해,<br>운영의 언어로 답합니다.</h2>
+      <p>측정하고, 기록하고, 판단하는 모든 순간을 하나의 흐름으로 연결합니다. 웹과 모바일, 백엔드 시스템을 함께 설계해 실제로 작동하는 서비스를 운영합니다.</p>
+    </div>
+  </section>
+
+  <section class="home-services" aria-labelledby="services-title">
+    <div class="section-heading">
+      <p class="section-label">02 / OUR SERVICES</p>
+      <h2 id="services-title">우리가 운영하는 것들</h2>
+    </div>
+    <div class="service-grid">
+      <a class="service-card service-card-main" href="#machine">
+        <span class="card-index">01</span>
+        <span class="card-icon">↗</span>
+        <h3>운영 시스템</h3>
+        <p>서비스 현황과 관리 데이터를 한눈에 보는 운영의 중심.</p>
+        <span class="card-link">Machine에서 보기 <b>→</b></span>
+      </a>
+      <a class="service-card" href="{{ "android/" | relURL }}">
+        <span class="card-index">02</span>
+        <span class="card-icon">⌁</span>
+        <h3>모바일 서비스</h3>
+        <p>현장의 측정과 기록을 더 가까운 도구로.</p>
+        <span class="card-link">Android 앱 <b>→</b></span>
+      </a>
+      <a class="service-card" href="{{ "system-structure/" | relURL }}">
+        <span class="card-index">03</span>
+        <span class="card-icon">◎</span>
+        <h3>데이터 &amp; API</h3>
+        <p>안정적인 시스템 구조와 확장 가능한 데이터 흐름.</p>
+        <span class="card-link">구조 살펴보기 <b>→</b></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="machine" class="home-machine" aria-labelledby="machine-title">
+    <div class="machine-heading">
+      <div>
+        <p class="section-label">MACHINE / OPERATING MAP</p>
+        <h2 id="machine-title">지금 플로우가<br><em>움직이는 방식</em></h2>
+      </div>
+      <p>대시보드의 정보를 운영 단위로 다시 묶었습니다. 각 영역을 눌러 현재 서비스의 역할과 상태를 확인할 수 있습니다.</p>
+    </div>
+    <div class="machine-list">
+      <details open>
+        <summary><span class="machine-no">01</span><strong>웹 서비스</strong><span class="machine-status live">운영 중</span></summary>
+        <div class="machine-detail"><p>공식 홈페이지와 운영 시스템이 사용자와 관리자의 접점을 만듭니다.</p><a href="https://flow.tcgc.uk" target="_blank" rel="noopener noreferrer">운영 시스템 열기 ↗</a></div>
+      </details>
+      <details>
+        <summary><span class="machine-no">02</span><strong>모바일 서비스</strong><span class="machine-status progress">개발 중</span></summary>
+        <div class="machine-detail"><p>Android와 iOS 앱이 현장의 측정과 기록을 가까이에서 지원합니다.</p><a href="{{ "android/" | relURL }}">Android 앱 보기 →</a></div>
+      </details>
+      <details>
+        <summary><span class="machine-no">03</span><strong>백엔드 &amp; API</strong><span class="machine-status live">운영 중</span></summary>
+        <div class="machine-detail"><p>관리 화면, API, D1 데이터베이스가 서비스의 흐름을 안정적으로 이어줍니다.</p><a href="{{ "system-structure/" | relURL }}">시스템 구조 보기 →</a></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="home-flow" aria-label="서비스 구조">
+    <div>
+      <p class="section-label">03 / THE FLOW</p>
+      <h2>측정에서<br><em>판단까지.</em></h2>
+    </div>
+    <div class="flow-line" aria-label="데이터 흐름">
+      <div><span>01</span><strong>현장</strong><small>측정 · 수집</small></div>
+      <i></i>
+      <div><span>02</span><strong>연결</strong><small>전송 · 저장</small></div>
+      <i></i>
+      <div><span>03</span><strong>운영</strong><small>분석 · 판단</small></div>
+    </div>
+  </section>
+
+  <section class="home-contact">
+    <p class="section-label">04 / KEEP IN TOUCH</p>
+    <div class="contact-row">
+      <h2>함께 더 나은 흐름을<br>만들어 보세요.</h2>
+      <a class="contact-button" href="{{ "about/" | relURL }}">플로우 알아보기 <span>↗</span></a>
+    </div>
+  </section>
+</div>
+
+<style>
+  .home-page { --home-ink: #10233f; --home-blue: #2457ff; --home-orange: #ff855c; --home-pale: #e9eeff; --home-paper: #f7f6f1; }
+  body { background: var(--home-paper); color: var(--home-ink); }
+  .home-page h1, .home-page h2, .home-page h3, .home-page p { color: var(--home-ink); }
+  .home-page em { color: var(--home-blue); font-style: normal; }
+  .home-page a { color: inherit; }
+  .home-hero { position: relative; overflow: hidden; min-height: min(72vh, 760px); display: flex; flex-direction: column; justify-content: space-between; margin: 0 calc(clamp(1.25rem, 4vw, 4rem) * -1); padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 8vw, 8rem) clamp(4rem, 9vw, 8rem); background: linear-gradient(118deg, #111a35 0%, #1e1743 48%, #74305a 78%, #f47755 130%); color: #fff; }
+  .hero-kicker, .section-label, .card-index { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .hero-kicker { position: relative; z-index: 1; display: flex; align-items: center; gap: .6rem; color: rgba(255,255,255,.75); }
+  .status-dot { width: .55rem; height: .55rem; background: #ffb28f; border-radius: 50%; box-shadow: 0 0 0 .3rem rgba(255,178,143,.18); }
+  .hero-art { position: absolute; right: -8vw; top: -8vw; width: min(58vw, 680px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.17); border-radius: 50%; transform: rotate(18deg); background: repeating-linear-gradient(90deg, transparent 0 48px, rgba(255,255,255,.08) 49px 50px), repeating-linear-gradient(0deg, transparent 0 48px, rgba(255,255,255,.08) 49px 50px); }
+  .hero-art::before, .hero-art::after { content: ''; position: absolute; inset: 16%; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; }
+  .hero-art::after { inset: 36%; background: radial-gradient(circle, #ff9b6a 0%, #ef597e 25%, rgba(89,53,129,.2) 68%, transparent 70%); border: 0; filter: blur(1px); }
+  .hero-art span { position: absolute; z-index: 1; width: .7rem; height: .7rem; border-radius: 50%; background: #fff; box-shadow: 0 0 1rem #ff9670; }
+  .hero-art span:nth-child(1) { left: 23%; top: 18%; }
+  .hero-art span:nth-child(2) { right: 20%; top: 45%; background: #ffb28f; }
+  .hero-art span:nth-child(3) { left: 40%; bottom: 13%; }
+  .home-hero h1 { position: relative; z-index: 1; max-width: 960px; margin: 3rem 0; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: clamp(3.7rem, 10vw, 9.5rem); font-weight: 800; line-height: .92; letter-spacing: -.085em; }
+  .home-hero h1 em { color: #ffac84; }
+  .hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .hero-lede { position: relative; z-index: 1; max-width: 27rem; margin: 0; color: rgba(255,255,255,.82) !important; font-size: clamp(1rem, 1.8vw, 1.35rem); line-height: 1.45; }
+  .arrow-link, .card-link { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 800; border: 0; }
+  .arrow-link { position: relative; z-index: 1; white-space: nowrap; padding: .85rem 1rem; border: 1px solid #ffac84; border-radius: 999px; color: #fff !important; }
+  .arrow-link span { color: #ffac84; font-size: 1.25rem; margin-left: .4rem; }
+  .home-intro, .home-services, .home-flow, .home-contact { padding: clamp(4rem, 9vw, 8rem) 0; border-top: 1px solid rgba(16,35,63,.2); }
+  .home-machine { padding: clamp(4rem, 9vw, 8rem) 0; border-top: 1px solid rgba(16,35,63,.2); scroll-margin-top: 2rem; }
+  .machine-heading { display: grid; grid-template-columns: 1fr .75fr; gap: 3rem; align-items: end; margin-bottom: 3rem; }
+  .machine-heading > p { max-width: 25rem; margin: 0; line-height: 1.7; }
+  .machine-list { border-top: 1px solid var(--home-ink); }
+  .machine-list details { border-bottom: 1px solid rgba(16,35,63,.35); }
+  .machine-list summary { display: grid; grid-template-columns: 4rem 1fr auto; gap: 1rem; align-items: center; padding: 1.35rem 0; cursor: pointer; list-style: none; }
+  .machine-list summary::-webkit-details-marker { display: none; }
+  .machine-list summary::after { content: '+'; color: var(--home-blue); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 1.5rem; }
+  .machine-list details[open] summary::after { content: '−'; }
+  .machine-no, .machine-status { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: .68rem; font-weight: 800; letter-spacing: .08em; }
+  .machine-no { color: #61708a; }
+  .machine-list summary strong { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: clamp(1.15rem, 2.2vw, 1.7rem); letter-spacing: -.04em; }
+  .machine-status { padding: .35rem .6rem; border-radius: 999px; }
+  .machine-status.live { color: #287242; background: #dff4e4; }
+  .machine-status.progress { color: #8a5d16; background: #fff0c9; }
+  .machine-detail { display: grid; grid-template-columns: 4rem 1fr auto; gap: 1rem; padding: 0 3rem 1.5rem 5rem; }
+  .machine-detail p { max-width: 30rem; margin: 0; line-height: 1.6; }
+  .machine-detail a { align-self: end; border: 0; color: var(--home-blue); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: .8rem; font-weight: 800; }
+  .section-label { color: #61708a !important; margin-bottom: 2rem; }
+  .intro-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 3rem; }
+  .home-page h2 { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: clamp(2rem, 5vw, 4.6rem); font-weight: 750; line-height: .98; letter-spacing: -.065em; margin: 0; }
+  .intro-grid > p { max-width: 25rem; align-self: end; font-size: 1.05rem; line-height: 1.7; }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 3rem; }
+  .section-heading .section-label { margin-bottom: .3rem; }
+  .section-heading h2 { font-size: clamp(2rem, 4vw, 3.6rem); }
+  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .service-card { min-height: 22rem; display: flex; flex-direction: column; padding: 1.5rem; background: #fff; border: 1px solid rgba(16,35,63,.18); border-radius: 1.25rem; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+  .service-card:hover { transform: translateY(-.45rem); box-shadow: .7rem .7rem 0 var(--home-pale); background: var(--home-blue); color: #fff; }
+  .service-card:hover h3, .service-card:hover p, .service-card:hover .card-link, .service-card:hover .card-index { color: #fff !important; }
+  .service-card-main { background: #f47755; color: #fff; }
+  .service-card-main h3, .service-card-main p, .service-card-main .card-link, .service-card-main .card-index { color: #fff !important; }
+  .card-index { color: #61708a !important; }
+  .card-icon { margin: 2rem 0 1rem; font-size: 2.4rem; line-height: 1; }
+  .service-card h3 { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 1.7rem; letter-spacing: -.04em; }
+  .service-card p { margin: .7rem 0 1.5rem; font-size: .95rem; line-height: 1.55; }
+  .card-link { margin-top: auto; font-size: .82rem; }
+  .card-link b { margin-left: .35rem; font-size: 1.1rem; }
+  .home-flow { display: grid; grid-template-columns: .6fr 1.4fr; gap: 4rem; background: var(--home-pale); margin-left: calc(clamp(1.25rem, 4vw, 4rem) * -1); margin-right: calc(clamp(1.25rem, 4vw, 4rem) * -1); padding-left: clamp(1.25rem, 4vw, 4rem); padding-right: clamp(1.25rem, 4vw, 4rem); }
+  .flow-line { display: flex; align-items: center; align-self: center; gap: 1rem; }
+  .flow-line > div { display: flex; flex-direction: column; gap: .35rem; }
+  .flow-line span, .flow-line small { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: .7rem; color: #61708a; }
+  .flow-line strong { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 1.35rem; }
+  .flow-line i { height: 1px; flex: 1; background: var(--home-blue); position: relative; }
+  .flow-line i::after { content: '›'; position: absolute; right: -.1rem; top: -.8rem; color: var(--home-blue); font-size: 1.5rem; }
+  .home-contact { padding-bottom: 2rem; }
+  .contact-row { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .contact-button { padding: 1.1rem 1.4rem; background: var(--home-ink); color: #fff !important; border: 0; border-radius: .5rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 750; }
+  .contact-button span { color: #9eb1ff; margin-left: .7rem; }
+  @media (max-width: 700px) {
+    .home-hero { min-height: 76vh; padding-top: 2rem; }
+    .hero-art { right: -30vw; top: 8%; width: 90vw; opacity: .65; }
+    .hero-bottom, .contact-row { align-items: start; flex-direction: column; }
+    .intro-grid, .home-flow { grid-template-columns: 1fr; gap: 2rem; }
+    .machine-heading { grid-template-columns: 1fr; gap: 1.5rem; }
+    .machine-list summary { grid-template-columns: 2.5rem 1fr auto; gap: .6rem; }
+    .machine-status { font-size: .56rem; }
+    .machine-detail { display: block; padding: 0 1rem 1.5rem 3.1rem; }
+    .machine-detail a { display: inline-block; margin-top: .8rem; }
+    .service-grid { grid-template-columns: 1fr; }
+    .service-card { min-height: 18rem; }
+    .flow-line { gap: .55rem; }
+    .flow-line strong { font-size: 1rem; }
+    .flow-line small { font-size: .6rem; }
+  }
+</style>
 {{ end }}

@@ -2,10 +2,39 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
-## 2026-11-02 18:31 KST — `summary.md` 신규 생성
+## 2026-12-22 — `cf` CLI로 `flow@textconsulting.io` 계정 Pages 배포
 
-- 소유자 요청으로 `summary.md` 생성 — work-log 기반 고객용 진행 요약(완료 6·예정 1). 요약 관리 대상 편입(§4.4). 커밋 `27c8e16`. 발송은 미실행(생성만 요청).
-- 비고: 원격에 원페이지 디자인 관련 커밋(`a470d73` 등)이 반영돼 있으나 work-log 미기록 — 요약은 work-log 기준(8/24)이며, 다음 갱신 시 최신 화면 구성 반영 필요.
+- `hugo --cleanDestinationDir --minify`로 클린 빌드 수행(산출물 12개 파일, `flow-android.apk` 6.6MB 포함).
+- `cf` CLI(`flow@textconsulting.io`, Account ID `4250115c9e081b1ac73d9269dd58f6ff`)로 Cloudflare Pages 프로젝트 `flow` 생성(`flow-3rx.pages.dev`, production branch `main`).
+- Pages Direct Upload 에셋 12개 업로드 후 `cf pages deployments create flow`로 프로덕션 배포 완료(`4af69435`, `https://4af69435.flow-3rx.pages.dev`).
+- work-log 변경분 반영하여 재배포 완료(`da40226c`, `https://da40226c.flow-3rx.pages.dev`).
+- 라이브 검증: `https://flow-3rx.pages.dev/` 및 `/services-dashboard/`, `/about/`, `/android/`, `/download/flow-android.apk` 모두 HTTP 200 확인, 원격 APK MD5(`d4e32d2100cd838876cd590e8373e47e`) 로컬 일치 확인.
+- 참고: `content/system-structure.md`에 대응하는 `layout: "page"` 템플릿이 없어 Hugo 빌드 시 `/system-structure/` 페이지가 생성되지 않음(수정은 별도 확인 후 진행).
+
+## 2026-10-16 — Android APK 디버그 키로 교체 배포
+
+- JDK 11(Homebrew openjdk@11)로 `assembleDebug` clean 빌드 (Gradle 6.7.1 + Java 21 호환 문제).
+- `local.properties`에 `sdk.dir` 추가.
+- 신규 빌드 APK(6.6MB, MD5 d4e32d21)를 `static/download/flow-android.apk`에 교체하고 Pages 프로젝트 `flow`에 배포함.
+- 라이브 MD5 일치 확인: `https://flow-brand.tcgc.uk/download/flow-android.apk`
+- 남은 과제: 공유 키스토어 고정(옵션 4) 및 릴리즈 서명 전환 → [issue #1](https://github.com/flow-tcg/brand-home/issues/1)
+
+## 2026-10-16 — iOS 앱 다운로드 페이지 추가 및 배포
+
+- `/ios/` 다운로드 페이지를 추가하고 내비게이션에 `iOS` 항목을 넣음 (Android와 동일 디자인).
+- 히어로 영역에 최신 버전(1.1.8)과 IPA 다운로드 버튼을 배치하고, TestFlight·AltStore 설치 안내를 정리함.
+- IPA를 `static/download/flow-ios.ipa`에 배치해 Cloudflare Pages에서 직접 내려받을 수 있도록 함.
+- Pages 프로젝트 `flow`에 배포함.
+- 라이브 확인: `https://flow-brand.tcgc.uk/ios/` (200), `https://flow-brand.tcgc.uk/download/flow-ios.ipa` (200, 854KB).
+
+## 2026-10-16 — Android 앱 다운로드 페이지 추가 및 배포
+
+- `/android/` 전용 다운로드 페이지를 추가하고 내비게이션에 `ANDROID` 항목을 넣음.
+- 히어로 영역에 최신 버전(1.1.4)과 다운로드 버튼을 배치하고, 설치 안내·시스템 요구사항·버전 기록을 정리함.
+- APK를 `static/download/flow-android.apk`에 배치해 Cloudflare Pages에서 직접 내려받을 수 있도록 함.
+- `flow-tcg/flow-android` GitHub 저장소에 `v1.1.4` 릴리즈 생성 (저장소가 private이라 비로그인 다운로드 불가).
+- Pages 프로젝트 `flow`에 `hugo --minify` 산출물을 배포함.
+- 라이브 확인: `https://flow-brand.tcgc.uk/android/` (200), `https://flow-brand.tcgc.uk/download/flow-android.apk` (200, application/vnd.android.package-archive, 6.6MB).
 
 ## 2026-08-24 — 서비스 현황을 메인 화면으로 변경
 
@@ -61,3 +90,47 @@
 - (주)플로우 공식 홈페이지 프로젝트 시작
 - AGENTS.md 및 work-log.md 생성
 - 관련 폴더 경로 추가 (ai, dev, hell)
+## 2026-12-22 — 메인 페이지 브랜드 랜딩 디자인 초안
+
+- 루트 페이지의 `/services-dashboard/` 자동 리디렉션을 제거하고 독립적인 메인 화면으로 변경함.
+- 아이보리 배경, 네이비 타이포그래피, 코발트 블루 포인트를 적용한 반응형 브랜드 랜딩 구조를 추가함.
+- 히어로 메시지, 서비스 카드, 데이터 흐름, 소개 CTA 영역을 구성함.
+- 외부 이미지 없이 CSS와 기존 콘텐츠 링크만 사용함.
+- `hugo --minify` 빌드 성공 확인.
+
+## 2026-12-22 — Cloudflare Connect 참고 헤더·푸터 정리
+
+- Cloudflare Connect의 단순한 상단 내비게이션, 큰 선언형 타이포그래피, 구획형 정보 구조, 어두운 푸터 톤을 참고함.
+- 공통 헤더에 브랜드 마크, 주요 메뉴, 소개 CTA, 상단 유틸리티 라인을 추가함.
+- 공통 푸터를 어두운 네이비 배경의 큰 메시지와 Explore/About 링크 그룹으로 재구성함.
+- 기존 메인 페이지의 아이보리·네이비·블루 시각 언어와 연결하고 모바일 내비게이션 대응을 유지함.
+
+## 2026-12-22 — Dashboard 내용을 Machine 영역으로 재구성
+
+- 헤더 메뉴에서 `서비스 현황` 항목을 제거하고 `Machine` 탭으로 변경함.
+- 기존 dashboard의 웹 서비스, 모바일 서비스, 백엔드/API 상태를 메인 페이지의 Machine 영역으로 재구성함.
+- Machine 항목은 `details` 기반의 펼침 영역으로 설계해 각 운영 단위를 클릭해 상세 내용을 확인하도록 함.
+- dashboard 직접 페이지는 삭제하지 않고 직접 URL 접근만 유지함.
+
+## 2026-12-22 — Cloudflare Connect 스타일 강화
+
+- 메인 히어로를 짙은 네이비·퍼플·오렌지 그라디언트 블록으로 변경함.
+- 큰 흰색 타이포그래피, 오렌지 CTA, 추상적인 네트워크 오브젝트를 추가함.
+- 기존 코발트 블루 중심 카드와 오렌지 포인트 카드를 조합해 Connect 계열의 행사형 시각 밀도를 강화함.
+- 모바일 화면에서 히어로 그래픽 크기와 위치를 조정함.
+- `hugo --minify` 및 로컬 HTTP 200 응답 확인.
+
+## 2026-12-22 — Header·Footer 전체 폭 정렬 수정
+
+- 본문 여백을 `--page-gutter` 변수로 통일함.
+- header와 footer를 viewport 전체 폭으로 확장하고, 내부 콘텐츠만 최대 1200px로 정렬함.
+- 모바일에서는 1rem 여백을 사용해 본문과 header·footer의 좌우 기준을 일치시킴.
+- `hugo --minify` 및 로컬 페이지 반영을 확인함.
+
+## 2026-12-22 — Blue Note Light 공통 테마 및 한글 폰트 적용
+
+- Blue Note Light의 밝은 배경, 잉크 블루 텍스트, 블루 포인트, 둥근 카드와 컬러 블록을 공통 레이아웃에 적용함.
+- 소개, Android, 서비스 현황, 시스템 문서 페이지의 Markdown 내용은 유지하고 표현만 통일함.
+- 모든 페이지에 `Noto Sans KR` 웹폰트와 시스템 폴백을 적용함.
+- 기존 `page` 레이아웃 부재로 404였던 `/system-structure/`에 공통 문서 레이아웃을 추가함.
+- 주요 페이지 로컬 응답과 Hugo 빌드를 확인함.

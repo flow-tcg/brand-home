@@ -1,58 +1,379 @@
 <!DOCTYPE html>
-<html>
-  {{ $documentsPage := site.GetPage "/documents" }}
-  {{ $isEnglish := eq .Site.Language.Lang "en" }}
+<html lang="ko">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>{{ block "title" . }}{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}" />
     <link rel="canonical" href="{{ .Permalink }}">
-    {{- if hugo.IsMultilingual }}
-    {{- range .AllTranslations }}
-    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
-    {{- end }}
-    {{- $defaultLang := hugo.Sites.Default.Language.Lang -}}
-    {{- $xd := . -}}
-    {{- range .AllTranslations }}{{ if eq .Language.Lang $defaultLang }}{{ $xd = . }}{{ end }}{{ end }}
-    <link rel="alternate" hreflang="x-default" href="{{ $xd.Permalink }}">
-    {{- end }}
-    {{ hugo.Generator }}
-    {{- $robots := "index, follow" -}}
-    {{- if not hugo.IsProduction -}}
-      {{- $robots = "noindex, nofollow" -}}
-    {{- end -}}
-    {{- if eq .Layout "search" -}}
-      {{- $robots = "noindex, nofollow" -}}
-    {{- end -}}
-    {{- with .Params.robots -}}
-      {{- $robots = . -}}
-    {{- end -}}
-    <meta name="robots" content="{{ $robots }}" />
-    {{- template "_internal/google_analytics.html" . -}}
-    {{- template "_internal/opengraph.html" . -}}
-    {{- template "_internal/twitter_cards.html" . -}}
-    {{- template "_internal/schema.html" . -}}
-    {{- partial "json-ld" . -}}
-    {{- partial "google-fonts" .Site.Params -}}
-    {{- block "headCss" . }}{{ end -}}
-    {{- /* 1. 먼저 템플릿으로 실행하여 동적 변수 주입 */ -}}
-    {{- $styles := resources.Get "style.css" | resources.ExecuteAsTemplate "style.tmp.css" . -}}
-    {{- /* 2. PostCSS 및 Minify 적용 (PostProcess는 제거하거나 맨 마지막에) */ -}}
-    {{- $styles = $styles | postCSS (dict "inlineImports" true) | minify -}}
-    {{- /* 3. 결과물 출력 */ -}}
-    <link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
-    {{- $js := resources.Get "index.js" | js.Build (dict "targetPath" "assets/index.js") -}}
-    {{- if hugo.IsProduction }}{{ $js = $js | minify }}{{ end -}}
-    <script src="{{ $js.RelPermalink }}" defer></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <meta name="robots" content="index, follow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #243855;
+        --muted: #61728d;
+        --line: #d6dde7;
+        --paper: #f8f7f2;
+        --accent: #315bd6;
+        --blue: #315bd6;
+        --green: #739d7a;
+        --page-gutter: clamp(1.25rem, 4vw, 4rem);
+      }
+      body {
+        font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.55;
+        color: var(--ink);
+        background: var(--paper);
+        max-width: none;
+        margin: 0 auto;
+        padding: 1.5rem var(--page-gutter);
+      }
+      a {
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+        transition: border-color 0.2s;
+      }
+      a:hover {
+        border-color: var(--ink);
+      }
+      .site-header {
+        width: 100vw;
+        max-width: none;
+        margin: 0 0 3rem calc(var(--page-gutter) * -1);
+        padding: 0 var(--page-gutter);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .site-header-top {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.45rem 0;
+        color: #61708a;
+        border-bottom: 1px solid rgba(16,35,63,.16);
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .site-nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid rgba(16,35,63,.22);
+      }
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: .65rem;
+        border: 0;
+        color: #10233f;
+        font-size: 1.05rem;
+        font-weight: 850;
+        letter-spacing: -.04em;
+      }
+      .brand-mark::before {
+        content: '';
+        width: 1.25rem;
+        height: 1.25rem;
+        display: inline-block;
+        background: #2457ff;
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+      }
+      .site-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.6rem;
+      }
+      .site-nav-links a {
+        border: 0;
+        color: #10233f;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .site-nav-links a:hover { color: #2457ff; }
+      .header-cta, .contact-button {
+        border: 0;
+        border-radius: 999px;
+        background: #f47755;
+        color: #fff !important;
+        padding: .7rem 1rem;
+        font-size: .75rem;
+        font-weight: 800;
+      }
+      h1 {
+        font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: clamp(3.5rem, 10vw, 8.5rem);
+        font-weight: 400;
+        margin-bottom: 1rem;
+        line-height: 0.95;
+        letter-spacing: -0.06em;
+        color: var(--ink);
+      }
+      h2 {
+        font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--ink);
+        text-decoration-thickness: 0.12em;
+        text-underline-offset: 0.12em;
+      }
+      p {
+        margin-bottom: 1rem;
+        color: var(--muted);
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 0.5rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      pre {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 1rem;
+        overflow-x: auto;
+        font-size: 0.9rem;
+        color: var(--ink);
+      }
+      code {
+        font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+      }
+      .site-footer {
+        width: 100vw;
+        max-width: none;
+        margin: 5rem 0 0 calc(var(--page-gutter) * -1);
+        padding: 4rem 0 1rem;
+        color: #fff;
+        background: #10233f;
+      }
+      .site-footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--page-gutter);
+      }
+      .footer-prompt {
+        max-width: 42rem;
+        margin: 0 0 4rem;
+        color: #fff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: clamp(2.2rem, 5vw, 5rem);
+        font-weight: 800;
+        line-height: .95;
+        letter-spacing: -.07em;
+      }
+      .footer-prompt em { color: #91a7ff; font-style: normal; }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 2rem;
+        padding: 1.5rem 0;
+        border-top: 1px solid rgba(255,255,255,.25);
+      }
+      .footer-grid strong, .footer-grid a, .footer-meta {
+        color: #fff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .footer-grid strong { font-size: .8rem; }
+      .footer-grid a { display: block; margin-top: .5rem; border: 0; color: #b9c4e4; font-size: .8rem; }
+      .footer-grid a:hover { color: #fff; }
+      .footer-meta { margin: 2rem 0 0; color: #91a0c2; font-size: .7rem; }
+      ::selection { color: #fff; background: #000; }
+      main { max-width: 1200px; margin: 0 auto; }
+      @media (max-width: 640px) {
+        :root { --page-gutter: 1rem; }
+        body { padding: 1.25rem var(--page-gutter); }
+        .site-header { margin-bottom: 1rem; }
+        .site-header-top { font-size: .55rem; }
+        .site-nav { gap: .8rem; padding: 1rem 0; }
+        .site-nav-links { gap: .8rem; }
+        .site-nav-links a { font-size: .68rem; }
+        .site-nav-links a:nth-child(3) { display: none; }
+        .header-cta { padding: .55rem .75rem; font-size: .65rem; }
+        h1 {
+          font-size: clamp(4.25rem, 22vw, 7rem);
+          line-height: 0.9;
+          margin-bottom: 1.5rem;
+        }
+        h2 { font-size: 2rem; margin-top: 3rem; }
+        p, li { font-size: 1.15rem; }
+        p { margin-bottom: 1.5rem; }
+        ul { text-align: left; }
+        pre { text-align: left; font-size: 1rem; }
+        .site-footer { margin-top: 3rem; padding-top: 3rem; }
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+      }
+    </style>
   </head>
   <body>
-    {{- block "header" . }}{{- end }}
-    <div class="facwa-layout-divider" aria-hidden="true"></div>
-    {{- block "main" . }}{{- end }}
-    <div class="facwa-layout-divider" aria-hidden="true"></div>
-    {{- block "footer" . }}{{- end }}
-    {{- block "footerJs" . }}{{ end -}}
+    <header class="site-header">
+      <div class="site-header-top">
+        <span>FLOW / FIELD SYSTEMS</span>
+        <span>현장과 운영을 잇는 기술</span>
+      </div>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a class="brand-mark" href="/">(주)플로우</a>
+        <div class="site-nav-links">
+          <a href="/#machine">Machine</a>
+          <a href="/android/">Android</a>
+          <a href="/about/">소개</a>
+          <a class="header-cta" href="/about/">플로우 알아보기 <span>↗</span></a>
+        </div>
+      </nav>
+    </header>
+    {{ block "main" . }}{{ end }}
+    <style>
+      /* Blue Note Light content layer: shared by every non-home page. */
+      .about-page, .android-page, .services-dashboard, .taxonomy {
+        color: #243855;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .about-page > header, .android-page > header, .services-dashboard > header, .taxonomy > h1 {
+        margin: 0 0 2.5rem;
+        padding: clamp(2rem, 5vw, 4rem);
+        background: #e8eefc;
+        border: 1px solid #d2dcf5;
+        border-radius: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .about-page > header::after, .android-page > header::after, .services-dashboard > header::after, .taxonomy > h1::after {
+        content: '';
+        position: absolute;
+        width: 16rem;
+        height: 16rem;
+        right: -5rem;
+        top: -7rem;
+        border-radius: 50%;
+        background: #f2a987;
+        opacity: .6;
+      }
+      .about-page h1, .android-page h1, .services-dashboard h1, .taxonomy h1 {
+        position: relative;
+        z-index: 1;
+        margin: 0 0 .7rem;
+        color: #243855;
+        font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: clamp(2.5rem, 6vw, 5.5rem);
+        font-weight: 400;
+        letter-spacing: -.07em;
+        line-height: .95;
+      }
+      .about-page > header p, .android-page > header p, .services-dashboard > header p {
+        position: relative;
+        z-index: 1;
+        max-width: 38rem;
+        color: #526785;
+        font-size: 1.05rem;
+      }
+      .about-page > :not(header), .android-page > :not(header), .services-dashboard > :not(header), .taxonomy > :not(h1) {
+        max-width: 52rem;
+      }
+      .about-page h2, .android-page h2, .services-dashboard h2, .taxonomy h2 {
+        margin: 2.5rem 0 1rem;
+        color: #315bd6;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: clamp(1.35rem, 3vw, 2rem);
+        font-weight: 800;
+        text-decoration: none;
+        letter-spacing: -.04em;
+      }
+      .about-page h3, .android-page h3, .services-dashboard h3, .taxonomy h3 {
+        margin-top: 1.75rem;
+        color: #243855;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .about-page p, .android-page p, .services-dashboard p, .taxonomy p,
+      .about-page li, .android-page li, .services-dashboard li, .taxonomy li {
+        color: #526785;
+        line-height: 1.75;
+      }
+      .about-page a, .android-page a, .services-dashboard a, .taxonomy a { color: #315bd6; border-color: #315bd6; }
+      .about-page ul, .android-page ul, .services-dashboard ul, .taxonomy ul { list-style: none; }
+      .about-page li, .android-page li, .services-dashboard li, .taxonomy li {
+        margin-bottom: .7rem;
+        padding: .8rem 1rem;
+        background: #fff;
+        border: 1px solid #d6dde7;
+        border-radius: .7rem;
+      }
+      .about-page pre, .android-page pre, .services-dashboard pre, .taxonomy pre {
+        padding: 1.25rem;
+        background: #243855;
+        color: #eff4ff;
+        border: 0;
+        border-radius: 1rem;
+        box-shadow: .5rem .5rem 0 #dbe4fa;
+      }
+      .about-page code, .android-page code, .services-dashboard code, .taxonomy code { color: inherit; }
+      .about-page table, .android-page table, .services-dashboard table, .taxonomy table {
+        width: 100%;
+        margin: 1.5rem 0;
+        overflow: hidden;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #fff;
+        border: 1px solid #d6dde7;
+        border-radius: 1rem;
+      }
+      .about-page th, .android-page th, .services-dashboard th, .taxonomy th,
+      .about-page td, .android-page td, .services-dashboard td, .taxonomy td {
+        padding: .85rem 1rem;
+        text-align: left;
+        border-right: 1px solid #d6dde7;
+        border-bottom: 1px solid #d6dde7;
+      }
+      .about-page th, .android-page th, .services-dashboard th, .taxonomy th {
+        background: #e8eefc;
+        color: #243855;
+        font-weight: 800;
+      }
+      .about-page footer, .android-page footer, .services-dashboard footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #d6dde7; }
+      .about-page footer p, .android-page footer p, .services-dashboard footer p { color: #8291a8; font-size: .8rem; }
+      .android-page .download-hero {
+        background: linear-gradient(135deg, #315bd6, #243855);
+        border-radius: 1.5rem;
+        box-shadow: .7rem .7rem 0 #dbe4fa;
+      }
+      .android-page .download-btn { border-radius: 999px; color: #243855; }
+      .android-page .download-hero .download-note { color: #dce6ff; }
+      .services-dashboard section { padding: 1.25rem; background: #fff; border: 1px solid #d6dde7; border-radius: 1rem; }
+      @media (max-width: 640px) {
+        .about-page > header, .android-page > header, .services-dashboard > header, .taxonomy > h1 { padding: 1.5rem; border-radius: 1rem; }
+        .about-page table, .android-page table, .services-dashboard table, .taxonomy table { display: block; overflow-x: auto; }
+      }
+    </style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p class="footer-prompt">좋은 기술은<br><em>흐름을 바꿉니다.</em></p>
+        <div class="footer-grid">
+          <div><strong>EXPLORE</strong><a href="/#machine">Machine</a><a href="/system-structure/">시스템 구조</a></div>
+          <div><strong>ABOUT</strong><a href="/about/">(주)플로우 소개</a><a href="mailto:flow001@eflow.co.kr">문의하기</a></div>
+          <div><strong>FOLLOW THE FLOW</strong><a href="https://github.com/flow-tcg/brand-home">GitHub ↗</a><p class="footer-meta">&copy; 2026 (주)플로우</p></div>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

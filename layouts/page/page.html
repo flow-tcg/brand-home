@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="taxonomy document-page">
+  <header>
+    <p class="document-kicker">FLOW / DOCUMENTATION</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+  <div class="document-content">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}
