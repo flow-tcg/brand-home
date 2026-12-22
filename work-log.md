@@ -2,6 +2,12 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-22 — about 페이지 내용을 회사소개서 기반으로 전면 교체 (#4)
+
+- 소유자 지시로 `content/about.md`를 비우고 회사소개서(`flow-context/docs/회사소개서/회사소개서_국문.md` V2.0) 기반으로 교체: **회사 정체성**(슬로건·개요 표·사업 도메인), **FLOW History**(2019–2025 연혁 2개 표), **제품 라인업**(SPM GIS·SLU·SLU Panel·Pipe Guard FT-500·TP GUARD), **기술 키워드**(기술 스택·시스템 네트워크·보유 인증).
+- 레이아웃·CSS 변경 없음 — 기존 jydh 모노크롬 디자인 그대로, 마크다운 표·리스트·pre가 기존 콘텐츠 스타일로 렌더링.
+- 검증: `hugo --cleanDestinationDir --minify` EXIT 0, 로컬 `/about/` 스크린샷으로 표·연혁·제품·기술 섹션 렌더 확인.
+
 ## 2026-12-22 — 디자인 QA·메뉴 조정·README·flow-brand.tcgc.uk 재배포·e-flow.co.kr 도메인 연결
 
 - gstack `/qa`로 디자인 QA: **컨테이너 정렬 불일치**(본문 무제한 vs 헤더·푸터 1170 캡) 수정 — `<main>` 래핑 + 풀블리드 섹션 100vw 트릭 + 푸터 패딩 정리. 머신 리스트 상세 4rem 열 갇힘·`+/−` 마커 행 래핑 수정 ([issue #2](https://github.com/flow-tcg/brand-home/issues/2)).
