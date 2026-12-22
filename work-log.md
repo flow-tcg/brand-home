@@ -2,6 +2,11 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-22 — Link Response Headers 추가 (#7)
+
+- `static/_headers`에 홈(`/`) Link 헤더 4종 추가: `api-catalog`(→ /.well-known/api-catalog) · `service-desc`/`service-doc`(→ /llms.txt) · `describedby`(→ /about/).
+- 머신리더블 리소스 신규 생성: `static/llms.txt`(사이트 개요·페이지·제품) · `static/.well-known/api-catalog`(JSON 카탈로그). Cloudflare Transform Rules는 존 접근 불가로 Pages `_headers` 파일 사용.
+
 ## 2026-12-22 — robots.txt AI 크롤러 규칙 + Content Signals 추가 (#5)
 
 - AI 검색봇 6·학습봇 7·사용자트리거 6(총 19종) User-agent 그룹 전부 Allow로 명시, Sitemap 지시어 포함 — 라이브 반영 및 isitagentready 스캔 `robotsTxtAiRules: pass` 확인.

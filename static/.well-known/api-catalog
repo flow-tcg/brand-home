@@ -1,0 +1,24 @@
+{
+  "link": [
+    {
+      "href": "https://e-flow.co.kr/llms.txt",
+      "rel": "service-desc",
+      "type": "text/plain"
+    },
+    {
+      "href": "https://e-flow.co.kr/sitemap.xml",
+      "rel": "describedby",
+      "type": "application/xml"
+    },
+    {
+      "href": "https://e-flow.co.kr/robots.txt",
+      "rel": "describedby",
+      "type": "text/plain"
+    },
+    {
+      "href": "https://e-flow.co.kr/about/",
+      "rel": "service-doc",
+      "type": "text/html"
+    }
+  ]
+}

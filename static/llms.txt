@@ -1,0 +1,24 @@
+# (주)플로우
+
+> 기술을 선도하는 기업 (주)플로우 — 열수송관 누수감시 시스템 전문 기업입니다. 개발·생산·납품·설치·A/S를 원스톱으로 제공합니다.
+
+## Pages
+
+- [홈](https://e-flow.co.kr/): 회사 서비스 소개와 운영 지도(Machine)
+- [소개](https://e-flow.co.kr/about/): 회사 정체성 · FLOW History(2019–2025) · 제품 라인업(SPM GIS · SLU · SLU Panel · Pipe Guard FT-500 · TP GUARD) · 기술 키워드
+- [서비스 현황](https://e-flow.co.kr/services-dashboard/): 서비스 위계 구조·상태 대시보드
+- [시스템 구조](https://e-flow.co.kr/system-structure/): 시스템 구성 안내
+- [Android 앱](https://e-flow.co.kr/android/): Android 앱 다운로드
+
+## Machine-readable
+
+- [sitemap.xml](https://e-flow.co.kr/sitemap.xml): 사이트맵
+- [robots.txt](https://e-flow.co.kr/robots.txt): 크롤링 정책 (AI 봇 19종 명시 규칙)
+- [/.well-known/api-catalog](https://e-flow.co.kr/.well-known/api-catalog): 머신리더블 리소스 카탈로그
+
+## Products
+
+- SPM GIS: Smart Pipeline Monitoring GIS — 지리정보 기반 열수송관 누수감시 서버
+- SLU: Smart Leakdetect Unit — 무선측정장치(LTE, BLE)
+- Pipe Guard (FT-500): 현장측정 핸드형 장비
+- TP GUARD: Test Point Panel Cover — 시설물·보행자 보호 커버
