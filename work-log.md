@@ -2,6 +2,12 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-23 — GSC Product snippets 구조화 데이터 오류 수정 및 Hugo 빌드 경고 정리 (#9)
+
+- **GSC 오류 원인 수정**: `layouts/_default/baseof.html` `Organization.hasOfferCatalog.itemListElement` 내 5개 항목(`SPM GIS`, `SLU`, `SLU Panel`, `Pipe Guard`, `TP GUARD`)의 `itemOffered` `@type`을 `Product` → `Service`로 변경(B2B 산업용 장비 — `offers`/`review`/`aggregateRating` 부재로 GSC Product snippets 치명적 오류 해소), `Organization`/`WebSite`/`WebPage` JSON-LD 출력을 홈 페이지(`{{ if .IsHome }}`)로 한정해 404 포함 전 페이지 중복 출력 제거.
+- **Hugo 빌드 경고 정리**: `baseof.html`의 `.Params.keywords` → `.Keywords`로 교체(Hugo 0.169+ deprecated 경고 5건 제거).
+- **검증**: `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0(경고 0건), 전 8개 HTML `google-site-verification` 유지·`Product` 0건·홈 JSON-LD `Service` 5건 확인.
+
 ## 2026-12-22 — Markdown for Agents 앱 레벨 구현 (#8)
 
 - 존 기능(Pro+ 유료) 대신 앱 레벨로 콘텐츠 협상 구현(tcg 실증 방식 적용): Hugo MARKDOWN 출력 포맷으로 전 페이지 index.md 생성(7개) + `static/_worker.js`(Pages Advanced Mode)가 `Accept: text/markdown` 요청에 `text/markdown; charset=utf-8` + `Vary: Accept` 반환, HTML 기본 유지.

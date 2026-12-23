@@ -7,7 +7,7 @@
     {{- $siteBase := strings.TrimRight "/" .Site.BaseURL -}}
     {{- $pageTitle := cond .IsHome (printf "%s — 열수송관 누수감시 시스템 전문 기업" .Site.Title) (printf "%s | %s" .Title .Site.Title) -}}
     {{- $pageDesc := .Description | default (cond (not (eq .Summary "")) (.Summary | plainify | truncate 160) .Site.Params.description) -}}
-    {{- $pageKeywords := .Params.keywords | default .Site.Params.keywords -}}
+    {{- $pageKeywords := .Keywords | default .Site.Params.keywords -}}
     {{- $canonicalURL := .Permalink -}}
     {{- $logoURL := printf "%s/images/flow-logo.png" $siteBase -}}
     {{- $ogImageURL := printf "%s/images/og-image.png" $siteBase -}}
@@ -36,7 +36,8 @@
     <meta name="twitter:description" content="{{ $pageDesc }}" />
     <meta name="twitter:image" content="{{ $ogImageURL }}" />
 
-    <!-- AEO / SEO Structured Data (JSON-LD) -->
+    <!-- AEO / SEO Structured Data (JSON-LD) — 홈 페이지 전용 -->
+    {{- if .IsHome -}}
     {{- $org := dict
       "@type" "Organization"
       "@id" (printf "%s/#organization" $siteBase)
@@ -91,11 +92,11 @@
         "@type" "OfferCatalog"
         "name" "열수송관 누수감시 시스템 제품 라인업"
         "itemListElement" (slice
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "SPM GIS" "alternateName" "Smart Pipeline Monitoring GIS" "description" "OpenGIS 기반 열수송관 누수감시 서버 — 컬러코드 주제도, 시설물·점검/보수 이력, 루프 추이 조회, 미전송 알람, 반응형 웹"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "SLU" "alternateName" "Smart Leakdetect Unit" "description" "LTE(SKT)·BLE 기반 장수명 무선 열수송관 누수 측정장치 — 기존 WLU 호환, 750g 경량, MAGNETIC 탈부착, SURGE Protector 내장"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "SLU Panel" "description" "SUS304 1종·IP55 지주형 침수방어·조립형 분리 보수 무선측정장치 판넬 — 단결정 태양전지 10~20W, 발주사 CI 레이저 각인"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "Pipe Guard" "alternateName" "FT-500" "description" "470g 초경량 휴대용 현장측정장치 — 대화면 TFT COLOR LCD, Type-C 충전, 1회 충전 약 300회 측정"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Product" "name" "TP GUARD" "alternateName" "Test Point Panel Cover" "description" "디자인특허(30-1277427) Test Point 패널 커버 — 한국지역난방공사 인증승인, 주물·SUS TP 시설물 및 보행자 보호"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SPM GIS" "alternateName" "Smart Pipeline Monitoring GIS" "description" "OpenGIS 기반 열수송관 누수감시 서버 — 컬러코드 주제도, 시설물·점검/보수 이력, 루프 추이 조회, 미전송 알람, 반응형 웹"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU" "alternateName" "Smart Leakdetect Unit" "description" "LTE(SKT)·BLE 기반 장수명 무선 열수송관 누수 측정장치 — 기존 WLU 호환, 750g 경량, MAGNETIC 탈부착, SURGE Protector 내장"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU Panel" "description" "SUS304 1종·IP55 지주형 침수방어·조립형 분리 보수 무선측정장치 판넬 — 단결정 태양전지 10~20W, 발주사 CI 레이저 각인"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "Pipe Guard" "alternateName" "FT-500" "description" "470g 초경량 휴대용 현장측정장치 — 대화면 TFT COLOR LCD, Type-C 충전, 1회 충전 약 300회 측정"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "TP GUARD" "alternateName" "Test Point Panel Cover" "description" "디자인특허(30-1277427) Test Point 패널 커버 — 한국지역난방공사 인증승인, 주물·SUS TP 시설물 및 보행자 보호"))
         )
       )
       "sameAs" (slice "https://github.com/flow-tcg/brand-home")
@@ -120,20 +121,9 @@
       "about" (dict "@id" (printf "%s/#organization" $siteBase))
       "keywords" (delimit $pageKeywords ", ")
     -}}
-    {{- $graph := slice $org $website $webpage -}}
-    {{- if not .IsHome -}}
-      {{- $breadcrumb := dict
-        "@type" "BreadcrumbList"
-        "@id" (printf "%s#breadcrumb" $canonicalURL)
-        "itemListElement" (slice
-          (dict "@type" "ListItem" "position" 1 "name" .Site.Title "item" (printf "%s/" $siteBase))
-          (dict "@type" "ListItem" "position" 2 "name" .Title "item" $canonicalURL)
-        )
-      -}}
-      {{- $graph = $graph | append $breadcrumb -}}
-    {{- end -}}
-    {{- $jsonld := dict "@context" "https://schema.org" "@graph" $graph -}}
+    {{- $jsonld := dict "@context" "https://schema.org" "@graph" (slice $org $website $webpage) -}}
     <script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>
+    {{- end -}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap">
