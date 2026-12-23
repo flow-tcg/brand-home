@@ -2,6 +2,11 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-23 — 브랜드 홈페이지 키워드 4종 추가 및 배포 (#10)
+
+- **키워드 추가**: 소유자 지시에 따라 `열수송관 누수 감시장치`, `열배관 누수 감시장치`, `무선통신 열수송관 누수 감시장치`, `WLU` 4개 키워드를 `config/_default/config.yml`(`params.keywords`) 및 `content/_index.md`·`content/about.md`·`content/system-structure.md` `keywords` 프론트매터에 추가.
+- **빌드·배포 검증**: `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0(경고 0건), 커밋·push 후 라이브 `https://e-flow.co.kr/` 자동 배포 반영 실측 확인.
+
 ## 2026-12-23 — GSC Product snippets 구조화 데이터 오류 수정 및 Hugo 빌드 경고 정리 (#9)
 
 - **GSC 오류 원인 수정**: `layouts/_default/baseof.html` `Organization.hasOfferCatalog.itemListElement` 내 5개 항목(`SPM GIS`, `SLU`, `SLU Panel`, `Pipe Guard`, `TP GUARD`)의 `itemOffered` `@type`을 `Product` → `Service`로 변경(B2B 산업용 장비 — `offers`/`review`/`aggregateRating` 부재로 GSC Product snippets 치명적 오류 해소), `Organization`/`WebSite`/`WebPage` JSON-LD 출력을 홈 페이지(`{{ if .IsHome }}`)로 한정해 404 포함 전 페이지 중복 출력 제거.

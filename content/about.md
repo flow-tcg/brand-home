@@ -1,7 +1,7 @@
 ---
 title: "(주)플로우 소개"
 description: "2019년 설립 (주)플로우는 열수송관(열배관) 누수감시 시스템 전문 기업으로, SPM GIS·SLU·SLU Panel·Pipe Guard(FT-500)·TP GUARD를 원스톱 제공합니다."
-keywords: ["(주)플로우", "회사소개", "열수송관 누수감시 시스템", "SPM GIS", "SLU", "SLU Panel", "Pipe Guard", "FT-500", "TP GUARD", "지역난방", "KCMVP", "ISO9001", "기업부설연구소"]
+keywords: ["(주)플로우", "회사소개", "열수송관", "열수송관 누수 감시장치", "열수송관 누수감시 시스템", "열배관 누수 감시장치", "열배관 누수감시", "무선통신 열수송관 누수 감시장치", "WLU", "SPM GIS", "SLU", "SLU Panel", "Pipe Guard", "FT-500", "TP GUARD", "지역난방", "KCMVP", "ISO9001", "기업부설연구소"]
 date: 2026-12-22
 layout: "about"
 type: "page"

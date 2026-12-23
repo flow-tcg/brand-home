@@ -1,7 +1,7 @@
 ---
 title: "열수송관 누수감시시스템 (EFLOW)"
 description: "(주)플로우 EFLOW — BLE 기반 FBL TP 측정 장비, 모바일 앱(flow-android, flow-ios), 관리자 SPA 및 Cloudflare Workers·D1·Spring Boot 연동 시스템 구조 문서입니다."
-keywords: ["EFLOW", "열수송관 누수감시시스템", "FBL", "BLE", "SmartTP", "flow-android", "flow-ios", "Cloudflare Workers", "D1", "SPM GIS"]
+keywords: ["EFLOW", "열수송관 누수 감시장치", "열배관 누수 감시장치", "무선통신 열수송관 누수 감시장치", "WLU", "열수송관 누수감시시스템", "FBL", "BLE", "SmartTP", "flow-android", "flow-ios", "Cloudflare Workers", "D1", "SPM GIS"]
 date: 2026-10-13
 layout: "page"
 type: "page"
