@@ -1,24 +1,43 @@
-# (주)플로우
+# (주)플로우 | Flow Co., Ltd.
 
-> 기술을 선도하는 기업 (주)플로우 — 열수송관 누수감시 시스템 전문 기업입니다. 개발·생산·납품·설치·A/S를 원스톱으로 제공합니다.
+> 기술을 선도하는 기업 (주)플로우 — 열수송관(열배관) 누수 감시장치·무선통신 열수송관 누수 감시장치·WLU 호환 시스템 전문 기업입니다. 개발·생산·납품·설치·A/S를 원스톱으로 제공합니다.
+> A technology-leading company, Flow Co., Ltd. — one-stop developer and provider of district heating pipeline leak monitoring systems (SPM GIS, SLU, SLU Panel, Pipe Guard FT-500, TP GUARD, and EFLOW).
+
+## About
+
+- **회사명**: (주)플로우 (Flow Co., Ltd. / ㈜플로우)
+- **설립**: 2019년 6월 17일 (기업부설연구소 인정)
+- **대표이사**: 한경수
+- **사업 영역**: 열수송관 누수 감시장치 · 열배관 누수 감시장치 · 무선통신 열수송관 누수 감시장치의 개발 · 생산 · 납품 · 설치 · A/S 원스톱 체계 및 BLE 기반 현장 측정 IoT 시스템(EFLOW) 운영
+- **주요 고객**: 한국지역난방공사, 인천공항에너지, 청라에너지, GS파워(GSP), DS파워, 휴세스, 지역난방안전, 인천종합에너지 등
+- **보유 인증**: KCMVP(한국지역난방공사 무선열수송관 누수감시장치 인증), ISO9001, ISO14001, MAIN-BIZ, PMS Level 3, 기술평가 T3, KC 인증, SKT 모뎀 인증, 전자파 적합 인증, 디자인특허(30-1277427), 기업부설연구소
+- **문의**: flow001@e-flow.co.kr · Tel. +82-31-8068-5055 · 기업부설연구소 +82-31-8068-5057 · 경기도 안양시 만안구 시민대로 6 비02호
 
 ## Pages
 
-- [홈](https://e-flow.co.kr/): 회사 서비스 소개와 운영 지도(Machine)
-- [소개](https://e-flow.co.kr/about/): 회사 정체성 · FLOW History(2019–2025) · 제품 라인업(SPM GIS · SLU · SLU Panel · Pipe Guard FT-500 · TP GUARD) · 기술 키워드
-- [서비스 현황](https://e-flow.co.kr/services-dashboard/): 서비스 위계 구조·상태 대시보드
-- [시스템 구조](https://e-flow.co.kr/system-structure/): 시스템 구성 안내
-- [Android 앱](https://e-flow.co.kr/android/): Android 앱 다운로드
+- [홈](https://e-flow.co.kr/): (주)플로우 서비스·열수송관 누수 감시장치 라인업 및 운영 지도(Machine) 안내
+- [소개](https://e-flow.co.kr/about/): 회사 정체성 · FLOW History(2019–2025) · 제품 라인업(SPM GIS · SLU · SLU Panel · Pipe Guard FT-500 · TP GUARD) · 기술 스택 · 인증
+- [시스템 구조](https://e-flow.co.kr/system-structure/): BLE 기반 열수송관 누수감시시스템(EFLOW) 전체 아키텍처·측정 항목·앱/서버 연동 구조
+- [서비스 현황](https://e-flow.co.kr/services-dashboard/): 서비스 위계 구조·운영 상태 대시보드
+- [Android 앱](https://e-flow.co.kr/android/): 현장 측정용 EFLOW SmartTP Android 앱(v1.1.9, APK) 다운로드 및 설치 안내
+
+## Products & Features
+
+- **SPM GIS (Smart Pipeline Monitoring GIS)**: OpenGIS 기반 지리정보·컬러코드로 열수송관 상태(보온재/감지선/통신)를 시각화하는 열배관 누수감시 서버. Windows·태블릿PC·Mac·휴대폰 등 다양한 환경에서 Anywhere, Anytime 접속을 지원하며, 감시장치·맨홀·핸드홀·TP 시설물 데이터화(엑셀 업로드), 점검·보수 이력(사진·추이 그래프), 루프 추이 조회(절연저항·루프저항·절연레벨), 미전송·배터리 경보(말풍선·SMS)를 제공. MariaDB·Spring·반응형 웹(Bootstrap) 기반.
+- **SLU (Smart Leakdetect Unit — 무선통신 열수송관 누수 감시장치)**: LTE(SKT) 무선통신 및 BLE 로컬 제어 기반의 장수명 무선측정장치. 12V 65A 연축전지 기준 하루 24회 측정 시 F-204B(4채널) 4개월+, F-202B(2채널) 7개월+ 작동. **기존 WLU 제품과 완벽 호환**되어 기존 판넬 결선을 그대로 사용하며 SURGE Protector 내장. MAGNETIC 탈부착·750g 경량·내부 안테나 설계, 채널당 12초 이내 측정·LTE 통신속도 최대 30% 향상, KC·SKT 모뎀·전자파 적합 인증 획득.
+- **SLU Panel (무선측정장치 판넬)**: SUS304 1종·IP55 방수방진·지주형 구조로 침수 시 장비와 배터리를 보호하는 조립형 분리 보수 판넬. 컨트롤러 일체형 단결정 태양전지(10~20W), 산업용 밀폐형 납축전지, 발주사 CI 레이저 각인 지원.
+- **Pipe Guard (FT-500 — 휴대용 현장측정장치)**: 470g 초경량(타사 대비 약 60% 절감)·대화면 TFT COLOR LCD·Type-C 충전·1회 충전 약 300회 측정 지원. 지역난방안전(주) 납품.
+- **TP GUARD (Test Point Panel Cover)**: 디자인특허(30-1277427, 2024.12.31~2044.11.30) 및 한국지역난방공사 인증승인 제품으로, 주물·SUS TP 시설물과 보행자를 보호하는 커버(한국지역난방공사 약 1,000여 개소 공급).
+- **EFLOW (BLE 기반 TP 측정 IoT 시스템)**: 현장 FBL(TP 측정 장비)이 BLE로 온도(TE)·감시 길이(LO)·절연 상태(LE)·누수 위치(PO)·배터리(BA)를 측정하고, Android(SmartTP v1.1.9)/iOS 모바일 앱과 관리자 SPA·Spring Boot / Cloudflare Workers·D1 서버로 연동하는 현장 누수 감시 체계.
 
 ## Machine-readable
 
 - [sitemap.xml](https://e-flow.co.kr/sitemap.xml): 사이트맵
-- [robots.txt](https://e-flow.co.kr/robots.txt): 크롤링 정책 (AI 봇 19종 명시 규칙)
-- [/.well-known/api-catalog](https://e-flow.co.kr/.well-known/api-catalog): 머신리더블 리소스 카탈로그
+- [robots.txt](https://e-flow.co.kr/robots.txt): 크롤링 정책 (AI 봇 19종 Allow + Content-Signal)
+- [/.well-known/api-catalog](https://e-flow.co.kr/.well-known/api-catalog): 머신리더블 리소스 카탈로그 (RFC 9727 linkset)
+- [/auth.md](https://e-flow.co.kr/auth.md): 에이전트 등록·접근 안내 (익명 공개 접근)
+- [/.well-known/oauth-protected-resource](https://e-flow.co.kr/.well-known/oauth-protected-resource): OAuth 보호 리소스 메타데이터 (RFC 9728, 인가 서버 미운영 정직 선언)
 
-## Products
+## Citation
 
-- SPM GIS: Smart Pipeline Monitoring GIS — 지리정보 기반 열수송관 누수감시 서버
-- SLU: Smart Leakdetect Unit — 무선측정장치(LTE, BLE)
-- Pipe Guard (FT-500): 현장측정 핸드형 장비
-- TP GUARD: Test Point Panel Cover — 시설물·보행자 보호 커버
+- 회사·제품 사양 인용 시 출처 `(주)플로우 공식 홈페이지 (https://e-flow.co.kr/)`를 명시해 주세요. 원본 제품 자료의 저작권은 (주)플로우에 있습니다.

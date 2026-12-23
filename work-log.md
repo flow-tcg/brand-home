@@ -2,6 +2,14 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-23 — Agent Readiness 표준 적용(RFC 9727 API Catalog·auth.md·OAuth PRM) 및 회사소개서 기반 기능 설명 보강 (#11)
+
+- **가이드·원본**: `plans/2.archivej/1.3.1/2026-12-22-agent-readiness.md` + `flow-tcg/flow-context` 회사소개서 V2.0(국문·영문)·`system-structure-1.1.9.md` 기준 `e-flow.co.kr` 개선.
+- **API Catalog (RFC 9727/9264) 정비**: `static/.well-known/api-catalog`를 `linkset` 배열(`anchor`, `service-desc`, `service-doc`, `describedby`)로 재작성하고, `static/_headers`에 `Content-Type: application/linkset+json` 지정.
+- **Auth.md + OAuth PRM (RFC 9728) 신규 발행**: `static/auth.md`(WorkOS 등록 마커·익명 접근·실존 URL) 및 `static/.well-known/oauth-protected-resource`(`authorization_servers: []` 정직 선언) 생성. `static/_headers`에 `/auth.md`(`text/markdown; charset=utf-8`), `/.well-known/oauth-protected-resource`(`application/json; charset=utf-8`), `/*` `Content-Signal` 응답 헤더 추가.
+- **회사소개서 기반 기능 설명 보강**: `static/llms.txt`(About·5대 제품 SPM GIS/SLU/SLU Panel/Pipe Guard FT-500/TP GUARD/WLU 호환/EFLOW·인증·고객·머신리더블·Citation), `content/_index.md`, `layouts/_default/index.html`(제품 라인업 섹션 추가), `content/about.md` 갱신.
+- **검증·반영 범위**: `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0·경고 0건 및 산출물·JSON-LD·RFC 9727/9728/auth.md 마커 전수 검증 후 **커밋·push 처리**(소유자 지시로 별도 배포 명령 미실행).
+
 ## 2026-12-23 — 브랜드 홈페이지 키워드 4종 추가 및 배포 (#10)
 
 - **키워드 추가**: 소유자 지시에 따라 `열수송관 누수 감시장치`, `열배관 누수 감시장치`, `무선통신 열수송관 누수 감시장치`, `WLU` 4개 키워드를 `config/_default/config.yml`(`params.keywords`) 및 `content/_index.md`·`content/about.md`·`content/system-structure.md` `keywords` 프론트매터에 추가.

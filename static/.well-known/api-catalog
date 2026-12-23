@@ -1,24 +1,33 @@
 {
-  "link": [
+  "linkset": [
     {
-      "href": "https://e-flow.co.kr/llms.txt",
-      "rel": "service-desc",
-      "type": "text/plain"
-    },
-    {
-      "href": "https://e-flow.co.kr/sitemap.xml",
-      "rel": "describedby",
-      "type": "application/xml"
-    },
-    {
-      "href": "https://e-flow.co.kr/robots.txt",
-      "rel": "describedby",
-      "type": "text/plain"
-    },
-    {
-      "href": "https://e-flow.co.kr/about/",
-      "rel": "service-doc",
-      "type": "text/html"
+      "anchor": "https://e-flow.co.kr/",
+      "service-desc": [
+        {
+          "href": "https://e-flow.co.kr/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://e-flow.co.kr/about/",
+          "type": "text/html"
+        },
+        {
+          "href": "https://e-flow.co.kr/system-structure/",
+          "type": "text/html"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://e-flow.co.kr/sitemap.xml",
+          "type": "application/xml"
+        },
+        {
+          "href": "https://e-flow.co.kr/robots.txt",
+          "type": "text/plain"
+        }
+      ]
     }
   ]
 }
