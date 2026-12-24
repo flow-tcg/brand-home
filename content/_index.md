@@ -46,4 +46,4 @@ FBL TP 측정 장비 ⇄ (BLE) ⇄ 모바일 앱(flow-android / flow-ios) ⇄ �
 
 - [AGENTS.md](/AGENTS.md)
 - [work-log.md](/work-log.md)
-- [GitHub](https://github.com/flow-tcg/brand-home)
+- [GitHub](https://github.com/flow-tcg/flow-brand)

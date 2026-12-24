@@ -6,7 +6,7 @@
 
 ## 기본 정보
 
-- **프로젝트명**: (주)플로우 공식 홈페이지
+- **프로젝트명**: flow-brand — (주)플로우 공식 홈페이지 (구 `brand-home`, 2026-12-24 변경)
 - **유형**: Hugo 기반 웹사이트
 - **상태**: 초기 설정
 
@@ -64,4 +64,4 @@
 - **도구**: `plans/gsc/gsc_tool.py` (`sites`/`add`/`sitemap`/`keywords`/`sync`) — OAuth `plans/gsc/token.json` 사용. Site Verification API 절차·주의사항은 메모리 `MEMORY-gsc-verification-ops.md` 참조.
 - **검증 방식 = META**: `layouts/_default/baseof.html` `<head>`에 `google-site-verification` 메타 삽입 → 빌드·push(다른 CF 계정 git 파이프라인 자동 배포) → `POST siteVerification/v1/webResource?verificationMethod=META` insert. 현재 메타(`jGcdOT07…`)가 baseof에 유지돼 있어야 검증이 유지된다 — **삭제 금지**.
 - **sitemap**: `https://e-flow.co.kr/sitemap.xml` 제출 완료(errors 0). baseURL(`config/_default/config.yml`)이 e-flow.co.kr 기준으로 유지되어야 sitemap URL이 일치한다.
-- **주의**: sitemap·searchAnalytics는 검증 직후 수십 초 403(권한 전파) — 대기 후 재시도. `sc-domain:tcgc.uk`는 tcgc.uk 전체 속성이므로 brand-home 작업에서 건드리지 않는다.
+- **주의**: sitemap·searchAnalytics는 검증 직후 수십 초 403(권한 전파) — 대기 후 재시도. `sc-domain:tcgc.uk`는 tcgc.uk 전체 속성이므로 flow-brand 작업에서 건드리지 않는다.

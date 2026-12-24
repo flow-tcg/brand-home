@@ -2,6 +2,11 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-24 — 프로젝트명 `brand-home` → `flow-brand` 교체
+
+- **GitHub·로컬 경로 변경**: GitHub 저장소 `flow-tcg/brand-home` → `flow-tcg/flow-brand` 개명(기존 이슈·커밋 이력 및 GitHub 자동 리다이렉트 유지), 로컬 경로 `archivej/brand-home` → `archivej/flow-brand` 변경 및 `origin` URL(`https://github.com/flow-tcg/flow-brand.git`) 갱신 (`plans #295`).
+- **프로젝트 내부 표기 교체**: `README.md`, `AGENTS.md`, `summary.md`, `content/_index.md`, `content/services-dashboard.md`, `content/system-structure.md`, `layouts/_default/baseof.html`(`sameAs` JSON-LD·푸터 GitHub 링크)의 `brand-home` 표기 및 GitHub URL을 `flow-brand` / `https://github.com/flow-tcg/flow-brand`로 교체.
+
 ## 2026-12-23 — Agent Readiness 표준 적용(RFC 9727 API Catalog·auth.md·OAuth PRM) 및 회사소개서 기반 기능 설명 보강 (#11)
 
 - **가이드·원본**: `plans/2.archivej/1.3.1/2026-12-22-agent-readiness.md` + `flow-tcg/flow-context` 회사소개서 V2.0(국문·영문)·`system-structure-1.1.9.md` 기준 `e-flow.co.kr` 개선.

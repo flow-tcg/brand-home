@@ -96,7 +96,7 @@ EFLOW는 **열수송관(Hot Water Pipe)의 누수를 실시간 감시·측정하
 │  └──────────────────────────────────────────────────────────┘   │
 │                                                                  │
 │  ┌──────────────────────────────────────────────────────────┐   │
-│  │                  brand-home                                │   │
+│  │                  flow-brand                                │   │
 │  │              Hugo 정적 사이트 (Cloudflare Pages)            │   │
 │  └──────────────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────────────┘
@@ -238,7 +238,7 @@ EFLOW는 **열수송관(Hot Water Pipe)의 누수를 실시간 감시·측정하
 | **서버** | Ubuntu 16.04 + Tomcat 8.5.54 (Naver Cloud) |
 | **역할** | TP 측정 데이터 저장·조회, 장비 관리, 회원 관리 |
 
-### 3.7 brand-home (공식 홈페이지)
+### 3.7 flow-brand (공식 홈페이지)
 
 | 항목 | 내용 |
 |------|------|
@@ -348,7 +348,7 @@ EFLOW는 **열수송관(Hot Water Pipe)의 누수를 실시간 감시·측정하
 |--------|------|
 | **Workers** | `flow-admin` cloudflare-api, `flow-admin-front` API 프록시 |
 | **D1** | Cloudflare 데이터베이스 (이관 분리 중) |
-| **Pages** | `brand-home`, `flow-admin-front` 정적 배포 |
+| **Pages** | `flow-brand`, `flow-admin-front` 정적 배포 |
 | **Access** | `flow-office.tcgc.uk` 인증 (운영 관리) |
 
 ### 6.3 빌드 환경
@@ -360,7 +360,7 @@ EFLOW는 **열수송관(Hot Water Pipe)의 누수를 실시간 감시·측정하
 | flow-admin-front | Node.js, npm |
 | flow-admin (cloudflare-api) | Node.js, pnpm |
 | flow-api | Java 8, Maven |
-| brand-home | Hugo |
+| flow-brand | Hugo |
 
 ---
 

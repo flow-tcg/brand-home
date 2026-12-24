@@ -1,9 +1,9 @@
-# brand-home — (주)플로우 공식 홈페이지
+# flow-brand — (주)플로우 공식 홈페이지
 
 (주)플로우의 브랜드 홈페이지. Hugo 기반 정적 사이트로, 회사 소개·서비스 현황·시스템 구조·Android 앱 다운로드를 제공한다.
 
 - **라이브**: https://e-flow.co.kr (Cloudflare Pages 프로젝트 `flow`)
-- **GitHub**: https://github.com/flow-tcg/brand-home
+- **GitHub**: https://github.com/flow-tcg/flow-brand
 - **디자인**: jydh(facwa 스타일) 벤치마크 — 모노크롬(#111) + 헤어라인(rgba(0,0,0,.12)) + 화이트 서피스 + 다크 푸터, Noto Sans KR
 
 ## 페이지 구성
@@ -63,7 +63,7 @@ summary.md                   # 진행 요약
 
 ## 운영 규칙
 
-- 작업 시작 전: `git pull` + open 이슈 확인 (`gh issue list -R flow-tcg/brand-home --state open`)
+- 작업 시작 전: `git pull` + open 이슈 확인 (`gh issue list -R flow-tcg/flow-brand --state open`)
 - 모든 작업은 `work-log.md` 상단에 기록
 - 완료 조건 검증 후 GitHub 이슈에 결과 코멘트 (미해결이 있으면 close하지 않음)
 - 라이브 검증은 상태코드만으로 판정하지 않고 페이지 제목·본문으로 확인

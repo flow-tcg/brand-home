@@ -1,7 +1,8 @@
 # (주)플로우 — 진행 요약
 
-> 기준일: 2026-12-22 KST · 발송대상: woonjjang@ictact.kr  
-> 출처: `archivej/brand-home/work-log.md`  
+> 기준일: 2026-12-24 KST · 발송대상: woonjjang@ictact.kr  
+> 출처: `archivej/flow-brand/work-log.md`  
+> GitHub: `https://github.com/flow-tcg/flow-brand` (구 `flow-tcg/brand-home`, 2026-12-24 프로젝트명 교체)  
 > 사이트: **https://e-flow.co.kr** (도메인 통일 — 기존 `flow-brand.tcgc.uk`는 GSC 속성 삭제·참조 제거 완료)  
 > 발송: **수동** (agent 자동 발송 없음)
 

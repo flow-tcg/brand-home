@@ -1,7 +1,7 @@
 ---
 title: "(주)플로우 서비스 현황"
 description: "(주)플로우의 공식 홈페이지, EFLOW 시스템, 모바일 앱, Cloudflare Workers·D1 및 API 서비스 운영 현황 대시보드입니다."
-keywords: ["(주)플로우 서비스 현황", "EFLOW", "Cloudflare Workers", "D1", "brand-home"]
+keywords: ["(주)플로우 서비스 현황", "EFLOW", "Cloudflare Workers", "D1", "flow-brand"]
 date: 2026-08-22
 layout: "services-dashboard"
 type: "page"
