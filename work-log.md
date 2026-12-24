@@ -1,11 +1,7 @@
-# archivej/flow 작업 기록
-
-> 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
-
 ## 2026-12-24 — 푸터 메뉴 CLIENTS & PRODUCTS 전체 삭제 (#13)
 
-- **요청**: 소유자 지시로 푸터의  메뉴 블록 전체 삭제.
-- **처리**: 에서  컬럼(고객사 6개 링크) 제거, 를 2열( / )로 정돈. Hugo 클린 빌드 EXIT 0 확인 후 commit·push 및 Cloudflare Pages 배포.
+- **요청**: 소유자 지시로 푸터의 `CLIENTS & PRODUCTS` 메뉴 블록 전체 삭제.
+- **처리**: `layouts/_default/baseof.html`에서 `CLIENTS & PRODUCTS` 컬럼(고객사 6개 링크) 제거, `.footer-grid`를 2열(`EXPLORE` / `CONTACT & LINKS`)로 정돈. Hugo 클린 빌드 EXIT 0 확인 후 commit·push 및 Cloudflare Pages 배포.
 
 ## 2026-12-24 — 경쟁사 대비 기술 장점·21개 타깃 키워드·고객사 홈페이지 연결 SEO 전면 최적화 (#12)
 
