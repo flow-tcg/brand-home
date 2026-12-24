@@ -1,8 +1,9 @@
 ---
-title: "Android 앱 다운로드"
-description: "열수송관 TP 측정을 위한 (주)플로우 EFLOW SmartTP Android 앱(1.1.9, APK) 다운로드 및 설치 안내입니다."
-keywords: ["SmartTP", "EFLOW", "Android 앱", "APK 다운로드", "BLE", "FBL", "열수송관 TP 측정", "누수감시 앱"]
+title: "열수송관 현장 측정 앱(EFLOW SmartTP) Android 다운로드"
+description: "열수송관·열배관 TP 누수 측정을 위한 (주)플로우 EFLOW SmartTP Android 앱(1.1.9, APK) 다운로드 및 설치 안내 — BLE 기반 FBL·SLU 현장 측정 모바일 앱입니다."
+keywords: ["SmartTP", "EFLOW", "Android 앱", "APK 다운로드", "BLE", "Bluetooth Low Energy", "FBL", "SLU", "열수송관 누수 감시장치", "열배관 누수 감시장치", "열수송관 TP 측정", "누수감시 앱"]
 date: 2026-11-08
+lastmod: 2026-12-24
 layout: "android"
 type: "page"
 ---

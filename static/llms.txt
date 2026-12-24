@@ -1,34 +1,65 @@
 # (주)플로우 | Flow Co., Ltd.
 
-> 기술을 선도하는 기업 (주)플로우 — 열수송관(열배관) 누수 감시장치·무선통신 열수송관 누수 감시장치·WLU 호환 시스템 전문 기업입니다. 개발·생산·납품·설치·A/S를 원스톱으로 제공합니다.
-> A technology-leading company, Flow Co., Ltd. — one-stop developer and provider of district heating pipeline leak monitoring systems (SPM GIS, SLU, SLU Panel, Pipe Guard FT-500, TP GUARD, and EFLOW).
+> 기술을 선도하는 기업 (주)플로우 — 열수송관 누수 감시장치·열배관 누수 감시장치·무선통신 열수송관 누수 감시장치(WLU 완벽 호환)·지역난방 누수감시 시스템 전문 기업입니다. 개발·생산·납품·설치·A/S를 원스톱으로 제공합니다.
+> A technology-leading company, Flow Co., Ltd. — one-stop developer and provider of district heating pipeline leak detection devices and leak monitoring systems (SPM GIS, SLU, SLU Panel, Pipe Guard FT-500, TP GUARD, and EFLOW), KCMVP certified and fully WLU-compatible.
 
 ## About
 
-- **회사명**: (주)플로우 (Flow Co., Ltd. / ㈜플로우)
+- **회사명**: (주)플로우 (㈜플로우 / Flow Co., Ltd. / FLOW / EFLOW)
 - **설립**: 2019년 6월 17일 (기업부설연구소 인정)
 - **대표이사**: 한경수
-- **사업 영역**: 열수송관 누수 감시장치 · 열배관 누수 감시장치 · 무선통신 열수송관 누수 감시장치의 개발 · 생산 · 납품 · 설치 · A/S 원스톱 체계 및 BLE 기반 현장 측정 IoT 시스템(EFLOW) 운영
-- **주요 고객**: 한국지역난방공사, 인천공항에너지, 청라에너지, GS파워(GSP), DS파워, 휴세스, 지역난방안전, 인천종합에너지 등
-- **보유 인증**: KCMVP(한국지역난방공사 무선열수송관 누수감시장치 인증), ISO9001, ISO14001, MAIN-BIZ, PMS Level 3, 기술평가 T3, KC 인증, SKT 모뎀 인증, 전자파 적합 인증, 디자인특허(30-1277427), 기업부설연구소
+- **사업 영역**: 열수송관 누수 감시장치(District Heating Pipeline Leak Detection Device) · 열배관 누수 감시장치(Heat Pipe Leak Detection Device) · 무선통신 열수송관 누수 감시장치(Smart Leakdetect Unit, SLU)의 개발 · 생산 · 납품 · 설치 · A/S 원스톱 체계 및 지역난방(District Heating) 누수감시 시스템(SPM GIS·EFLOW) 운영
+- **보유 인증·지재권**: KCMVP(Korea Cryptographic Module Validation Program, 한국지역난방공사 무선열수송관 누수감시장치 단독 인증 F202S·F204S), ISO9001, ISO14001, MAIN-BIZ, PMS Level 3, 기술평가 T3, 가족친화인증, 직접생산확인, 벤처기업확인, 기업부설연구소, KC 인증, IP55 방수방진, 디자인특허 제30-1277427호(TP GUARD), 특허 제10-2062488호(스마트 T/P 누수 자동감지), 열배관 감시시스템용 판넬 디자인등록 제30-1119525호, SKT 모뎀 인증, 전자파 적합 인증
 - **문의**: flow001@e-flow.co.kr · Tel. +82-31-8068-5055 · 기업부설연구소 +82-31-8068-5057 · 경기도 안양시 만안구 시민대로 6 비02호
+
+## Key Technical Advantages (경쟁사 대비 기술 장점)
+
+- **초경량·초저전력 SLU**: 750g 경량(기존 3kg급 대비 1/4)·MAGNETIC 자석 탈부착·내부 안테나·16mA/h 저소비전력으로 소형 12V/12A 배터리·10W 태양전지 환경에서 하루 24회 측정 기준 4채널(F-204B) 4개월+, 2채널(F-202B) 7개월 이상 작동.
+- **기존 WLU 완벽 호환**: 기존 WLU(Wireless Leak Detection Unit) 판넬 결선과 소프트웨어에 그대로 호환되며 SURGE Protector 내장.
+- **LTE(SKT) + BLE 비개방 현장 점검**: LTE(Long Term Evolution) 무선통신으로 전송속도 최대 30% 향상·채널당 12초 이내 측정, BLE(Bluetooth Low Energy) 앱으로 판넬 개방 없이 상태·루프 측정.
+- **침수방어 지주형 판넬 & 특허 TP GUARD**: SUS304 1종·IP55 방수방진 지주형 조립식 판넬로 침수 보호 및 차량 충격 시 부분 교체 가능, TP GUARD 디자인특허(30-1277427)·한국지역난방공사 인증승인.
+- **OpenGIS 기반 SPM GIS**: Open Geographic Information System(OpenGIS) 컬러코드 주제도, 국토부 SHP 다운로드, PC·태블릿·Mac·휴대폰 무설치 Anywhere, Anytime 접속, 통합 현황판·실시간 SMS 경보.
 
 ## Pages
 
-- [홈](https://e-flow.co.kr/): (주)플로우 서비스·열수송관 누수 감시장치 라인업 및 운영 지도(Machine) 안내
-- [소개](https://e-flow.co.kr/about/): 회사 정체성 · FLOW History(2019–2025) · 제품 라인업(SPM GIS · SLU · SLU Panel · Pipe Guard FT-500 · TP GUARD) · 기술 스택 · 인증
-- [시스템 구조](https://e-flow.co.kr/system-structure/): BLE 기반 열수송관 누수감시시스템(EFLOW) 전체 아키텍처·측정 항목·앱/서버 연동 구조
+- [홈](https://e-flow.co.kr/): (주)플로우 열수송관 누수 감시장치 라인업·기술 장점·주요 고객사·FAQ·운영 지도
+- [소개](https://e-flow.co.kr/about/): 회사 정체성 · 경쟁사 대비 기술 장점 · FLOW History(2019–2025) · 6대 제품 라인업 · 기술 스택 · 보유 인증
+- [주요 고객사](https://e-flow.co.kr/clients/): 고객사별 공식 홈페이지 연결 및 납품·유지관리·인증 실적
+- [시스템 구조](https://e-flow.co.kr/system-structure/): BLE 기반 열수송관 누수감시시스템(EFLOW·SPM GIS·SLU) 전체 아키텍처·측정 항목·앱/서버 연동 구조
 - [서비스 현황](https://e-flow.co.kr/services-dashboard/): 서비스 위계 구조·운영 상태 대시보드
 - [Android 앱](https://e-flow.co.kr/android/): 현장 측정용 EFLOW SmartTP Android 앱(v1.1.9, APK) 다운로드 및 설치 안내
 
 ## Products & Features
 
-- **SPM GIS (Smart Pipeline Monitoring GIS)**: OpenGIS 기반 지리정보·컬러코드로 열수송관 상태(보온재/감지선/통신)를 시각화하는 열배관 누수감시 서버. Windows·태블릿PC·Mac·휴대폰 등 다양한 환경에서 Anywhere, Anytime 접속을 지원하며, 감시장치·맨홀·핸드홀·TP 시설물 데이터화(엑셀 업로드), 점검·보수 이력(사진·추이 그래프), 루프 추이 조회(절연저항·루프저항·절연레벨), 미전송·배터리 경보(말풍선·SMS)를 제공. MariaDB·Spring·반응형 웹(Bootstrap) 기반.
-- **SLU (Smart Leakdetect Unit — 무선통신 열수송관 누수 감시장치)**: LTE(SKT) 무선통신 및 BLE 로컬 제어 기반의 장수명 무선측정장치. 12V 65A 연축전지 기준 하루 24회 측정 시 F-204B(4채널) 4개월+, F-202B(2채널) 7개월+ 작동. **기존 WLU 제품과 완벽 호환**되어 기존 판넬 결선을 그대로 사용하며 SURGE Protector 내장. MAGNETIC 탈부착·750g 경량·내부 안테나 설계, 채널당 12초 이내 측정·LTE 통신속도 최대 30% 향상, KC·SKT 모뎀·전자파 적합 인증 획득.
+- **SPM GIS (Smart Pipeline Monitoring GIS — 열수송관 누수감시 서버)**: OpenGIS 기반 지리정보·컬러코드로 열수송관 상태(보온재/감지선/통신)를 시각화하는 열배관 누수 감시 서버. Windows·태블릿PC·Mac·휴대폰 등 다양한 환경에서 Anywhere, Anytime 접속을 지원하며, 감시장치·맨홀·핸드홀·TP 시설물 데이터화(엑셀 업로드), 국토부 SHP 변환 다운로드, 점검·보수 이력(사진·추이 그래프), 루프 추이 조회(절연저항·루프저항·절연레벨), 통합 현황판·미전송·배터리 경보(말풍선·SMS)를 제공.
+- **SLU (Smart Leakdetect Unit / Smart Leak Detection Unit — 무선통신 열수송관 누수 감시장치)**: LTE(SKT) 무선통신 및 BLE 로컬 제어 기반의 초경량·장수명 무선측정장치. 750g 경량·16mA/h 초저전력으로 소형 12V/12A 배터리·10W 태양전지 기준 하루 24회 측정 시 F-204B(4채널) 4개월+, F-202B(2채널) 7개월+ 작동. **기존 WLU(Wireless Leak Detection Unit) 제품과 완벽 호환**되어 기존 판넬 결선을 그대로 사용하며 SURGE Protector 내장. MAGNETIC 탈부착·내부 안테나 설계, 채널당 12초 이내 측정·LTE 통신속도 최대 30% 향상, KCMVP·KC·SKT 모뎀·전자파 적합 인증 획득.
 - **SLU Panel (무선측정장치 판넬)**: SUS304 1종·IP55 방수방진·지주형 구조로 침수 시 장비와 배터리를 보호하는 조립형 분리 보수 판넬. 컨트롤러 일체형 단결정 태양전지(10~20W), 산업용 밀폐형 납축전지, 발주사 CI 레이저 각인 지원.
-- **Pipe Guard (FT-500 — 휴대용 현장측정장치)**: 470g 초경량(타사 대비 약 60% 절감)·대화면 TFT COLOR LCD·Type-C 충전·1회 충전 약 300회 측정 지원. 지역난방안전(주) 납품.
-- **TP GUARD (Test Point Panel Cover)**: 디자인특허(30-1277427, 2024.12.31~2044.11.30) 및 한국지역난방공사 인증승인 제품으로, 주물·SUS TP 시설물과 보행자를 보호하는 커버(한국지역난방공사 약 1,000여 개소 공급).
+- **Pipe Guard (FT-500 — 휴대용 현장측정장치)**: 470g 초경량(타사 대비 약 60% 절감)·타사 대비 50% 콤팩트 사이즈·대화면 TFT COLOR LCD(약 2.5배)·Type-C 충전·1회 충전 약 300회 측정 지원. 지역난방안전(주) 납품.
+- **TP GUARD (Test Point Panel Cover / 초기 명칭 TP COVER)**: 디자인특허(30-1277427, 2024.12.31~2044.11.30) 및 한국지역난방공사 인증승인·중소기업기술마켓 인증 제품으로, 주물·SUS TP 시설물과 보행자를 보호하는 커버(한국지역난방공사 약 1,000여 개소 공급).
 - **EFLOW (BLE 기반 TP 측정 IoT 시스템)**: 현장 FBL(TP 측정 장비)이 BLE로 온도(TE)·감시 길이(LO)·절연 상태(LE)·누수 위치(PO)·배터리(BA)를 측정하고, Android(SmartTP v1.1.9)/iOS 모바일 앱과 관리자 SPA·Spring Boot / Cloudflare Workers·D1 서버로 연동하는 현장 누수 감시 체계.
+
+## Key Clients & Official Websites (주요 고객사 및 공식 홈페이지)
+
+- **한국지역난방공사 (KDHC — Korea District Heating Corporation)**: https://www.kdhc.co.kr (KCMVP 단독 인증, TP GUARD 약 1,000개소 공급, WLU 수리)
+- **인천공항에너지(주) (Incheon Airport Energy)**: https://www.iae.co.kr (유지관리·점검용역)
+- **청라에너지(주) (Cheongna Energy)**: http://www.e-cheongna.co.kr (유지보수·CEPIS/GIS 유지보수·감시장치 공급)
+- **GS파워(주) (GS Power)**: https://www.gspower.co.kr (부천 판넬·장비 공급, 서버 설치)
+- **(주)휴세스 (HUCES)**: https://www.huces.co.kr (무선 누수감시 시스템 납품·유지보수, 전용 판넬·TP GUARD)
+- **(주)지역난방안전 (Korea District Heating Safety)**: https://www.kdhsc.co.kr (WLU A/S·배터리·Pipe Guard FT-500 납품)
+- **인천종합에너지(주) (Incheon Total Energy)**: https://www.e-inteco.co.kr (감시장치·SERVER·판넬 납품)
+- **내포그린에너지(주) (Naepo Green Energy)**: http://www.npge.co.kr (무선 감시장치·서버 납품·SPM GIS 운영)
+- **대륜발전(주) (Daeryun Power)**: https://www.daeryunpower.com (누수감시 시스템 전체 점검)
+- **위드인천에너지(주) (구 미래엔인천에너지)**: https://www.withie.co.kr (열수송관 누수감시장치 공급)
+- **춘천에너지(주) (Chuncheon Energy)**: https://www.ccenergy.co.kr (열수송관 계전 공사)
+- **무림파워텍(주) (Moorim Powertech)**: http://www.moorimpowertech.co.kr (TP GUARD 시범설치·SPM GIS 운영)
+- **삼천리(주) (Samchully)**: https://www.samchully.co.kr
+- **부산환경공단 (Busan Environmental Corporation)**: https://www.beco.or.kr
+- **서울에너지공사 (Seoul Energy Corporation)**: https://www.i-se.co.kr
+- 그 외: DS파워, 부영산전, 에코엔비
+
+## Target Keywords (한·영 실제 명칭)
+
+열수송관(District Heating Pipeline / Heat Transport Pipe), 열수송관 누수 감시장치(District Heating Pipeline Leak Detection Device), 열수송관 누수감시 시스템(District Heating Pipeline Leak Monitoring System), 열배관 누수 감시장치(Heat Pipe Leak Detection Device), 열배관 누수감시(Heat Pipe Leak Monitoring), 무선통신 열수송관 누수 감시장치(Wireless District Heating Pipeline Leak Detection Device), 무선열배관감시장치(Wireless Heat Pipe Leak Detection Device), WLU(Wireless Leak Detection Unit), 지역난방(District Heating), SPM GIS(Smart Pipeline Monitoring GIS), SLU(Smart Leakdetect Unit / Smart Leak Detection Unit), Pipe Guard, FT-500, TP GUARD(Test Point Panel Cover), OpenGIS(Open Geographic Information System), LTE(Long Term Evolution), BLE(Bluetooth Low Energy), KCMVP(Korea Cryptographic Module Validation Program), EFLOW.
 
 ## Machine-readable
 

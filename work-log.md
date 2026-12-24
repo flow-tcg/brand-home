@@ -2,6 +2,16 @@
 
 > 기록 규칙: 최신 작업일을 항상 상단에 기록합니다.
 
+## 2026-12-24 — 경쟁사 대비 기술 장점·21개 타깃 키워드·고객사 홈페이지 연결 SEO 전면 최적화 (#12)
+
+- **요청**: 경쟁사(하우솔루션·지역난방안전)에 밀리지 않고 플로우의 기술 장점이 검색엔진에 잘 노출되도록 SEO 최적화, 고객사들의 홈페이지나 연결이 쉽게 노출되도록 점검·반영.
+- **SEO·사이트 구조 개선**:
+  - `config/_default/config.yml`: `disableKinds: [taxonomy, term, RSS]` 적용으로 빈 색인 페이지(`/categories/`, `/tags/`) 사이트맵 제거, `sitemap.xml` 정리 및 21개 타깃 키워드·영문 실제 명칭 확장.
+  - `layouts/_default/baseof.html` / `index.html` / `about.html` / `404.html`: 전 페이지 `<title>`·`<h1>`·`<meta name="description">`·`<meta name="keywords">` 최적화(`google-site-verification` 유지, 404 `noindex`), JSON-LD `@graph` 확장(`Organization.knowsAbout` 39개·`hasCredential` 16개·`OfferCatalog` 6개 `Service`, `AboutPage`, `CollectionPage`+`ItemList` 15개사, `FAQPage` 4문항, `BreadcrumbList`, `Product=0`).
+  - **경쟁사 대비 기술 장점 6종 반영**: 홈(`#why-flow`)·소개·`llms.txt`에 750g 초경량·16mA/h 초저전력 SLU, WLU 완벽 호환, LTE(SKT)+BLE 비개방 점검, SUS304·IP55 지주형 침수방어 판넬, OpenGIS SPM GIS, KCMVP 단독 인증·TP GUARD 특허 반영.
+  - **고객사 노출·공식 홈페이지 연결**: 신규 `/clients/` 페이지(`content/clients.md`, `layouts/page/clients.html`, `layouts/page/clients.md`) 신설 — HTTP 200 실측 검증된 15개 고객사·기관(한국지역난방공사·인천공항에너지·청라에너지·GS파워·휴세스·지역난방안전·인천종합에너지·내포그린에너지·대륜발전·위드인천에너지·춘천에너지·무림파워텍·삼천리·부산환경공단·서울에너지공사) 공식 홈페이지 아웃바운드 링크 및 납품 실적 수록, 홈·소개·푸터·`llms.txt`·`_headers`·`api-catalog`·`auth.md` 일괄 연결, `about.md` 이메일 오타(`e-flow.co.kr`) 수정.
+- **검증**: `mini`에서 `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0(15페이지, 정적 10, 경고 0), `google-site-verification` 유지·`Product=0`·15개 고객사 링크 HTTP 200 확인 후 commit·push 및 Cloudflare Pages(`flow-brand`) 배포.
+
 ## 2026-12-24 — 프로젝트명 `brand-home` → `flow-brand` 교체
 
 - **GitHub·로컬 경로 변경**: GitHub 저장소 `flow-tcg/brand-home` → `flow-tcg/flow-brand` 개명(기존 이슈·커밋 이력 및 GitHub 자동 리다이렉트 유지), 로컬 경로 `archivej/brand-home` → `archivej/flow-brand` 변경 및 `origin` URL(`https://github.com/flow-tcg/flow-brand.git`) 갱신 (`plans #295`).

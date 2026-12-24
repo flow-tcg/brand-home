@@ -1,32 +1,42 @@
 ---
-title: "(주)플로우 소개"
-description: "2019년 설립 (주)플로우는 열수송관(열배관) 누수감시 시스템 전문 기업으로, SPM GIS·SLU·SLU Panel·Pipe Guard(FT-500)·TP GUARD를 원스톱 제공합니다."
-keywords: ["(주)플로우", "회사소개", "열수송관", "열수송관 누수 감시장치", "열수송관 누수감시 시스템", "열배관 누수 감시장치", "열배관 누수감시", "무선통신 열수송관 누수 감시장치", "WLU", "SPM GIS", "SLU", "SLU Panel", "Pipe Guard", "FT-500", "TP GUARD", "지역난방", "KCMVP", "ISO9001", "기업부설연구소"]
-date: 2026-12-22
+title: "(주)플로우 소개·기술 장점·고객사 | 열수송관 누수 감시장치 전문 기업"
+description: "2019년 설립 (주)플로우(Flow Co., Ltd.)의 열수송관(열배관) 누수 감시장치·SPM GIS·SLU·SLU Panel·Pipe Guard FT-500·TP GUARD·EFLOW 기술 사양, 경쟁사 대비 기술 장점, 주요 고객사 및 보유 인증 안내입니다."
+keywords: ["(주)플로우", "㈜플로우", "회사소개", "열수송관", "열수송관 누수 감시장치", "열수송관 누수감시 시스템", "열배관 누수 감시장치", "열배관 누수감시", "무선통신 열수송관 누수 감시장치", "무선열배관감시장치", "WLU", "Wireless Leak Detection Unit", "지역난방", "SPM GIS", "Smart Pipeline Monitoring GIS", "SLU", "Smart Leakdetect Unit", "Smart Leak Detection Unit", "SLU Panel", "Pipe Guard", "FT-500", "TP GUARD", "Test Point Panel Cover", "OpenGIS", "LTE", "BLE", "KCMVP", "EFLOW", "ISO9001", "기업부설연구소"]
+date: 2026-12-24
 layout: "about"
 type: "page"
 ---
 
-> **기술을 선도하는 기업, ㈜플로우**
-> 열수송관 누수 감시장치·열배관 누수 감시장치·무선통신 열수송관 누수 감시장치(WLU 호환)의 개발·생산·납품·설치·A/S를 원스톱으로 제공합니다.
+> **기술을 선도하는 기업, ㈜플로우 (Flow Co., Ltd.)**
+> 열수송관 누수 감시장치·열배관 누수 감시장치·무선통신 열수송관 누수 감시장치(WLU 완벽 호환)와 지역난방 누수감시 시스템(SPM GIS·EFLOW)의 개발·생산·납품·설치·A/S를 원스톱으로 제공합니다.
 
 ## 회사 정체성
 
-(주)플로우는 2019년 설립 이래 **열수송관(열배관) 누수 감시장치 및 누수감시 시스템** 한 분야를 깊게 파고든 전문 기업입니다. 기업부설연구소를 중심으로 기존 WLU와 완벽 호환되는 무선통신 열수송관 누수 감시장치(SLU)부터 지리정보 기반 감시 서버(SPM GIS), 현장 측정 장비(Pipe Guard FT-500), 보호 커버(TP GUARD), BLE 기반 TP 측정 시스템(EFLOW)까지 시스템 전체를 자체 개발·생산하며, 국내 주요 지역난방 사업자에 공급하고 있습니다.
+(주)플로우는 2019년 설립 이래 **열수송관(열배관) 누수 감시장치 및 누수감시 시스템** 한 분야를 깊게 파고든 전문 기업입니다. 기업부설연구소를 중심으로 기존 WLU(Wireless Leak Detection Unit)와 완벽 호환되는 무선통신 열수송관 누수 감시장치(SLU)부터 지리정보 기반 감시 서버(SPM GIS), 현장 측정 장비(Pipe Guard FT-500), 보호 커버(TP GUARD), BLE 기반 TP 측정 시스템(EFLOW)까지 시스템 전체를 자체 개발·생산하며, 한국지역난방공사·인천공항에너지·청라에너지·GS파워·휴세스·지역난방안전 등 국내 주요 지역난방·집단에너지 사업자에 공급하고 있습니다.
 
 | 항목 | 내용 |
 |------|------|
-| 회사명 | ㈜플로우 |
+| 회사명 | ㈜플로우 (Flow Co., Ltd.) |
 | 대표이사 | 한경수 |
 | 설립일 | 2019년 6월 17일 |
 | 대표번호 | 031-8068-5055 |
 | 팩스 | 031-8068-5056 |
 | 기업부설연구소 | 031-8068-5057 |
-| 이메일 | flow001@eflow.co.kr |
+| 이메일 | flow001@e-flow.co.kr |
+| 소재지 | 경기도 안양시 만안구 시민대로 6 비02호 |
 
 - **사업 도메인**: 열수송관 누수감시 시스템 (HW · 서버 · 현장 측정 · 시설물 보호)
 - **사업 방식**: 개발 · 생산 · 납품 · 설치 · A/S **원스톱 체계**
-- **핵심 고객**: 한국지역난방공사 · 인천공항에너지 · 청라에너지 · GS파워 · DS파워 · 휴세스 · 지역난방안전
+- **핵심 고객**: [한국지역난방공사](https://www.kdhc.co.kr) · [인천공항에너지](https://www.iae.co.kr) · [청라에너지](http://www.e-cheongna.co.kr) · [GS파워](https://www.gspower.co.kr) · [휴세스](https://www.huces.co.kr) · [지역난방안전](https://www.kdhsc.co.kr) · [인천종합에너지](https://www.e-inteco.co.kr) · [내포그린에너지](http://www.npge.co.kr) · [대륜발전](https://www.daeryunpower.com) · [위드인천에너지](https://www.withie.co.kr) · [춘천에너지](https://www.ccenergy.co.kr) · [무림파워텍](http://www.moorimpowertech.co.kr) · [삼천리](https://www.samchully.co.kr) · [부산환경공단](https://www.beco.or.kr) · DS파워 · 부영산전 — 전체 고객사 및 홈페이지 연결은 [주요 고객사 페이지](/clients/) 참고
+
+## 경쟁사 대비 (주)플로우의 기술 장점
+
+1. **초경량·초저전력 무선 감시장치(SLU)**: 750g 경량(기존 3kg급 대비 약 1/4)과 16mA/h 저소비전력으로 소형 12V/12A 배터리·10W 태양전지 구성만으로 4채널(F-204B) 4개월 이상, 2채널(F-202B) 7개월 이상 동작.
+2. **기존 WLU(Wireless Leak Detection Unit) 완벽 호환**: 기존 판넬 결선을 그대로 사용하고 SURGE Protector를 내장해 기존 설비 교체 비용과 공사 부담 최소화.
+3. **LTE(SKT) + BLE 앱 기반 비개방 점검**: LTE(Long Term Evolution)망으로 전송속도 최대 30% 향상·채널당 12초 이내 측정, BLE(Bluetooth Low Energy)로 판넬 도어를 열지 않고 현장에서 장비 상태·루프 측정.
+4. **지주형 침수방어·분리 보수 판넬(SLU Panel)**: SUS304 1종·IP55 방수방진 구조로 침수 시 장비·배터리 보호, 차량 타격 시 해당 부위만 부분 교체 가능, 발주사 CI 레이저 각인.
+5. **OpenGIS 기반 SPM GIS 서버**: Open Geographic Information System(OpenGIS) 기반 컬러코드 주제도, 국토부 SHP 파일 변환·다운로드, PC·태블릿·Mac·휴대폰 Anywhere, Anytime 무설치 접속, 통합 현황판·실시간 SMS 경보.
+6. **국가 인증·디자인특허·원스톱 수행**: KCMVP(Korea Cryptographic Module Validation Program) 한국지역난방공사 단독 인증, 스마트 T/P 시스템 특허(제10-2062488호), 판넬 디자인등록(제30-1119525호), TP GUARD 디자인특허(제30-1277427호)·한국지역난방공사 인증승인.
 
 ## FLOW History
 
@@ -55,8 +65,8 @@ type: "page"
 | 연도 | 주요 이력 |
 |------|----------|
 | 2023 | 청라에너지 [열수송망 공간정보시스템] 유지보수 업체 선정 |
-| 2023 | 휴세스 / GS POWER / 청라에너지 / 위드인천에너지 감시장치 공급 |
-| 2023 | INTECO 열수송관 누수감시장치 및 SERVER 납품 |
+| 2023 | 휴세스 / GS POWER / 청라에너지 / 위드인천에너지(구 미래엔인천에너지) 감시장치 공급 |
+| 2023 | INTECO(현 인천종합에너지) 열수송관 누수감시장치 및 SERVER 납품 |
 | 2023 | 경영혁신형 중소기업 인증(MAIN-BIZ) · 가족친화인증(여성가족부) · 생산성 경영체제 PMS 3 LEVEL · 기술평가 T3 인증 |
 | 2024 | 한국지역난방공사 무선열수송관 누수감시장치 인증 (KCMVP-단독) |
 | 2024 | 휴세스 누수감시 시스템 유지보수 계약 · 대륜발전 누수감시 시스템 전체 점검 |
@@ -69,35 +79,36 @@ type: "page"
 
 ## 제품 라인업
 
-### SPM GIS — Smart Pipeline Monitoring GIS (열배관 누수 감시 서버)
+### SPM GIS — Smart Pipeline Monitoring GIS (열수송관·열배관 누수 감시 서버)
 
-지리정보시스템 기반의 열수송관·열배관 누수 감시 서버입니다. 위치정보(GIS)와 컬러코드로 열수송관 상태를 확인하고, PC·태블릿·Mac·휴대폰 등 다양한 환경에서 **Anywhere, Anytime** 접속할 수 있습니다.
+지리정보시스템(GIS) 기반의 열수송관·열배관 누수 감시 서버입니다. OpenGIS(Open Geographic Information System)와 컬러코드로 열수송관 상태를 직관적으로 확인하고, PC·태블릿·Mac·휴대폰 등 다양한 환경에서 **Anywhere, Anytime** 접속할 수 있습니다.
 
 - 지도 기반 열수송관 상태(보온재/감지선/통신 등) 그래픽 확인
 - 시설물(감시장치·맨홀·핸드홀·TP) 데이터화 및 웹 엑셀 업로드, 점검·보수 이력 관리
+- 국토부 양식 SHP 파일 변환·다운로드 및 웹 루프 생성·편집
 - 루프 추이 조회(절연저항/루프저항/절연레벨), 보수 전/후 이력 등록
-- 점검·보수일정 관리(달력), 미전송 알람, 판넬 경보(말풍선)
+- 통합 현황판, 점검·보수일정 관리(달력), 미전송 알람, 판넬 경보(말풍선)·실시간 SMS 발송
 
-### SLU — Smart Leakdetect Unit (무선통신 열수송관 누수 감시장치)
+### SLU — Smart Leakdetect Unit / Smart Leak Detection Unit (무선통신 열수송관 누수 감시장치)
 
 | 항목 | 내용 |
 |------|------|
-| Long Life Unit | 하루 24회 측정, F-204B(4채널) 4개월+ / F-202B(2채널) 7개월+ (12V 65A 연축전지 기준) |
-| 유지보수 | MAGNETIC 탈부착, 750g 경량, 대기 시 감지선 루프 형성, LED 로고·내부 안테나 |
-| 제어 | BLE + 앱으로 판넬 open 없이 상태·루프 측정 |
-| 호환성 | 기존 WLU 제품 완벽 호환, 기존 판넬 결선 그대로 사용, SURGE Protector 내장 |
-| 통신 | LTE(SKT) 무선통신으로 데이터 통신속도 최대 30%↑, 측정속도 채널당 12초 이내 |
-| 인증 | KCMVP 한국지역난방공사 인증, KC 인증, SKT 모뎀 인증, 전자파 적합 인증 |
+| Long Life Unit | 하루 24회 측정, 16mA/h 저소비전력, 소형 12V/12A 배터리 운용 기준 F-204B(4채널) 4개월+ / F-202B(2채널) 7개월+ |
+| 유지보수 | MAGNETIC 자석 탈부착, 750g 초경량, 대기 시 감지선 루프 형성, LED 로고·내부 안테나 |
+| 제어 | BLE(Bluetooth Low Energy) + 앱으로 판넬 open 없이 상태·루프 측정 |
+| 호환성 | 기존 WLU(Wireless Leak Detection Unit) 제품 완벽 호환, 기존 판넬 결선 그대로 사용, SURGE Protector 내장 |
+| 통신 | LTE(Long Term Evolution, SKT) 무선통신으로 전송속도 최대 30%↑, 측정속도 채널당 12초 이내 |
+| 인증 | KCMVP 한국지역난방공사 단독 인증, KC 인증, SKT 모뎀 인증, 전자파 적합 인증 |
 
 ### SLU Panel — 무선측정장치 판넬
 
 - **침수방어**: 지주형 판넬로 침수 시 장비·배터리 보호
 - **분리 보수**: 조립형 구조 — 차량 타격 시 부분 교체 가능
-- **재질**: SUS304 1종, IP55, 녹 발생 방지 (솔라가드 + 외판 + 내판 구성)
+- **재질**: SUS304 1종, IP55 방수방진, 녹 발생 방지 (솔라가드 + 외판 + 내판 구성)
 - **태양전원**: 컨트롤러 일체형 단결정 10~20W, 12V 산업용 밀폐형 Lead-Acid 배터리
 - **Identity**: 소형 디자인, 발주사 CI 레이저 각인
 
-### Pipe Guard (FT-500) — 현장측정장치
+### Pipe Guard (FT-500) — 휴대용 현장측정장치
 
 지역난방안전(주)에 공급한 휴대용 현장 측정 장비입니다.
 
@@ -115,13 +126,21 @@ type: "page"
 | 용도 | 시설물 보호, 보행자 보호 |
 | 설치 | 한국지역난방공사 약 1,000개소 · 무림파워텍 · 휴세스 시범설치 |
 
+### EFLOW — BLE 기반 TP 측정 IoT 시스템
+
+현장 FBL 측정 센서와 Android(SmartTP)·iOS 앱, 관리자 서버(Spring Boot·Cloudflare Workers/D1)를 BLE(Bluetooth Low Energy)·클라우드로 연결해 온도(TE)·감시 길이(LO)·절연 상태(LE)·누수 위치(PO)·배터리(BA)를 실시간 관리합니다. 상세 구조는 [시스템 구조](/system-structure/) 및 [Android 앱 다운로드](/android/) 페이지에서 확인할 수 있습니다.
+
+## 주요 고객사
+
+(주)플로우의 열수송관 누수 감시장치·SPM GIS·TP GUARD·FT-500은 한국지역난방공사, 인천공항에너지, 청라에너지, GS파워, 휴세스, 지역난방안전, 인천종합에너지, 춘천에너지, 대륜발전, 내포그린에너지, 위드인천에너지, 무림파워텍, 삼천리, 부산환경공단, DS파워, 부영산전 등에 공급·운영되고 있습니다. 고객사별 공식 홈페이지와 세부 납품 실적은 [주요 고객사 페이지](/clients/)에 정리되어 있습니다.
+
 ## 기술 키워드
 
 ### 기술 스택 (SPM GIS 서버)
 
 | 영역 | 기술 |
 |------|------|
-| GIS | OpenGIS · Shp 파일 변환 · 루프 신규/수정/삭제 툴 |
+| GIS | OpenGIS(Open Geographic Information System) · Shp 파일 변환 · 루프 신규/수정/삭제 툴 |
 | 데이터 | DBMS MariaDB (용량 제한 없음) |
 | 프레임워크 | Spring STS 4.3 · Tomcat 8 |
 | 웹 | 표준 웹서비스(JAX-WS) · HTML5 · 반응형 웹(Bootstrap, jQuery) |
@@ -144,11 +163,10 @@ SLU ⇄ (BLE Local Network) ⇄ 모바일 앱
 
 ### 보유 인증 · 지재권
 
-- **KCMVP** 한국지역난방공사 무선열수송관 누수감시장치 인증
-- **ISO9001 / ISO14001** · MAIN-BIZ · PMS · 가족친화인증 · 기술평가 T3
-- 특허: 스마트 T/P 시스템(누수 자동감지) · 열배관 감시시스템용 판넬 디자인
-- 벤처인증기업 · 기업부설연구소 · KC / SKT 모뎀 / 전자파 적합 인증
+- **KCMVP** (Korea Cryptographic Module Validation Program) — 한국지역난방공사 무선열수송관 누수감시장치 단독 인증 (모델 F202S, F204S)
+- **ISO9001 / ISO14001** · MAIN-BIZ · PMS Level 3 · 가족친화인증 · 기술평가 T3 · 직접생산확인 · 벤처인증기업 · 기업부설연구소
+- 특허: 스마트 T/P 시스템(제10-2062488호) · 열배관 감시시스템용 판넬 디자인등록(제30-1119525호) · TP GUARD 디자인특허(제30-1277427호) · 판넬 IP55 방수방진 시험성적서 · KC / SKT 모뎀 / 전자파 적합 인증
 
 ---
 
-*최종 업데이트: 2026-12-22 — 회사소개서 V2.0 (2025-10-29) 기준*
+*최종 업데이트: 2026-12-24 — 회사소개서 V2.0 (2025-10-29) 및 2027 SEO·고객사 연결 정비 반영*

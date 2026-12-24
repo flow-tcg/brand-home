@@ -8,7 +8,7 @@
 
 ## 한눈에 보기
 
-완료 15 · 미해결 0
+완료 16 · 미해결 0
 
 ## (주)플로우 브랜드 사이트 (e-flow.co.kr)
 
@@ -28,6 +28,8 @@
 - **완료**: 외부 링크 안전 설정 — 운영 링크는 새 창에서 열리도록 보안 설정 적용
 - **완료**: 구글 검색엔진(Google Search Console)에 사이트 등록·검증 — 최초 flow-brand.tcgc.uk 등록(11-27)에 이어 e-flow.co.kr로 이관 완료
 
+- **완료**: **경쟁사 대비 기술 장점·21개 타깃 키워드·고객사 15개 공식 홈페이지 연결 SEO 전면 최적화** — 빈 taxonomy 색인 제거, 전 페이지 메타·JSON-LD(`FAQPage`·`ItemList` 15개사)·`llms.txt` 정비, `/clients/` 고객사 전용 페이지 신설 및 15개 고객사 공식 홈페이지 연결 반영 (12-24) — [#12](https://github.com/flow-tcg/flow-brand/issues/12)
+
 ## 미해결
 
 - 없음 — [#3](https://github.com/flow-tcg/brand-home/issues/3)(404 가드)은 구현·라이브 검증 완료로 close 대상
@@ -36,6 +38,6 @@
 
 ## 참고
 
-- 사이트 구성: 홈(서비스·Machine 지도) · 소개(정체성·연혁·제품·기술) · 서비스 현황 대시보드 · 시스템 구조 · Android 다운로드
+- 사이트 구성: 홈(서비스·기술 장점·주요 고객사·FAQ·Machine 지도) · 소개(정체성·기술 장점·연혁·제품·기술) · 주요 고객사(`/clients/`, 15개 고객사 공식 홈페이지 연결) · 서비스 현황 대시보드 · 시스템 구조 · Android 다운로드
 - 운영 연계: 관리 화면(`eflow.tcgc.uk`)·관리 DB 현황을 서비스 대시보드에서 안내
 - GSC 운영 절차: `AGENTS.md` "GSC 운영" 절 · 도구 `plans/gsc/`

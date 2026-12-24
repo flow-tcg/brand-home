@@ -1,22 +1,20 @@
-{{ define "title" }}{{ .Site.Title }} — 연결을 설계합니다{{ end }}
-
 {{ define "main" }}
 <div class="home-page">
   <section class="home-hero" aria-labelledby="home-title">
     <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="hero-kicker"><span class="status-dot"></span> FLOW / 2026</div>
-    <h1 id="home-title">복잡한 현장을<br>명확한 흐름으로.</h1>
+    <div class="hero-kicker"><span class="status-dot"></span> KCMVP CERTIFIED · WLU COMPATIBLE · FLOW</div>
+    <h1 id="home-title">열수송관·열배관 누수 감시장치<br><span class="hero-brand">(주)플로우</span></h1>
     <div class="hero-bottom">
-      <p class="hero-lede">(주)플로우는 현장의 데이터와 사람의 일을 연결하는 서비스를 만듭니다.</p>
-      <a class="arrow-link" href="#machine">Machine 보기 <span>↘</span></a>
+      <p class="hero-lede">KCMVP 한국지역난방공사 단독 인증과 기존 WLU 완벽 호환, 750g 초경량·초저전력 무선 감시장치(SLU)와 SPM GIS·TP GUARD로 지역난방 누수감시의 표준을 만듭니다.</p>
+      <a class="arrow-link" href="#why-flow">기술 장점 보기 <span>↘</span></a>
     </div>
   </section>
 
   <section class="home-intro" aria-label="플로우 소개">
     <p class="section-label">01 / WHAT WE DO</p>
     <div class="intro-grid">
-      <h2>현장에서 시작해,<br>운영의 언어로 답합니다.</h2>
-      <p>(주)플로우는 2019년 설립 이래 열수송관 누수 감시장치와 열배관 누수 감시장치를 개발·생산·납품·설치·A/S 원스톱으로 제공합니다. 무선통신 열수송관 누수 감시장치(SLU)와 기존 WLU 호환 시스템, 지리정보 기반 SPM GIS 서버, BLE 현장 측정 시스템(EFLOW)으로 지역난방 현장의 측정부터 판단까지 하나의 흐름으로 연결합니다.</p>
+      <h2>지역난방 현장에서 시작해,<br>운영의 언어로 답합니다.</h2>
+      <p>(주)플로우(Flow Co., Ltd.)는 2019년 설립 이래 열수송관 누수 감시장치와 열배관 누수 감시장치를 개발·생산·납품·설치·A/S 원스톱으로 제공합니다. 무선통신 열수송관 누수 감시장치(Smart Leakdetect Unit, SLU)와 기존 WLU(Wireless Leak Detection Unit) 호환 시스템, OpenGIS 기반 SPM GIS 서버, 현장 측정 IoT 시스템(EFLOW)으로 측정부터 판단까지 하나의 흐름으로 연결합니다.</p>
     </div>
   </section>
 
@@ -24,70 +22,200 @@
     <div class="section-heading">
       <div>
         <p class="section-label">02 / PRODUCTS &amp; FEATURES</p>
-        <h2 id="products-title">열수송관 누수 감시장치 라인업</h2>
+        <h2 id="products-title">열수송관 누수 감시장치 · 누수감시 시스템 라인업</h2>
       </div>
       <a class="arrow-link" href="{{ "about/" | relURL }}">제품 상세 보기 <span>↗</span></a>
     </div>
     <div class="product-grid">
       <article class="product-card">
-        <span class="product-tag">SERVER · GIS</span>
-        <h3>SPM GIS</h3>
-        <p>OpenGIS 기반 컬러코드로 열수송관 상태(보온재·감지선·통신)를 시각화하는 열배관 누수 감시 서버. PC·태블릿·모바일 접속, 시설물·점검 이력 관리, 루프 추이 조회와 경보를 제공합니다.</p>
+        <span class="product-tag">SERVER · OPENGIS</span>
+        <h3>SPM GIS (Smart Pipeline Monitoring GIS)</h3>
+        <p>Open Geographic Information System(OpenGIS) 기반 컬러코드로 열수송관 상태(보온재·감지선·통신)를 시각화하는 열배관 누수 감시 서버. PC·태블릿·Mac·휴대폰 무설치 접속, 국토부 SHP 다운로드, 통합 현황판·실시간 SMS 경보를 제공합니다.</p>
       </article>
       <article class="product-card">
-        <span class="product-tag">WIRELESS · LTE / BLE</span>
-        <h3>SLU · WLU 호환 무선 감시장치</h3>
-        <p>LTE(SKT) 무선통신과 BLE 앱 제어를 지원하는 무선통신 열수송관 누수 감시장치. 기존 WLU 결선·판넬과 완벽 호환되며, 750g 경량·MAGNETIC 탈부착·SURGE Protector를 내장했습니다.</p>
+        <span class="product-tag">WIRELESS · LTE / BLE · KCMVP</span>
+        <h3>SLU (Smart Leakdetect Unit) · WLU 완벽 호환</h3>
+        <p>LTE(Long Term Evolution, SKT) 무선통신과 BLE(Bluetooth Low Energy) 앱 제어를 지원하는 무선통신 열수송관 누수 감시장치. 750g 초경량·16mA/h 초저전력·자석 탈부착·SURGE Protector 내장, 채널당 12초 이내 측정, 한국지역난방공사 KCMVP 단독 인증.</p>
       </article>
       <article class="product-card">
-        <span class="product-tag">PANEL · SOLAR / IP55</span>
-        <h3>SLU Panel</h3>
-        <p>SUS304 1종·IP55 지주형 판넬로 침수 시 장비와 배터리를 보호하고 차량 타격 시 부분 교체가 가능합니다. 10~20W 단결정 태양전지와 발주사 CI 레이저 각인을 지원합니다.</p>
+        <span class="product-tag">PANEL · SUS304 / IP55</span>
+        <h3>SLU Panel (무선측정장치 판넬)</h3>
+        <p>SUS304 1종·IP55 방수방진 지주형 판넬로 침수 시 장비와 배터리를 보호하고 차량 타격 시 부분 교체가 가능합니다. 10~20W 단결정 태양전지와 발주사 CI 레이저 각인을 지원합니다.</p>
       </article>
       <article class="product-card">
-        <span class="product-tag">FIELD · HANDHELD</span>
-        <h3>Pipe Guard (FT-500) &amp; TP GUARD</h3>
-        <p>470g 초경량·대화면 TFT COLOR LCD 현장측정장치(FT-500)와 디자인특허(30-1277427)·한국지역난방공사 인증 TP 보호 커버(TP GUARD)로 현장 점검과 시설물 안전을 지원합니다.</p>
+        <span class="product-tag">FIELD &amp; COVER · PATENT</span>
+        <h3>Pipe Guard (FT-500) · TP GUARD · EFLOW</h3>
+        <p>470g 초경량·대화면 TFT COLOR LCD 현장측정장치(Pipe Guard FT-500), 디자인특허(30-1277427)·한국지역난방공사 약 1,000개소 공급 Test Point Panel Cover(TP GUARD), BLE 기반 현장 측정 IoT 시스템(EFLOW)을 함께 운영합니다.</p>
       </article>
     </div>
   </section>
 
-  <section class="home-services" aria-labelledby="services-title">
+  <section id="why-flow" class="home-products" aria-labelledby="why-flow-title">
     <div class="section-heading">
       <div>
-        <p class="section-label">03 / OUR SERVICES</p>
-        <h2 id="services-title">우리가 운영하는 것들</h2>
+        <p class="section-label">03 / WHY FLOW — TECHNICAL ADVANTAGES</p>
+        <h2 id="why-flow-title">경쟁사·기존 장비 대비 (주)플로우의 기술 장점</h2>
+      </div>
+      <a class="arrow-link" href="{{ "about/" | relURL }}">전체 사양 보기 <span>↗</span></a>
+    </div>
+    <div class="tech-grid">
+      <article class="tech-card">
+        <span class="tech-card-tag">01 · 초경량 &amp; 자석 탈부착</span>
+        <h3>750g SLU — 기존 3kg급 대비 1/4 무게</h3>
+        <p>MAGNETIC 자석 탈부착 방식으로 판넬 내부 탈착·교체가 빠르고 이송 부담이 적으며, 내부 안테나 설계로 외부 돌출부가 없습니다.</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-card-tag">02 · 초저전력 &amp; 장수명</span>
+        <h3>16mA/h 소비전력 — 4~7개월 연속 작동</h3>
+        <p>타사 대비 현저히 낮은 소비전력으로 소형 12V/12A 배터리와 10W 태양전지만으로 하루 24회 측정 기준 4채널 4개월+, 2채널 7개월 이상 작동합니다.</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-card-tag">03 · 완벽 호환</span>
+        <h3>기존 WLU 판넬·결선 100% 호환</h3>
+        <p>기존 WLU(Wireless Leak Detection Unit) 소프트웨어와 판넬 결선을 그대로 재사용하고 SURGE Protector를 내장해 교체 공사 부담을 줄입니다.</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-card-tag">04 · LTE + BLE 현장 제어</span>
+        <h3>판넬 개방 없는 안전 점검</h3>
+        <p>LTE(SKT)망으로 전송속도 최대 30% 향상·채널당 12초 이내 측정, BLE 앱으로 판넬 도어를 열지 않고 현장에서 상태·루프를 측정합니다.</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-card-tag">05 · 침수방어 &amp; 특허 커버</span>
+        <h3>SUS304·IP55 판넬 &amp; TP GUARD 특허</h3>
+        <p>지주형 조립식 판넬로 침수 방어와 부분 교체가 가능하며, TP GUARD(Test Point Panel Cover)는 디자인특허(30-1277427)와 한난 인증을 보유합니다.</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-card-tag">06 · 검증된 신뢰성</span>
+        <h3>KCMVP 단독 인증 &amp; 원스톱 A/S</h3>
+        <p>한국지역난방공사 KCMVP(Korea Cryptographic Module Validation Program) 단독 인증, ISO9001·ISO14001·기업부설연구소 기반으로 개발부터 설치·A/S까지 직접 수행합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="clients" class="home-products" aria-labelledby="clients-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-label">04 / KEY CLIENTS &amp; OFFICIAL LINKS</p>
+        <h2 id="clients-title">주요 고객사 및 공식 홈페이지 연결</h2>
+      </div>
+      <a class="arrow-link" href="{{ "clients/" | relURL }}">고객사 전체·납품 실적 <span>↗</span></a>
+    </div>
+    <div class="client-grid">
+      <article class="client-card">
+        <div class="client-card-head">
+          <a class="client-name" href="https://www.kdhc.co.kr" target="_blank" rel="noopener external">한국지역난방공사</a>
+          <span class="client-domain">kdhc.co.kr</span>
+        </div>
+        <span class="client-en">Korea District Heating Corporation (KDHC)</span>
+        <p class="client-desc">KCMVP 무선열수송관 누수감시장치 단독 인증, TP GUARD 약 1,000개소 공급, 전체 WLU 수리</p>
+        <a class="client-link-btn" href="https://www.kdhc.co.kr" target="_blank" rel="noopener external" aria-label="한국지역난방공사 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+      </article>
+      <article class="client-card">
+        <div class="client-card-head">
+          <a class="client-name" href="https://www.iae.co.kr" target="_blank" rel="noopener external">인천공항에너지(주)</a>
+          <span class="client-domain">iae.co.kr</span>
+        </div>
+        <span class="client-en">Incheon Airport Energy (ICE)</span>
+        <p class="client-desc">열수송관 감시 시스템 유지관리·점검 용역(2021·2022), 누수감시장치 점검용역 낙찰(2025)</p>
+        <a class="client-link-btn" href="https://www.iae.co.kr" target="_blank" rel="noopener external" aria-label="인천공항에너지 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+      </article>
+      <article class="client-card">
+        <div class="client-card-head">
+          <a class="client-name" href="http://www.e-cheongna.co.kr" target="_blank" rel="noopener external">청라에너지(주)</a>
+          <span class="client-domain">e-cheongna.co.kr</span>
+        </div>
+        <span class="client-en">Cheongna Energy (CHERONA ENERGY)</span>
+        <p class="client-desc">감시 시스템 유지보수·열수송망 공간정보시스템(CEPIS/GIS) 유지보수·감시장치 공급</p>
+        <a class="client-link-btn" href="http://www.e-cheongna.co.kr" target="_blank" rel="noopener external" aria-label="청라에너지 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+      </article>
+      <article class="client-card">
+        <div class="client-card-head">
+          <a class="client-name" href="https://www.gspower.co.kr" target="_blank" rel="noopener external">GS파워(주)</a>
+          <span class="client-domain">gspower.co.kr</span>
+        </div>
+        <span class="client-en">GS Power (GSP)</span>
+        <p class="client-desc">부천 열수송관 누수감시장치용 판넬·장비 공급(2024·2025), 기존 운용 RACK 자사 서버 무상 설치</p>
+        <a class="client-link-btn" href="https://www.gspower.co.kr" target="_blank" rel="noopener external" aria-label="GS파워 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+      </article>
+      <article class="client-card">
+        <div class="client-card-head">
+          <a class="client-name" href="https://www.huces.co.kr" target="_blank" rel="noopener external">(주)휴세스</a>
+          <span class="client-domain">huces.co.kr</span>
+        </div>
+        <span class="client-en">HUCES</span>
+        <p class="client-desc">무선 열수송관 누수감시 시스템 납품·유지보수, 전용 CI 각인 판넬·TP GUARD 시범설치</p>
+        <a class="client-link-btn" href="https://www.huces.co.kr" target="_blank" rel="noopener external" aria-label="휴세스 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+      </article>
+      <article class="client-card">
+        <div class="client-card-head">
+          <a class="client-name" href="https://www.kdhsc.co.kr" target="_blank" rel="noopener external">(주)지역난방안전</a>
+          <span class="client-domain">kdhsc.co.kr</span>
+        </div>
+        <span class="client-en">Korea District Heating Safety</span>
+        <p class="client-desc">WLU A/S·WPS/485 통신케이블·배터리 공급, 휴대용 현장측정장치(Pipe Guard FT-500) 납품</p>
+        <a class="client-link-btn" href="https://www.kdhsc.co.kr" target="_blank" rel="noopener external" aria-label="지역난방안전 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+      </article>
+      <article class="client-card">
+        <div class="client-card-head">
+          <a class="client-name" href="https://www.e-inteco.co.kr" target="_blank" rel="noopener external">인천종합에너지(주)</a>
+          <span class="client-domain">e-inteco.co.kr</span>
+        </div>
+        <span class="client-en">Incheon Total Energy (구 INTECO)</span>
+        <p class="client-desc">열수송관 누수감시장치 및 SERVER 납품(2023), 감시장치 및 판넬 공급(2025)</p>
+        <a class="client-link-btn" href="https://www.e-inteco.co.kr" target="_blank" rel="noopener external" aria-label="인천종합에너지 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+      </article>
+      <article class="client-card">
+        <div class="client-card-head">
+          <a class="client-name" href="http://www.npge.co.kr" target="_blank" rel="noopener external">내포그린에너지(주)</a>
+          <span class="client-domain">npge.co.kr</span>
+        </div>
+        <span class="client-en">Naepo Green Energy (NPGE)</span>
+        <p class="client-desc">무선 열배관 감시장치 및 서버 납품(2022), 현장 설치·SPM GIS 운영</p>
+        <a class="client-link-btn" href="http://www.npge.co.kr" target="_blank" rel="noopener external" aria-label="내포그린에너지 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+      </article>
+      <article class="client-card">
+        <div class="client-card-head">
+          <a class="client-name" href="https://www.daeryunpower.com" target="_blank" rel="noopener external">대륜발전(주) 외 7개사</a>
+          <span class="client-domain">+ 7 CLIENTS</span>
+        </div>
+        <span class="client-en">위드인천에너지 · 춘천에너지 · 무림파워텍 · 삼천리 · 부산환경공단 · 서울에너지공사 · DS파워</span>
+        <p class="client-desc">열수송관 누수감시장치 공급, 전체 점검, 계전 공사, TP GUARD 시범설치 등</p>
+        <a class="client-link-btn" href="{{ "clients/" | relURL }}">15개 고객사 전체 보기 →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="home-products" aria-labelledby="faq-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-label">05 / FREQUENTLY ASKED QUESTIONS</p>
+        <h2 id="faq-title">열수송관 누수 감시장치 자주 묻는 질문</h2>
       </div>
     </div>
-    <div class="service-grid">
-      <a class="service-card service-card-main" href="#machine">
-        <span class="card-index">01</span>
-        <span class="card-icon">↗</span>
-        <h3>운영 시스템</h3>
-        <p>서비스 현황과 관리 데이터를 한눈에 보는 운영의 중심.</p>
-        <span class="card-link">Machine에서 보기 <b>→</b></span>
-      </a>
-      <a class="service-card" href="{{ "android/" | relURL }}">
-        <span class="card-index">02</span>
-        <span class="card-icon">⌁</span>
-        <h3>모바일 서비스</h3>
-        <p>현장의 측정과 기록을 더 가까운 도구로.</p>
-        <span class="card-link">Android 앱 <b>→</b></span>
-      </a>
-      <a class="service-card" href="{{ "system-structure/" | relURL }}">
-        <span class="card-index">03</span>
-        <span class="card-icon">◎</span>
-        <h3>데이터 &amp; API</h3>
-        <p>안정적인 시스템 구조와 확장 가능한 데이터 흐름.</p>
-        <span class="card-link">구조 살펴보기 <b>→</b></span>
-      </a>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>Q. 기존 WLU 감시장치를 (주)플로우 SLU로 교체할 수 있나요?</h3>
+        <p>네, SLU(Smart Leakdetect Unit / Smart Leak Detection Unit)는 기존 WLU(Wireless Leak Detection Unit) 제품 및 판넬 결선과 완벽 호환되며 SURGE Protector를 내장해 기존 배선을 그대로 사용할 수 있습니다.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Q. (주)플로우의 주요 기술 인증과 납품 고객사는 어디인가요?</h3>
+        <p>한국지역난방공사 KCMVP(Korea Cryptographic Module Validation Program) 단독 인증, ISO9001·ISO14001, MAIN-BIZ, PMS Level 3, 기술평가 T3, TP GUARD 디자인특허(30-1277427)를 보유하고 있으며 한국지역난방공사, 인천공항에너지, 청라에너지, GS파워, 휴세스, 지역난방안전 등에 공급·유지관리하고 있습니다.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Q. SLU와 SPM GIS의 기술적 장점은 무엇인가요?</h3>
+        <p>SLU는 750g 초경량·16mA/h 초저전력으로 소형 배터리·태양전지만으로 4~7개월 작동하며, LTE(SKT)·BLE 앱 제어와 채널당 12초 이내 측정을 지원합니다. SPM GIS는 OpenGIS 기반 컬러코드 주제도와 국토부 SHP 변환, PC·태블릿·모바일 무설치 접속을 제공합니다.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Q. TP GUARD는 어떤 제품인가요?</h3>
+        <p>TP GUARD(Test Point Panel Cover)는 디자인특허(30-1277427, 2024.12.31~2044.11.30)와 한국지역난방공사 인증승인을 받은 스테인리스 Test Point 판넬 커버로, 시설물과 보행자 보호를 위해 한국지역난방공사 약 1,000개소에 공급되었습니다.</p>
+      </article>
     </div>
   </section>
 
   <section id="machine" class="home-machine" aria-labelledby="machine-title">
     <div class="machine-heading">
       <div>
-        <p class="section-label">04 / OPERATING MAP</p>
+        <p class="section-label">06 / OPERATING MAP</p>
         <h2 id="machine-title">지금 플로우가<br>움직이는 방식</h2>
       </div>
       <p>대시보드의 정보를 운영 단위로 다시 묶었습니다. 각 영역을 눌러 현재 서비스의 역할과 상태를 확인할 수 있습니다.</p>
@@ -95,44 +223,29 @@
     <div class="machine-list">
       <details open>
         <summary><span class="machine-no">01</span><strong>웹 서비스</strong><span class="machine-status live">운영 중</span></summary>
-        <div class="machine-detail"><p>공식 홈페이지에서 회사 서비스와 기술 정보를 안내합니다.</p><a href="/about/">회사 소개 보기 →</a></div>
+        <div class="machine-detail"><p>공식 홈페이지에서 회사 서비스, 기술 장점, 고객사 연결 정보를 안내합니다.</p><a href="/about/">회사 소개 보기 →</a></div>
       </details>
       <details>
         <summary><span class="machine-no">02</span><strong>모바일 서비스</strong><span class="machine-status progress">개발 중</span></summary>
-        <div class="machine-detail"><p>Android와 iOS 앱이 현장의 측정과 기록을 가까이에서 지원합니다.</p><a href="{{ "android/" | relURL }}">Android 앱 보기 →</a></div>
+        <div class="machine-detail"><p>Android(SmartTP)와 iOS 앱이 BLE 현장의 측정과 기록을 가까이에서 지원합니다.</p><a href="{{ "android/" | relURL }}">Android 앱 보기 →</a></div>
       </details>
       <details>
         <summary><span class="machine-no">03</span><strong>백엔드 &amp; API</strong><span class="machine-status live">운영 중</span></summary>
-        <div class="machine-detail"><p>API와 Cloudflare D1 데이터베이스가 서비스의 흐름을 안정적으로 이어줍니다.</p><a href="{{ "system-structure/" | relURL }}">시스템 구조 보기 →</a></div>
+        <div class="machine-detail"><p>API와 Cloudflare D1 데이터베이스가 EFLOW 서비스의 흐름을 안정적으로 이어줍니다.</p><a href="{{ "system-structure/" | relURL }}">시스템 구조 보기 →</a></div>
       </details>
-    </div>
-  </section>
-
-  <section class="home-flow" aria-label="서비스 구조">
-    <div>
-      <p class="section-label">05 / THE FLOW</p>
-      <h2>측정에서<br>판단까지.</h2>
-    </div>
-    <div class="flow-line" aria-label="데이터 흐름">
-      <div><span>01</span><strong>현장</strong><small>현장 FBL · SLU 측정</small></div>
-      <i></i>
-      <div><span>02</span><strong>연결</strong><small>BLE · LTE · SPM GIS 연동</small></div>
-      <i></i>
-      <div><span>03</span><strong>운영</strong><small>절연 추이 분석 · 경보</small></div>
     </div>
   </section>
 
   <section class="home-contact">
-    <p class="section-label">06 / KEEP IN TOUCH</p>
+    <p class="section-label">07 / KEEP IN TOUCH</p>
     <div class="contact-row">
-      <h2>함께 더 나은 흐름을<br>만들어 보세요.</h2>
-      <a class="contact-button" href="{{ "about/" | relURL }}">플로우 알아보기 <span>↗</span></a>
+      <h2>열수송관 누수 감시,<br>(주)플로우와 상담하세요.</h2>
+      <a class="contact-button" href="{{ "clients/" | relURL }}">고객사·레퍼런스 보기 <span>↗</span></a>
     </div>
   </section>
 </div>
 
 <style>
-  /* Home — jydh benchmark: white paper, hairline dividers, monochrome ink */
   .home-page {
     --home-ink: #111111;
     --home-muted: #555555;
@@ -143,11 +256,10 @@
   .home-page h1, .home-page h2, .home-page h3 { color: var(--home-ink); }
   .home-page a { color: inherit; }
 
-  /* hero — light paper, hairline circle art */
   .home-hero {
     position: relative;
     overflow: hidden;
-    min-height: min(64vh, 680px);
+    min-height: min(62vh, 640px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -166,21 +278,8 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  .hero-kicker {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--home-subtle);
-  }
-  .status-dot {
-    width: 0.55rem;
-    height: 0.55rem;
-    background: var(--home-ink);
-    border-radius: 50%;
-    box-shadow: 0 0 0 0.3rem rgba(0, 0, 0, 0.06);
-  }
+  .hero-kicker { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.6rem; color: var(--home-subtle); }
+  .status-dot { width: 0.55rem; height: 0.55rem; background: var(--home-ink); border-radius: 50%; box-shadow: 0 0 0 0.3rem rgba(0, 0, 0, 0.06); }
   .hero-art {
     position: absolute;
     right: -8vw;
@@ -194,350 +293,89 @@
       repeating-linear-gradient(90deg, transparent 0 48px, rgba(0, 0, 0, 0.05) 49px 50px),
       repeating-linear-gradient(0deg, transparent 0 48px, rgba(0, 0, 0, 0.05) 49px 50px);
   }
-  .hero-art::before, .hero-art::after {
-    content: '';
-    position: absolute;
-    inset: 16%;
-    border: 1px solid var(--home-line);
-    border-radius: 50%;
-  }
-  .hero-art::after {
-    inset: 36%;
-    background: var(--home-soft);
-    border: 1px solid var(--home-line);
-  }
-  .hero-art span {
-    position: absolute;
-    z-index: 1;
-    width: 0.7rem;
-    height: 0.7rem;
-    border-radius: 50%;
-    background: var(--home-ink);
-  }
+  .hero-art::before, .hero-art::after { content: ''; position: absolute; inset: 16%; border: 1px solid var(--home-line); border-radius: 50%; }
+  .hero-art::after { inset: 36%; background: var(--home-soft); border: 1px solid var(--home-line); }
+  .hero-art span { position: absolute; z-index: 1; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--home-ink); }
   .hero-art span:nth-child(1) { left: 23%; top: 18%; }
   .hero-art span:nth-child(2) { right: 20%; top: 45%; background: var(--home-subtle); }
   .hero-art span:nth-child(3) { left: 40%; bottom: 13%; }
-  .home-hero h1 {
-    position: relative;
-    z-index: 1;
-    max-width: 960px;
-    margin: 3rem 0;
-    color: var(--home-ink);
-    font-size: clamp(3rem, 9vw, 7.5rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-  }
-  .hero-bottom {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-  .hero-lede {
-    position: relative;
-    z-index: 1;
-    max-width: 27rem;
-    margin: 0;
-    color: var(--home-muted) !important;
-    font-size: clamp(1rem, 1.8vw, 1.125rem);
-    line-height: 1.875;
-  }
+  .home-hero h1 { position: relative; z-index: 1; max-width: 960px; margin: 2.5rem 0; color: var(--home-ink); font-size: clamp(2.1rem, 5.4vw, 4.5rem); font-weight: 700; line-height: 1.16; letter-spacing: -0.03em; word-break: keep-all; overflow-wrap: break-word; }
+  .home-hero h1 .hero-brand { display: inline-block; font-size: 0.92em; margin-top: 0.15em; }
+  .hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .hero-lede { position: relative; z-index: 1; max-width: 34rem; margin: 0; color: var(--home-muted) !important; font-size: clamp(1rem, 1.6vw, 1.1rem); line-height: 1.8; }
   .arrow-link, .card-link { font-weight: 600; border: 0; }
-  .arrow-link {
-    position: relative;
-    z-index: 1;
-    white-space: nowrap;
-    padding: 0.75rem 1.5rem;
-    border-radius: 999px;
-    background: var(--home-ink);
-    color: #fff !important;
-    font-size: 0.9375rem;
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-  .arrow-link:hover {
-    background: #222;
-    transform: translateY(-1px);
-  }
+  .arrow-link { position: relative; z-index: 1; white-space: nowrap; padding: 0.75rem 1.5rem; border-radius: 999px; background: var(--home-ink); color: #fff !important; font-size: 0.9375rem; transition: background 0.2s ease, transform 0.2s ease; }
+  .arrow-link:hover { background: #222; transform: translateY(-1px); }
   .arrow-link span { margin-left: 0.4rem; }
 
-  /* sections — hairline separated, eyebrow labels */
   .home-intro, .home-products, .home-services, .home-flow, .home-contact, .home-machine {
-    padding: clamp(3.5rem, 7vw, 64px) 0;
+    padding: clamp(3.25rem, 6vw, 60px) 0;
     border-top: 1px solid var(--home-line);
     scroll-margin-top: 2rem;
   }
   .home-hero + .home-intro { border-top: 0; }
-  .section-label {
-    color: var(--home-ink) !important;
-    margin-bottom: 1.5rem;
-  }
-  .home-page h2 {
-    font-size: clamp(1.75rem, 3vw, 2.0625rem);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: 0.0025em;
-    margin: 0;
-  }
-  .intro-grid {
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 3rem;
-  }
-  .intro-grid > p {
-    max-width: 28rem;
-    align-self: end;
-    margin: 0;
-    color: var(--home-muted);
-    font-size: 1rem;
-    line-height: 1.875;
-  }
-  .section-heading { margin-bottom: 2.5rem; }
-  .section-heading .section-label { margin-bottom: 0.75rem; }
+  .section-label { color: var(--home-ink) !important; margin-bottom: 1.25rem; }
+  .home-page h2 { font-size: clamp(1.65rem, 2.8vw, 2.0625rem); font-weight: 700; line-height: 1.25; letter-spacing: 0.0025em; margin: 0; }
+  .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .intro-grid > p { max-width: 34rem; align-self: end; margin: 0; color: var(--home-muted); font-size: 1rem; line-height: 1.85; }
+  .section-heading { margin-bottom: 2rem; display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  .section-heading .section-label { margin-bottom: 0.65rem; }
 
-  /* product cards — monochrome hairline grid */
-  .product-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .product-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem;
-    background: var(--home-soft);
-    border: 1px solid var(--home-line);
-    border-radius: var(--radius);
-  }
-  .product-tag {
-    display: inline-block;
-    margin-bottom: 0.85rem;
-    color: var(--home-subtle);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-  }
-  .product-card h3 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.35;
-  }
-  .product-card p {
-    margin: 0.6rem 0 0;
-    color: var(--home-muted);
-    font-size: 0.9rem;
-    line-height: 1.75;
-  }
+  .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .product-card { display: flex; flex-direction: column; padding: 1.5rem; background: var(--home-soft); border: 1px solid var(--home-line); border-radius: var(--radius); }
+  .product-tag { display: inline-block; margin-bottom: 0.75rem; color: var(--home-subtle); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
+  .product-card h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .product-card p { margin: 0.6rem 0 0; color: var(--home-muted); font-size: 0.9rem; line-height: 1.72; }
 
-  /* service cards — white, hairline, jydh hover */
-  .service-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .service-card {
-    min-height: 20rem;
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--home-line);
-    border-radius: var(--radius);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-  .service-card:hover {
-    border-color: #222;
-    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.12);
-    transform: translateY(-3px);
-  }
-  .service-card-main {
-    background: var(--home-ink);
-    border-color: var(--home-ink);
-    color: #fff;
-  }
-  .service-card-main h3,
-  .service-card-main p,
-  .service-card-main .card-link,
-  .service-card-main .card-index { color: #fff !important; }
+  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service-card { min-height: 18rem; display: flex; flex-direction: column; padding: 1.5rem; background: var(--surface); border: 1px solid var(--home-line); border-radius: var(--radius); transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+  .service-card:hover { border-color: #222; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.12); transform: translateY(-3px); }
+  .service-card-main { background: var(--home-ink); border-color: var(--home-ink); color: #fff; }
+  .service-card-main h3, .service-card-main p, .service-card-main .card-link, .service-card-main .card-index { color: #fff !important; }
   .card-index { color: var(--home-subtle) !important; }
-  .card-icon {
-    margin: 2rem 0 1rem;
-    font-size: 2rem;
-    line-height: 1;
-    color: var(--home-ink);
-  }
+  .card-icon { margin: 1.5rem 0 0.8rem; font-size: 2rem; line-height: 1; color: var(--home-ink); }
   .service-card-main .card-icon { color: #fff; }
-  .service-card h3 {
-    font-size: 1.1875rem;
-    font-weight: 600;
-    letter-spacing: 0.0015em;
-  }
-  .service-card p {
-    margin: 0.7rem 0 1.5rem;
-    color: var(--home-muted);
-    font-size: 0.875rem;
-    line-height: 1.7;
-  }
-  .card-link {
-    margin-top: auto;
-    font-size: 0.875rem;
-    color: var(--home-ink);
-  }
+  .service-card h3 { font-size: 1.1875rem; font-weight: 600; }
+  .service-card p { margin: 0.6rem 0 1.25rem; color: var(--home-muted); font-size: 0.875rem; line-height: 1.7; }
+  .card-link { margin-top: auto; font-size: 0.875rem; color: var(--home-ink); }
   .card-link b { margin-left: 0.35rem; font-size: 1rem; }
 
-  /* machine list — hairline rows */
-  .machine-heading {
-    display: grid;
-    grid-template-columns: 1fr 0.75fr;
-    gap: 3rem;
-    align-items: end;
-    margin-bottom: 2.5rem;
-  }
-  .machine-heading > p {
-    max-width: 26rem;
-    margin: 0;
-    color: var(--home-muted);
-    line-height: 1.875;
-  }
+  .machine-heading { display: grid; grid-template-columns: 1fr 0.75fr; gap: 3rem; align-items: end; margin-bottom: 2rem; }
+  .machine-heading > p { max-width: 26rem; margin: 0; color: var(--home-muted); line-height: 1.85; }
   .machine-list { border-top: 1px solid var(--home-ink); }
   .machine-list details { border-bottom: 1px solid var(--home-line); }
-  .machine-list summary {
-    display: grid;
-    grid-template-columns: 4rem 1fr auto auto;
-    gap: 1rem;
-    align-items: center;
-    padding: 1.35rem 0;
-    cursor: pointer;
-    list-style: none;
-  }
+  .machine-list summary { display: grid; grid-template-columns: 4rem 1fr auto auto; gap: 1rem; align-items: center; padding: 1.25rem 0; cursor: pointer; list-style: none; }
   .machine-list summary::-webkit-details-marker { display: none; }
-  .machine-list summary::after {
-    content: '+';
-    color: var(--home-ink);
-    font-size: 1.5rem;
-    font-weight: 400;
-  }
+  .machine-list summary::after { content: '+'; color: var(--home-ink); font-size: 1.5rem; font-weight: 400; }
   .machine-list details[open] summary::after { content: '−'; }
-  .machine-no, .machine-status {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-  }
+  .machine-no, .machine-status { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; }
   .machine-no { color: var(--home-subtle); }
-  .machine-list summary strong {
-    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
-    font-weight: 600;
-    letter-spacing: 0.0015em;
-  }
-  .machine-status {
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-  }
+  .machine-list summary strong { font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; }
+  .machine-status { padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.75rem; }
   .machine-status.live { color: #fff; background: var(--home-ink); }
   .machine-status.progress { color: var(--home-muted); background: var(--surface-pri-soft); }
-  .machine-detail {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1rem;
-    padding: 0 0 1.5rem 5rem;
-  }
-  .machine-detail p {
-    max-width: 30rem;
-    margin: 0;
-    color: var(--home-muted);
-    line-height: 1.75;
-  }
-  .machine-detail a {
-    align-self: end;
-    border: 0;
-    color: var(--home-ink);
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
+  .machine-detail { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: 0 0 1.4rem 5rem; }
+  .machine-detail p { max-width: 30rem; margin: 0; color: var(--home-muted); line-height: 1.75; }
+  .machine-detail a { align-self: end; border: 0; color: var(--home-ink); font-size: 0.875rem; font-weight: 600; }
   .machine-detail a:hover { color: var(--home-subtle); }
 
-  /* flow — soft surface band */
-  .home-flow {
-    display: grid;
-    grid-template-columns: 0.6fr 1.4fr;
-    gap: 4rem;
-    background: var(--home-soft);
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
-    padding-inline: max(var(--page-gutter), calc((100vw - var(--container)) / 2));
-  }
-  .flow-line {
-    display: flex;
-    align-items: center;
-    align-self: center;
-    gap: 1rem;
-  }
-  .flow-line > div {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-  .flow-line span, .flow-line small {
-    font-size: 0.8125rem;
-    color: var(--home-subtle);
-  }
-  .flow-line strong { font-size: 1.1875rem; font-weight: 600; }
-  .flow-line i {
-    height: 1px;
-    flex: 1;
-    background: var(--home-ink);
-    position: relative;
-  }
-  .flow-line i::after {
-    content: '›';
-    position: absolute;
-    right: -0.1rem;
-    top: -0.8rem;
-    color: var(--home-ink);
-    font-size: 1.5rem;
-  }
-
-  /* contact */
   .home-contact { padding-bottom: 2rem; }
-  .contact-row {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-  .contact-button {
-    padding: 0.875rem 1.75rem;
-    background: var(--home-ink);
-    color: #fff !important;
-    border: 0;
-    border-radius: var(--radius);
-    font-size: 1rem;
-    font-weight: 500;
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-  .contact-button:hover {
-    background: #222;
-    transform: translateY(-1px);
-  }
+  .contact-row { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .contact-button { padding: 0.875rem 1.75rem; background: var(--home-ink); color: #fff !important; border: 0; border-radius: var(--radius); font-size: 1rem; font-weight: 500; transition: background 0.2s ease, transform 0.2s ease; }
+  .contact-button:hover { background: #222; transform: translateY(-1px); }
   .contact-button span { margin-left: 0.6rem; }
 
   @media (max-width: 700px) {
-    .home-hero { min-height: 66vh; padding-top: 2.5rem; }
+    .home-hero { min-height: 60vh; padding-top: 2.5rem; }
     .hero-art { right: -30vw; top: 8%; width: 90vw; opacity: 0.6; }
     .hero-bottom, .contact-row { align-items: start; flex-direction: column; }
-    .intro-grid, .home-flow { grid-template-columns: 1fr; gap: 2rem; }
-    .machine-heading { grid-template-columns: 1fr; gap: 1.5rem; }
+    .intro-grid, .machine-heading { grid-template-columns: 1fr; gap: 1.5rem; }
     .machine-list summary { grid-template-columns: 2.5rem 1fr auto auto; gap: 0.6rem; }
     .machine-status { font-size: 0.62rem; }
     .machine-detail { display: block; padding: 0 1rem 1.5rem 3.1rem; }
     .machine-detail a { display: inline-block; margin-top: 0.8rem; }
     .product-grid, .service-grid { grid-template-columns: 1fr; }
-    .service-card { min-height: 16rem; }
-    .flow-line { gap: 0.55rem; }
-    .flow-line strong { font-size: 1rem; }
-    .flow-line small { font-size: 0.68rem; }
+    .service-card { min-height: 15rem; }
   }
 </style>
 {{ end }}

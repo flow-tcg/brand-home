@@ -1,8 +1,9 @@
 ---
-title: "(주)플로우 서비스 현황"
-description: "(주)플로우의 공식 홈페이지, EFLOW 시스템, 모바일 앱, Cloudflare Workers·D1 및 API 서비스 운영 현황 대시보드입니다."
-keywords: ["(주)플로우 서비스 현황", "EFLOW", "Cloudflare Workers", "D1", "flow-brand"]
-date: 2026-08-22
+title: "(주)플로우 서비스 현황 | EFLOW·SPM GIS 운영 현황"
+description: "(주)플로우의 공식 홈페이지, 주요 고객사 연결, EFLOW 시스템, 모바일 앱, Cloudflare Workers·D1 및 API 서비스 운영 현황 대시보드입니다."
+keywords: ["(주)플로우 서비스 현황", "EFLOW", "SPM GIS", "SLU", "열수송관 누수감시 시스템", "Cloudflare Workers", "D1", "flow-brand"]
+date: 2026-12-24
+lastmod: 2026-12-24
 layout: "services-dashboard"
 type: "page"
 ---
@@ -83,11 +84,13 @@ Android      → Java API (Retrofit)
 D1 DB        → eflow 관리자 화면과 분리 운영되는 데이터 저장소
 ```
 
-## 주요 인물
+## 주요 인물 및 고객사 안내
 
 | 이름 | 역할 | 이메일 | 상태 |
 |------|------|--------|------|
-| 한경수 | (주)플로우 대표이사 | flow001@eflow.co.kr | 대표 |
+| 한경수 | (주)플로우 대표이사 | flow001@e-flow.co.kr | 대표 |
+
+- [주요 고객사 및 공식 홈페이지 연결](/clients/) — 한국지역난방공사·인천공항에너지·청라에너지·GS파워·휴세스 등
 
 ## 참고 문서
 
@@ -96,4 +99,4 @@ D1 DB        → eflow 관리자 화면과 분리 운영되는 데이터 저장�
 
 ---
 
-*최종 업데이트: 2026-08-22*
+*최종 업데이트: 2026-12-24*

@@ -1,16 +1,17 @@
 ---
-title: "열수송관 누수감시시스템 (EFLOW)"
-description: "(주)플로우 EFLOW — BLE 기반 FBL TP 측정 장비, 모바일 앱(flow-android, flow-ios), 관리자 SPA 및 Cloudflare Workers·D1·Spring Boot 연동 시스템 구조 문서입니다."
-keywords: ["EFLOW", "열수송관 누수 감시장치", "열배관 누수 감시장치", "무선통신 열수송관 누수 감시장치", "WLU", "열수송관 누수감시시스템", "FBL", "BLE", "SmartTP", "flow-android", "flow-ios", "Cloudflare Workers", "D1", "SPM GIS"]
+title: "열수송관 누수감시시스템(EFLOW·SPM GIS·SLU) 구조"
+description: "(주)플로우 EFLOW·SPM GIS·SLU·FBL BLE 열수송관 누수감시시스템 아키텍처 — 무선통신 열수송관 누수 감시장치(WLU 호환), 현장 측정 앱(flow-android·flow-ios), Cloudflare Workers·D1·Spring Boot 연동 구조입니다."
+keywords: ["EFLOW", "열수송관 누수 감시장치", "열수송관 누수감시 시스템", "열배관 누수 감시장치", "무선통신 열수송관 누수 감시장치", "WLU", "Wireless Leak Detection Unit", "SPM GIS", "Smart Pipeline Monitoring GIS", "SLU", "Smart Leakdetect Unit", "지역난방", "District Heating", "FBL", "BLE", "Bluetooth Low Energy", "LTE", "KCMVP", "SmartTP", "flow-android", "flow-ios", "Cloudflare Workers", "D1"]
 date: 2026-10-13
+lastmod: 2026-12-24
 layout: "page"
 type: "page"
 ---
 
 # 열수송관 누수감시시스템 (EFLOW) — 시스템 구조 문서
 
-> **작성일**: 2026-10-13
-> **작성 근거**: flow-tcg/flow 이슈 #1 — work-log.md 분석 + AGENTS.md 참조
+> **작성일**: 2026-10-13 · **갱신일**: 2026-12-24
+> **작성 근거**: flow-tcg/flow-context `system-structure-1.1.9.md` · [회사 소개 및 제품 라인업](/about/) · [주요 고객사](/clients/)
 > **대상 시스템**: (주)플로우 EFLOW — BLE 기반 TP(Temperature/Pressure) 측정 열수송관 누수감시시스템
 
 ---

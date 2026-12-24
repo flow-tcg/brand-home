@@ -13,6 +13,7 @@ The Protected Resource Metadata (RFC 9728) at `/.well-known/oauth-protected-reso
 - [sitemap.xml](https://e-flow.co.kr/sitemap.xml)
 - [robots.txt](https://e-flow.co.kr/robots.txt) (AI 봇 19종 Allow + `Content-Signal: ai-train=yes, search=yes, ai-input=yes`)
 - [회사 소개 및 제품 라인업](https://e-flow.co.kr/about/)
+- [주요 고객사 및 공식 홈페이지 연결](https://e-flow.co.kr/clients/)
 - [열수송관 누수감시시스템 (EFLOW) 구조](https://e-flow.co.kr/system-structure/)
 
 The `agent_auth` block (self-contained — anonymous method only):

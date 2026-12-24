@@ -5,30 +5,35 @@
     <meta name="google-site-verification" content="jGcdOT07rvhqsi_WGBcM4TapGl2LkPWbNBA3lQEfqtE" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     {{- $siteBase := strings.TrimRight "/" .Site.BaseURL -}}
-    {{- $pageTitle := cond .IsHome (printf "%s — 열수송관 누수감시 시스템 전문 기업" .Site.Title) (printf "%s | %s" .Title .Site.Title) -}}
+    {{- $siteTitle := .Site.Title -}}
+    {{- $homeTitle := "(주)플로우 | 열수송관 누수 감시장치·열배관 누수감시 시스템 (SPM GIS·SLU·TP GUARD)" -}}
+    {{- $pageTitle := cond .IsHome $homeTitle (printf "%s | %s" (.Title | default "페이지를 찾을 수 없습니다") .Site.Params.author) -}}
     {{- $pageDesc := .Description | default (cond (not (eq .Summary "")) (.Summary | plainify | truncate 160) .Site.Params.description) -}}
     {{- $pageKeywords := .Keywords | default .Site.Params.keywords -}}
-    {{- $canonicalURL := .Permalink -}}
+    {{- $canonicalURL := .Permalink | default (printf "%s/404.html" $siteBase) -}}
     {{- $logoURL := printf "%s/images/flow-logo.png" $siteBase -}}
     {{- $ogImageURL := printf "%s/images/og-image.png" $siteBase -}}
-    <title>{{ block "title" . }}{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}</title>
+    <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDesc }}" />
     <meta name="keywords" content="{{ delimit $pageKeywords ", " }}" />
     <link rel="canonical" href="{{ $canonicalURL }}" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {{- if ne .Kind "404" -}}
+    <link rel="alternate" type="text/markdown" href="{{ if .IsHome }}/index.md{{ else }}{{ .RelPermalink }}index.md{{ end }}" title="{{ .Title }} (Markdown)" />
+    {{- end -}}
+    <meta name="robots" content="{{ if eq .Kind "404" }}noindex, follow{{ else }}index, follow, max-image-preview:large{{ end }}" />
     <meta name="theme-color" content="#ffffff" />
 
     <!-- Open Graph -->
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
-    <meta property="og:site_name" content="{{ .Site.Title }}" />
+    <meta property="og:site_name" content="{{ .Site.Params.author }}" />
     <meta property="og:title" content="{{ $pageTitle }}" />
     <meta property="og:description" content="{{ $pageDesc }}" />
     <meta property="og:url" content="{{ $canonicalURL }}" />
     <meta property="og:image" content="{{ $ogImageURL }}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="(주)플로우 — 열수송관 누수감시 시스템" />
+    <meta property="og:image:alt" content="(주)플로우 — 열수송관 누수 감시장치·열배관 누수감시 시스템 전문 기업" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -36,13 +41,14 @@
     <meta name="twitter:description" content="{{ $pageDesc }}" />
     <meta name="twitter:image" content="{{ $ogImageURL }}" />
 
-    <!-- AEO / SEO Structured Data (JSON-LD) — 홈 페이지 전용 -->
-    {{- if .IsHome -}}
+    <!-- AEO / SEO Structured Data (JSON-LD) -->
+    {{- if eq .Kind "404" -}}
+    {{- else -}}
     {{- $org := dict
       "@type" "Organization"
       "@id" (printf "%s/#organization" $siteBase)
       "name" "(주)플로우"
-      "alternateName" (slice "㈜플로우" "Flow Co., Ltd." "FLOW")
+      "alternateName" (slice "㈜플로우" "Flow Co., Ltd." "FLOW" "EFLOW")
       "url" (printf "%s/" $siteBase)
       "logo" (dict "@type" "ImageObject" "url" $logoURL "width" 633 "height" 183)
       "image" $ogImageURL
@@ -59,44 +65,85 @@
         "addressRegion" "경기도"
         "addressCountry" "KR"
       )
+      "contactPoint" (dict
+        "@type" "ContactPoint"
+        "telephone" "+82-31-8068-5055"
+        "email" .Site.Params.contactEmail
+        "contactType" "sales"
+        "areaServed" "KR"
+        "availableLanguage" (slice "ko" "en")
+      )
       "founder" (dict "@type" "Person" "name" "한경수" "jobTitle" "대표이사")
       "areaServed" (dict "@type" "Country" "name" "대한민국")
       "knowsAbout" (slice
         "열수송관"
+        "열수송관 누수 감시장치"
         "열수송관 누수감시 시스템"
+        "열배관 누수 감시장치"
         "열배관 누수감시"
+        "무선통신 열수송관 누수 감시장치"
         "무선열배관감시장치"
+        "WLU"
+        "Wireless Leak Detection Unit"
         "지역난방"
+        "District Heating"
+        "District Heating Pipeline Leak Detection Device"
+        "District Heating Pipeline Leak Monitoring System"
+        "Heat Pipe Leak Detection Device"
         "SPM GIS"
+        "Smart Pipeline Monitoring GIS"
         "SLU"
+        "Smart Leakdetect Unit"
+        "Smart Leak Detection Unit"
         "SLU Panel"
         "Pipe Guard"
         "FT-500"
         "TP GUARD"
+        "Test Point Panel Cover"
         "OpenGIS"
+        "Open Geographic Information System"
         "LTE"
+        "Long Term Evolution"
         "BLE"
+        "Bluetooth Low Energy"
         "KCMVP"
+        "Korea Cryptographic Module Validation Program"
+        "EFLOW"
+        "한국지역난방공사"
+        "인천공항에너지"
+        "청라에너지"
+        "GS파워"
+        "휴세스"
+        "지역난방안전"
       )
       "hasCredential" (slice
-        "KCMVP"
-        "ISO9001"
-        "ISO14001"
-        "MAIN-BIZ"
-        "PMS Level 3"
+        "KCMVP 한국지역난방공사 무선열수송관 누수감시장치 인증 (F202S, F204S)"
+        "ISO9001 품질경영시스템"
+        "ISO14001 환경경영시스템"
+        "MAIN-BIZ 경영혁신형 중소기업"
+        "PMS Level 3 생산성경영체제"
         "기술평가 T3"
+        "가족친화인증"
+        "직접생산확인"
+        "벤처기업확인"
+        "기업부설연구소 인정"
         "KC 인증"
+        "IP55 방수방진 시험성적서"
+        "디자인특허 제30-1277427호 (TP GUARD)"
+        "특허 제10-2062488호 (스마트 T/P 누수 자동감지)"
         "SKT 모뎀 인증"
+        "전자파 적합 인증"
       )
       "hasOfferCatalog" (dict
         "@type" "OfferCatalog"
-        "name" "열수송관 누수감시 시스템 제품 라인업"
+        "name" "열수송관 누수 감시장치 및 누수감시 시스템 라인업"
         "itemListElement" (slice
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SPM GIS" "alternateName" "Smart Pipeline Monitoring GIS" "description" "OpenGIS 기반 열수송관 누수감시 서버 — 컬러코드 주제도, 시설물·점검/보수 이력, 루프 추이 조회, 미전송 알람, 반응형 웹"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU" "alternateName" "Smart Leakdetect Unit" "description" "LTE(SKT)·BLE 기반 장수명 무선 열수송관 누수 측정장치 — 기존 WLU 호환, 750g 경량, MAGNETIC 탈부착, SURGE Protector 내장"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU Panel" "description" "SUS304 1종·IP55 지주형 침수방어·조립형 분리 보수 무선측정장치 판넬 — 단결정 태양전지 10~20W, 발주사 CI 레이저 각인"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "Pipe Guard" "alternateName" "FT-500" "description" "470g 초경량 휴대용 현장측정장치 — 대화면 TFT COLOR LCD, Type-C 충전, 1회 충전 약 300회 측정"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "TP GUARD" "alternateName" "Test Point Panel Cover" "description" "디자인특허(30-1277427) Test Point 패널 커버 — 한국지역난방공사 인증승인, 주물·SUS TP 시설물 및 보행자 보호"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SPM GIS" "alternateName" "Smart Pipeline Monitoring GIS" "description" "OpenGIS(Open Geographic Information System) 기반 열수송관·열배관 누수감시 서버 — 컬러코드 주제도, 국토부 SHP 다운로드, 시설물·점검/보수 이력, 통합 현황판, 실시간 SMS 경보, PC·태블릿·Mac·모바일 접속"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU" "alternateName" (slice "Smart Leakdetect Unit" "Smart Leak Detection Unit") "description" "LTE(SKT)·BLE 기반 초경량·장수명 무선통신 열수송관 누수 감시장치 — KCMVP 한국지역난방공사 단독 인증, 750g 경량, 16mA/h 초저전력(4~7개월 작동), 기존 WLU 완벽 호환, MAGNETIC 탈부착, 채널당 12초 이내 측정"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU Panel" "alternateName" "무선측정장치 판넬" "description" "SUS304 1종·IP55 방수방진 지주형 침수방어·조립형 분리 보수 무선측정장치 판넬 — 단결정 태양전지 10~20W, 12V 밀폐형 배터리, 발주사 CI 레이저 각인"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "Pipe Guard" "alternateName" "FT-500" "description" "470g 초경량·타사 대비 50% 콤팩트 사이즈 휴대용 현장측정장치 — 대화면 TFT COLOR LCD, Type-C 충전, 1회 충전 약 300회 측정"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "TP GUARD" "alternateName" (slice "Test Point Panel Cover" "TP COVER") "description" "디자인특허(30-1277427) 및 한국지역난방공사 인증승인 Test Point 판넬 커버 — 주물·SUS TP 시설물 및 보행자 보호, 한국지역난방공사 약 1,000개소 공급"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "EFLOW" "alternateName" "BLE 기반 TP 측정 IoT 시스템" "description" "현장 FBL 센서와 Android(SmartTP)·iOS 앱, 관리자 서버(Spring Boot·Cloudflare Workers/D1)를 BLE·클라우드로 연결해 온도·절연·누수 위치를 실시간 관리"))
         )
       )
       "sameAs" (slice "https://github.com/flow-tcg/flow-brand")
@@ -105,13 +152,17 @@
       "@type" "WebSite"
       "@id" (printf "%s/#website" $siteBase)
       "url" (printf "%s/" $siteBase)
-      "name" .Site.Title
+      "name" "(주)플로우"
+      "alternateName" "Flow Co., Ltd."
       "description" .Site.Params.description
       "inLanguage" "ko-KR"
       "publisher" (dict "@id" (printf "%s/#organization" $siteBase))
     -}}
+    {{- $pageType := "WebPage" -}}
+    {{- if and .File (eq .File.BaseFileName "about") }}{{ $pageType = "AboutPage" }}{{ end -}}
+    {{- if and .File (eq .File.BaseFileName "clients") }}{{ $pageType = "CollectionPage" }}{{ end -}}
     {{- $webpage := dict
-      "@type" "WebPage"
+      "@type" $pageType
       "@id" (printf "%s#webpage" $canonicalURL)
       "url" $canonicalURL
       "name" $pageTitle
@@ -121,7 +172,57 @@
       "about" (dict "@id" (printf "%s/#organization" $siteBase))
       "keywords" (delimit $pageKeywords ", ")
     -}}
-    {{- $jsonld := dict "@context" "https://schema.org" "@graph" (slice $org $website $webpage) -}}
+    {{- $graph := slice $org $website $webpage -}}
+    {{- if .IsHome -}}
+      {{- $faq := dict
+        "@type" "FAQPage"
+        "@id" (printf "%s/#faq" $siteBase)
+        "mainEntity" (slice
+          (dict "@type" "Question" "name" "기존 WLU 감시장치를 (주)플로우 SLU로 교체할 수 있나요?" "acceptedAnswer" (dict "@type" "Answer" "text" "네, SLU(Smart Leakdetect Unit)는 기존 WLU(Wireless Leak Detection Unit) 제품 및 판넬 결선과 완벽 호환되며 SURGE Protector를 내장해 기존 배선을 그대로 사용할 수 있습니다."))
+          (dict "@type" "Question" "name" "(주)플로우의 주요 기술 인증과 납품 고객사는 어디인가요?" "acceptedAnswer" (dict "@type" "Answer" "text" "한국지역난방공사 KCMVP 단독 인증, ISO9001·ISO14001, MAIN-BIZ, PMS Level 3, 기술평가 T3, TP GUARD 디자인특허(30-1277427)를 보유하고 있으며 한국지역난방공사, 인천공항에너지, 청라에너지, GS파워, 휴세스, 지역난방안전, 인천종합에너지, 내포그린에너지, 대륜발전 등에 공급·유지관리하고 있습니다."))
+          (dict "@type" "Question" "name" "SLU와 SPM GIS의 기술적 장점은 무엇인가요?" "acceptedAnswer" (dict "@type" "Answer" "text" "SLU는 750g 초경량·16mA/h 초저전력으로 소형 배터리·태양전지만으로 4~7개월 작동하며, LTE(SKT)·BLE 앱 제어와 채널당 12초 이내 측정을 지원합니다. SPM GIS는 OpenGIS 기반 컬러코드 주제도와 국토부 SHP 변환, PC·태블릿·모바일 무설치 접속을 제공합니다."))
+          (dict "@type" "Question" "name" "TP GUARD는 어떤 제품인가요?" "acceptedAnswer" (dict "@type" "Answer" "text" "TP GUARD(Test Point Panel Cover)는 디자인특허(30-1277427, 2024.12.31~2044.11.30)와 한국지역난방공사 인증승인을 받은 스테인리스 Test Point 판넬 커버로, 시설물과 보행자 보호를 위해 한국지역난방공사 약 1,000개소에 공급되었습니다."))
+        )
+      -}}
+      {{- $graph = $graph | append $faq -}}
+    {{- else -}}
+      {{- $crumb := dict
+        "@type" "BreadcrumbList"
+        "itemListElement" (slice
+          (dict "@type" "ListItem" "position" 1 "name" "홈" "item" (printf "%s/" $siteBase))
+          (dict "@type" "ListItem" "position" 2 "name" .Title "item" $canonicalURL)
+        )
+      -}}
+      {{- $graph = $graph | append $crumb -}}
+    {{- end -}}
+    {{- if and .File (eq .File.BaseFileName "clients") -}}
+      {{- $clientItems := slice
+        (dict "@type" "ListItem" "position" 1 "item" (dict "@type" "Organization" "name" "한국지역난방공사" "alternateName" "Korea District Heating Corporation" "url" "https://www.kdhc.co.kr"))
+        (dict "@type" "ListItem" "position" 2 "item" (dict "@type" "Organization" "name" "인천공항에너지(주)" "alternateName" "Incheon Airport Energy" "url" "https://www.iae.co.kr"))
+        (dict "@type" "ListItem" "position" 3 "item" (dict "@type" "Organization" "name" "청라에너지(주)" "alternateName" "Cheongna Energy" "url" "http://www.e-cheongna.co.kr"))
+        (dict "@type" "ListItem" "position" 4 "item" (dict "@type" "Organization" "name" "GS파워(주)" "alternateName" "GS Power" "url" "https://www.gspower.co.kr"))
+        (dict "@type" "ListItem" "position" 5 "item" (dict "@type" "Organization" "name" "(주)휴세스" "alternateName" "HUCES" "url" "https://www.huces.co.kr"))
+        (dict "@type" "ListItem" "position" 6 "item" (dict "@type" "Organization" "name" "(주)지역난방안전" "alternateName" "Korea District Heating Safety" "url" "https://www.kdhsc.co.kr"))
+        (dict "@type" "ListItem" "position" 7 "item" (dict "@type" "Organization" "name" "인천종합에너지(주)" "alternateName" "Incheon Total Energy" "url" "https://www.e-inteco.co.kr"))
+        (dict "@type" "ListItem" "position" 8 "item" (dict "@type" "Organization" "name" "내포그린에너지(주)" "alternateName" "Naepo Green Energy" "url" "http://www.npge.co.kr"))
+        (dict "@type" "ListItem" "position" 9 "item" (dict "@type" "Organization" "name" "대륜발전(주)" "alternateName" "Daeryun Power" "url" "https://www.daeryunpower.com"))
+        (dict "@type" "ListItem" "position" 10 "item" (dict "@type" "Organization" "name" "위드인천에너지(주)" "alternateName" "With Incheon Energy" "url" "https://www.withie.co.kr"))
+        (dict "@type" "ListItem" "position" 11 "item" (dict "@type" "Organization" "name" "춘천에너지(주)" "alternateName" "Chuncheon Energy" "url" "https://www.ccenergy.co.kr"))
+        (dict "@type" "ListItem" "position" 12 "item" (dict "@type" "Organization" "name" "무림파워텍(주)" "alternateName" "Moorim Powertech" "url" "http://www.moorimpowertech.co.kr"))
+        (dict "@type" "ListItem" "position" 13 "item" (dict "@type" "Organization" "name" "삼천리(주)" "alternateName" "Samchully" "url" "https://www.samchully.co.kr"))
+        (dict "@type" "ListItem" "position" 14 "item" (dict "@type" "Organization" "name" "부산환경공단" "alternateName" "Busan Environmental Corporation" "url" "https://www.beco.or.kr"))
+        (dict "@type" "ListItem" "position" 15 "item" (dict "@type" "Organization" "name" "서울에너지공사" "alternateName" "Seoul Energy Corporation" "url" "https://www.i-se.co.kr"))
+      -}}
+      {{- $clientList := dict
+        "@type" "ItemList"
+        "@id" (printf "%s/clients/#client-list" $siteBase)
+        "name" "(주)플로우 주요 고객사 및 공식 홈페이지"
+        "numberOfItems" 15
+        "itemListElement" $clientItems
+      -}}
+      {{- $graph = $graph | append $clientList -}}
+    {{- end -}}
+    {{- $jsonld := dict "@context" "https://schema.org" "@graph" $graph -}}
     <script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>
     {{- end -}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,22 +253,15 @@
         --container: 1170px;
         --radius: 8px;
       }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html {
-        overflow-y: scroll;
-        scrollbar-gutter: stable;
-        color-scheme: light;
-      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { overflow-y: scroll; overflow-x: hidden; scrollbar-gutter: stable; color-scheme: light; }
       body {
         font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         line-height: 1.6;
         color: var(--ink);
         background: var(--surface);
-        max-width: none;
+        max-width: 100%;
+        width: 100%;
         margin: 0 auto;
         padding: 0 var(--page-gutter);
         overflow-x: clip;
@@ -177,11 +271,9 @@
         text-decoration: none;
         transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
       }
-      a:hover {
-        color: var(--ink);
-      }
+      a:hover { color: var(--ink); }
 
-      /* ---------- Header (jydh style: white surface + hairline) ---------- */
+      /* ---------- Header ---------- */
       .site-header {
         max-width: none;
         margin: 0 calc(var(--page-gutter) * -1);
@@ -222,27 +314,10 @@
         min-height: 78px;
         padding: 1rem 0;
       }
-      .brand-mark {
-        display: inline-flex;
-        align-items: center;
-        border: 0;
-        line-height: 1;
-        flex-shrink: 0;
-      }
-      .brand-logo {
-        display: block;
-        width: auto;
-        height: 26px;
-      }
-      .brand-mark:hover {
-        opacity: 0.82;
-      }
-      .site-nav-links {
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-        margin-left: auto;
-      }
+      .brand-mark { display: inline-flex; align-items: center; border: 0; line-height: 1; flex-shrink: 0; }
+      .brand-logo { display: block; width: auto; height: 26px; }
+      .brand-mark:hover { opacity: 0.82; }
+      .site-nav-links { display: flex; align-items: center; gap: 0.35rem; margin-left: auto; }
       .site-nav-links a {
         border: 0;
         color: var(--ink);
@@ -252,9 +327,7 @@
         border-radius: 999px;
         line-height: 1.35;
       }
-      .site-nav-links a:hover {
-        background: var(--surface-pri-soft);
-      }
+      .site-nav-links a:hover { background: var(--surface-pri-soft); }
       .header-cta {
         border: 0;
         border-radius: 999px;
@@ -265,57 +338,19 @@
         font-weight: 600;
         flex-shrink: 0;
       }
-      .header-cta:hover {
-        background: var(--ink-secondary);
-        color: var(--surface) !important;
-        transform: translateY(-1px);
-      }
-      .header-cta span {
-        margin-left: 0.3rem;
-      }
+      .header-cta:hover { background: var(--ink-secondary); color: var(--surface) !important; transform: translateY(-1px); }
+      .header-cta span { margin-left: 0.3rem; }
 
       /* ---------- Typography ---------- */
-      main {
-        max-width: var(--container);
-        margin: 0 auto;
-      }
-      h1 {
-        font-size: clamp(2rem, 5vw, 3.25rem);
-        font-weight: 700;
-        margin-bottom: 1rem;
-        line-height: 1.2;
-        letter-spacing: -0.02em;
-        color: var(--ink);
-      }
-      h2 {
-        font-size: clamp(1.35rem, 2.5vw, 2.0625rem);
-        font-weight: 700;
-        margin-top: 2.5rem;
-        margin-bottom: 1rem;
-        line-height: 1.25;
-        letter-spacing: 0.0025em;
-        color: var(--ink);
-      }
-      h3 {
-        color: var(--ink);
-        font-weight: 700;
-      }
-      p {
-        margin-bottom: 1rem;
-        color: var(--muted);
-        font-size: 1rem;
-        letter-spacing: 0.005em;
-        line-height: 1.875;
-      }
-      ul {
-        list-style: none;
-        padding: 0;
-      }
-      li {
-        margin-bottom: 0.5rem;
-        padding: 0.5rem 0;
-        border-bottom: 1px solid var(--line);
-      }
+      main { max-width: var(--container); margin: 0 auto; }
+      h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; margin-bottom: 1rem; line-height: 1.22; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
+      h2 { font-size: clamp(1.35rem, 2.5vw, 2.0625rem); font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; line-height: 1.25; letter-spacing: 0.0025em; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
+      h3 { color: var(--ink); font-weight: 700; word-break: keep-all; overflow-wrap: break-word; }
+      p { margin-bottom: 1rem; color: var(--muted); font-size: 1rem; letter-spacing: 0.005em; line-height: 1.875; word-break: keep-all; overflow-wrap: break-word; }
+      td { word-break: keep-all; overflow-wrap: break-word; }
+      p { margin-bottom: 1rem; color: var(--muted); font-size: 1rem; letter-spacing: 0.005em; line-height: 1.875; }
+      ul { list-style: none; padding: 0; }
+      li { margin-bottom: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
       pre {
         background: var(--surface-soft);
         border: 1px solid var(--line);
@@ -326,19 +361,9 @@
         color: var(--ink);
         line-height: 1.7;
       }
-      code {
-        font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
-      }
-      img {
-        max-width: 100%;
-        height: auto;
-      }
-      blockquote {
-        margin: 1.5rem 0;
-        padding: 0.5rem 0 0.5rem 1.25rem;
-        border-left: 3px solid var(--ink);
-        color: var(--muted);
-      }
+      code { font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace; }
+      img { max-width: 100%; height: auto; }
+      blockquote { margin: 1.5rem 0; padding: 0.5rem 0 0.5rem 1.25rem; border-left: 3px solid var(--ink); color: var(--muted); }
       table {
         width: 100%;
         border-collapse: collapse;
@@ -355,45 +380,34 @@
         border-bottom: 1px solid var(--line);
         font-size: 0.94rem;
       }
-      th {
-        background: var(--surface-pri-soft);
-        color: var(--ink);
-        font-weight: 700;
-      }
-      td {
-        color: var(--muted);
-      }
-      ::selection {
-        color: var(--surface);
-        background: var(--ink);
-      }
+      th { background: var(--surface-pri-soft); color: var(--ink); font-weight: 700; }
+      td { color: var(--muted); }
+      ::selection { color: var(--surface); background: var(--ink); }
 
-      /* ---------- Content pages (about / android / dashboard / taxonomy) ---------- */
-      .about-page, .android-page, .services-dashboard, .taxonomy, .document-page {
-        color: var(--ink);
-      }
-      .about-page > header, .android-page > header, .services-dashboard > header, .taxonomy > h1, .document-page > header {
+      /* ---------- Content pages ---------- */
+      .about-page, .android-page, .services-dashboard, .clients-page, .taxonomy, .document-page { color: var(--ink); max-width: 100%; min-width: 0; }
+      .about-page > header, .android-page > header, .services-dashboard > header, .clients-page > header, .taxonomy > h1, .document-page > header {
         margin: 0 0 2.5rem;
         padding: clamp(2rem, 5vw, 3.5rem);
         background: var(--surface-soft);
         border: 1px solid var(--line);
         border-radius: var(--radius);
       }
-      .about-page > header h1, .android-page > header h1, .services-dashboard > header h1, .taxonomy > h1, .document-page > header h1 {
+      .about-page > header h1, .android-page > header h1, .services-dashboard > header h1, .clients-page > header h1, .taxonomy > h1, .document-page > header h1 {
         margin: 0 0 0.7rem;
         color: var(--ink);
-        font-size: clamp(2rem, 5vw, 3.25rem);
+        font-size: clamp(1.85rem, 4.2vw, 2.85rem);
         font-weight: 700;
         letter-spacing: -0.02em;
-        line-height: 1.2;
+        line-height: 1.25;
       }
-      .about-page > header p, .android-page > header p, .services-dashboard > header p, .document-page > header p {
+      .about-page > header p, .android-page > header p, .services-dashboard > header p, .clients-page > header p, .document-page > header p {
         position: relative;
-        max-width: 42rem;
+        max-width: 46rem;
         margin: 0;
         color: var(--muted);
         font-size: 1rem;
-        line-height: 1.875;
+        line-height: 1.8;
       }
       .document-kicker {
         margin: 0 0 0.75rem !important;
@@ -403,50 +417,49 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
       }
-      .about-page > :not(header), .android-page > :not(header), .services-dashboard > :not(header), .taxonomy > :not(h1), .document-page > :not(header) {
-        max-width: 52rem;
+      .about-page > :not(header), .android-page > :not(header), .services-dashboard > :not(header), .clients-page > :not(header), .taxonomy > :not(h1), .document-page > :not(header) {
+        max-width: 56rem;
+        min-width: 0;
       }
-      .about-page h2, .android-page h2, .services-dashboard h2, .taxonomy h2, .document-page h2 {
+      .about-page h2, .android-page h2, .services-dashboard h2, .clients-page h2, .taxonomy h2, .document-page h2 {
         margin: 2.5rem 0 1rem;
         color: var(--ink);
         font-size: clamp(1.35rem, 2.5vw, 1.5rem);
         font-weight: 700;
         letter-spacing: 0.0025em;
       }
-      .about-page h3, .android-page h3, .services-dashboard h3, .document-page h3 {
+      .about-page h3, .android-page h3, .services-dashboard h3, .clients-page h3, .document-page h3 {
         margin-top: 1.75rem;
         color: var(--ink);
         font-size: 1.125rem;
         font-weight: 600;
       }
-      .about-page p, .android-page p, .services-dashboard p, .taxonomy p, .document-page p,
-      .about-page li, .android-page li, .services-dashboard li, .taxonomy li, .document-page li {
+      .about-page p, .android-page p, .services-dashboard p, .clients-page p, .taxonomy p, .document-page p,
+      .about-page li, .android-page li, .services-dashboard li, .clients-page li, .taxonomy li, .document-page li {
         color: var(--muted);
-        line-height: 1.875;
+        line-height: 1.8;
       }
-      .about-page a, .android-page a, .services-dashboard a, .taxonomy a, .document-page a {
+      .about-page a, .android-page a, .services-dashboard a, .clients-page a, .taxonomy a, .document-page a {
         color: var(--ink);
         border-bottom: 1px solid var(--line-strong);
       }
-      .about-page a:hover, .android-page a:hover, .services-dashboard a:hover, .taxonomy a:hover, .document-page a:hover {
+      .about-page a:hover, .android-page a:hover, .services-dashboard a:hover, .clients-page a:hover, .taxonomy a:hover, .document-page a:hover {
         border-color: var(--ink);
       }
-      .about-page ul, .android-page ul, .services-dashboard ul, .taxonomy ul, .document-page ul {
-        list-style: none;
-      }
-      .about-page li, .android-page li, .services-dashboard li, .taxonomy li, .document-page li {
+      .about-page ul, .android-page ul, .services-dashboard ul, .clients-page ul, .taxonomy ul, .document-page ul { list-style: none; }
+      .about-page li, .android-page li, .services-dashboard li, .clients-page li, .taxonomy li, .document-page li {
         margin-bottom: 0.6rem;
-        padding: 0.9rem 1.1rem;
+        padding: 0.85rem 1.1rem;
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: var(--radius);
       }
-      .about-page footer, .android-page footer, .services-dashboard footer {
+      .about-page footer, .android-page footer, .services-dashboard footer, .clients-page footer {
         margin-top: 3rem;
         padding-top: 1.25rem;
         border-top: 1px solid var(--line);
       }
-      .about-page footer p, .android-page footer p, .services-dashboard footer p {
+      .about-page footer p, .android-page footer p, .services-dashboard footer p, .clients-page footer p {
         color: var(--subtle);
         font-size: 0.8125rem;
       }
@@ -456,11 +469,119 @@
         border: 1px solid var(--line);
         border-radius: var(--radius);
       }
-      .services-dashboard header p:last-of-type {
-        margin-top: 0.75rem;
-        color: var(--subtle);
-        font-size: 0.8125rem;
+      .services-dashboard header p:last-of-type { margin-top: 0.75rem; color: var(--subtle); font-size: 0.8125rem; }
+
+      /* ---------- Reusable Client / Tech / FAQ Cards ---------- */
+      .client-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
       }
+      .client-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        min-width: 0;
+        max-width: 100%;
+        padding: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      }
+      .client-card:hover {
+        border-color: #222;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+      }
+      .client-card-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .client-name {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--ink);
+        border: 0 !important;
+      }
+      .client-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .client-domain {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--subtle);
+        white-space: nowrap;
+      }
+      .client-en {
+        font-size: 0.8125rem;
+        color: var(--subtle);
+        font-weight: 500;
+      }
+      .client-desc {
+        margin: 0.25rem 0 0 !important;
+        font-size: 0.875rem !important;
+        line-height: 1.6 !important;
+        color: var(--muted) !important;
+      }
+      .client-link-btn {
+        margin-top: auto;
+        padding-top: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--ink) !important;
+        border: 0 !important;
+      }
+      .client-link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .tech-card {
+        padding: 1.25rem;
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      .tech-card-tag {
+        display: inline-block;
+        margin-bottom: 0.5rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--subtle);
+      }
+      .tech-card h3 { margin: 0 0 0.45rem !important; font-size: 1.02rem !important; color: var(--ink); }
+      .tech-card p { margin: 0 !important; font-size: 0.875rem !important; line-height: 1.65 !important; }
+      .faq-list { display: grid; gap: 0.85rem; margin: 1.5rem 0; }
+      .faq-item {
+        padding: 1.2rem 1.35rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      .faq-item h3 { margin: 0 0 0.45rem !important; font-size: 1.02rem !important; }
+      .faq-item p { margin: 0 !important; font-size: 0.92rem !important; }
+      .inline-link-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        margin: 1rem 0 1.5rem;
+      }
+      .inline-link-strip a {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--line-strong) !important;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        background: var(--surface);
+      }
+      .inline-link-strip a:hover { background: var(--surface-pri-soft); border-color: var(--ink) !important; }
 
       /* ---------- Android download hero ---------- */
       .android-page .download-hero {
@@ -471,21 +592,8 @@
         margin: 2rem 0;
         text-align: center;
       }
-      .android-page .download-hero .version-label {
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0.7;
-        margin-bottom: 0.5rem;
-      }
-      .android-page .download-hero .version-number {
-        font-size: clamp(3rem, 8vw, 4.5rem);
-        font-weight: 700;
-        line-height: 1;
-        letter-spacing: -0.02em;
-        margin-bottom: 1.75rem;
-      }
+      .android-page .download-hero .version-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.5rem; }
+      .android-page .download-hero .version-number { font-size: clamp(3rem, 8vw, 4.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; margin-bottom: 1.75rem; }
       .android-page .download-btn {
         display: inline-flex;
         flex-direction: column;
@@ -498,30 +606,13 @@
         padding: 1.1rem 2.5rem;
         transition: transform 0.2s ease, background 0.2s ease;
       }
-      .android-page .download-btn:hover {
-        transform: translateY(-1px);
-        background: var(--surface-pri-soft);
-      }
-      .download-btn .btn-label {
-        font-size: 1.05rem;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-      }
-      .download-btn .btn-meta {
-        font-size: 0.75rem;
-        opacity: 0.6;
-      }
-      .download-hero .download-note {
-        margin: 1.25rem 0 0;
-        font-size: 0.8125rem;
-        opacity: 0.6;
-        color: var(--surface);
-      }
-      .android-page .Content .download-btn {
-        display: none;
-      }
+      .android-page .download-btn:hover { transform: translateY(-1px); background: var(--surface-pri-soft); }
+      .download-btn .btn-label { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; }
+      .download-btn .btn-meta { font-size: 0.75rem; opacity: 0.6; }
+      .download-hero .download-note { margin: 1.25rem 0 0; font-size: 0.8125rem; opacity: 0.6; color: var(--surface); }
+      .android-page .Content .download-btn { display: none; }
 
-      /* ---------- Footer (jydh facwa-footer style) ---------- */
+      /* ---------- Footer ---------- */
       .site-footer {
         max-width: none;
         margin: 5rem calc(var(--page-gutter) * -1) 0;
@@ -537,57 +628,15 @@
         grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
         padding: 80px 0 64px;
       }
-      .footer-brand .brand-logo {
-        height: 28px;
-      }
-      .footer-prompt {
-        margin: 1.5rem 0 0;
-        color: var(--footer-text);
-        font-size: clamp(1.5rem, 3vw, 2rem);
-        font-weight: 700;
-        line-height: 1.3;
-        letter-spacing: -0.02em;
-      }
-      .footer-prompt em {
-        color: var(--footer-muted);
-        font-style: normal;
-      }
-      .footer-brand p {
-        margin: 1rem 0 0;
-        max-width: 330px;
-        color: var(--footer-muted);
-        font-size: 0.875rem;
-        line-height: 1.7;
-      }
-      .footer-grid {
-        display: grid;
-        gap: 2.5rem 3.5rem;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-content: start;
-      }
-      .footer-grid strong {
-        display: block;
-        margin-bottom: 1.25rem;
-        color: var(--footer-text);
-        font-size: 1rem;
-        font-weight: 600;
-      }
-      .footer-grid a {
-        display: block;
-        margin-top: 0.6rem;
-        border: 0;
-        color: var(--footer-muted);
-        font-size: 0.9375rem;
-        line-height: 1.7;
-      }
-      .footer-grid a:hover {
-        color: var(--surface);
-      }
-      .footer-meta {
-        margin: 0;
-        color: var(--footer-muted);
-        font-size: 0.8125rem;
-      }
+      .footer-brand .brand-logo { height: 28px; }
+      .footer-prompt { margin: 1.5rem 0 0; color: var(--footer-text); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+      .footer-prompt em { color: var(--footer-muted); font-style: normal; }
+      .footer-brand p { margin: 1rem 0 0; max-width: 330px; color: var(--footer-muted); font-size: 0.875rem; line-height: 1.7; }
+      .footer-grid { display: grid; gap: 2.5rem 3.5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; }
+      .footer-grid strong { display: block; margin-bottom: 1.25rem; color: var(--footer-text); font-size: 1rem; font-weight: 600; }
+      .footer-grid a { display: block; margin-top: 0.6rem; border: 0; color: var(--footer-muted); font-size: 0.9375rem; line-height: 1.7; }
+      .footer-grid a:hover { color: var(--surface); }
+      .footer-meta { margin: 0; color: var(--footer-muted); font-size: 0.8125rem; }
       .footer-bottom {
         max-width: var(--container);
         margin: 0 auto;
@@ -597,54 +646,26 @@
         border-top: 1px solid var(--footer-divider);
         padding: 1.75rem 0 2rem;
       }
-      .footer-bottom p, .footer-bottom a {
-        margin: 0;
-        border: 0;
-        color: var(--footer-muted);
-        font-size: 0.8125rem;
-        line-height: 1.6;
-      }
-      .footer-bottom a:hover {
-        color: var(--surface);
-      }
+      .footer-bottom p, .footer-bottom a { margin: 0; border: 0; color: var(--footer-muted); font-size: 0.8125rem; line-height: 1.6; }
+      .footer-bottom a:hover { color: var(--surface); }
 
-      /* ---------- Responsive: header / footer / body ---------- */
+      /* ---------- Responsive ---------- */
       @media (max-width: 900px) {
-        .site-nav {
-          min-height: 70px;
-          gap: 0.75rem;
-          padding: 0.85rem 0;
-        }
+        .site-nav { min-height: 70px; gap: 0.75rem; padding: 0.85rem 0; }
         .site-nav-links { gap: 0.1rem; }
         .site-nav-links a { padding: 0.5rem 0.65rem; font-size: 0.875rem; }
         .header-cta { padding: 0.55rem 1rem; font-size: 0.8rem; }
-        .site-footer-inner {
-          grid-template-columns: 1fr;
-          gap: 3rem;
-          padding-top: 56px;
-          padding-bottom: 48px;
-        }
-        .footer-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
+        .site-footer-inner { grid-template-columns: 1fr; gap: 3rem; padding-top: 56px; padding-bottom: 48px; }
+        .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .client-grid, .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       @media (max-width: 640px) {
         :root { --page-gutter: 1.25rem; }
-
-        /* header → 2 rows: brand + CTA / scrollable menu */
         .site-header-top { font-size: 0.6rem; }
         .site-header-top span:last-child { display: none; }
-        .site-nav {
-          gap: 0.5rem;
-          min-height: 0;
-          padding: 0.75rem 0 0;
-        }
+        .site-nav { gap: 0.5rem; min-height: 0; padding: 0.75rem 0 0; }
         .brand-logo { height: 22px; }
-        .header-cta {
-          margin-left: auto;
-          padding: 0.5rem 0.95rem;
-          font-size: 0.78rem;
-        }
+        .header-cta { margin-left: auto; padding: 0.5rem 0.95rem; font-size: 0.78rem; }
         .site-nav-links {
           order: 3;
           width: 100%;
@@ -659,66 +680,42 @@
         }
         .site-nav-links::-webkit-scrollbar { display: none; }
         .site-nav-links a { font-size: 0.85rem; padding: 0.5rem 0.7rem; }
-
-        /* body typography */
-        h1 { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+        h1 { font-size: clamp(1.7rem, 7.2vw, 2.3rem); }
         h2 { font-size: 1.35rem; margin-top: 2rem; }
         p, li { font-size: 0.95rem; }
-
-        /* content pages */
-        .about-page > header, .android-page > header, .services-dashboard > header,
-        .taxonomy > h1, .document-page > header {
-          padding: 1.5rem;
-          margin-bottom: 2rem;
-        }
-        .about-page li, .android-page li, .services-dashboard li,
-        .taxonomy li, .document-page li {
-          padding: 0.75rem 0.9rem;
-        }
+        .about-page > header, .android-page > header, .services-dashboard > header, .clients-page > header,
+        .taxonomy > h1, .document-page > header { padding: 1.5rem; margin-bottom: 2rem; }
+        .about-page li, .android-page li, .services-dashboard li, .clients-page li,
+        .taxonomy li, .document-page li { padding: 0.75rem 0.9rem; }
         .services-dashboard section { padding: 1.1rem; }
         .android-page .download-hero { padding: 2rem 1.25rem; }
         .android-page .download-btn { width: 100%; max-width: 320px; }
-        .about-page table, .android-page table, .services-dashboard table,
-        .taxonomy table, .document-page table {
-          display: block;
-          overflow-x: auto;
-        }
+        .about-page table, .android-page table, .services-dashboard table, .clients-page table,
+        .taxonomy table, .document-page table { display: block; overflow-x: auto; }
         pre { font-size: 0.85rem; }
-
-        /* footer */
+        .client-grid, .tech-grid { grid-template-columns: 1fr; }
         .site-footer { margin-top: 3.5rem; }
-        .site-footer-inner {
-          gap: 2.5rem;
-          padding-top: 40px;
-          padding-bottom: 32px;
-        }
+        .site-footer-inner { gap: 2.5rem; padding-top: 40px; padding-bottom: 32px; }
         .footer-prompt { font-size: 1.35rem; }
-        .footer-grid {
-          grid-template-columns: 1fr;
-          gap: 2rem;
-        }
-        .footer-bottom {
-          flex-direction: column;
-          gap: 0.5rem;
-          padding-top: 1.25rem;
-          padding-bottom: 1.75rem;
-        }
+        .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+        .footer-bottom { flex-direction: column; gap: 0.5rem; padding-top: 1.25rem; padding-bottom: 1.75rem; }
       }
     </style>
   </head>
   <body>
     <header class="site-header">
       <div class="site-header-top">
-        <span>FLOW / FIELD SYSTEMS</span>
-        <span>현장과 운영을 잇는 기술</span>
+        <span>FLOW / DISTRICT HEATING LEAK MONITORING</span>
+        <span>열수송관·열배관 누수 감시장치 전문 기업</span>
       </div>
       <nav class="site-nav" aria-label="주요 메뉴">
-        <a class="brand-mark" href="/" aria-label="(주)플로우">
-          <img src="/images/flow-logo.png" alt="(주)플로우" class="brand-logo" width="633" height="183">
+        <a class="brand-mark" href="/" aria-label="(주)플로우 홈">
+          <img src="/images/flow-logo.png" alt="(주)플로우 — 열수송관 누수 감시장치·열배관 누수감시 시스템" class="brand-logo" width="633" height="183">
         </a>
         <div class="site-nav-links">
           <a href="/">홈</a>
           <a href="/about/">소개</a>
+          <a href="/clients/">고객사</a>
           <a href="/android/">어플리케이션</a>
         </div>
         <a class="header-cta" href="/about/">플로우 알아보기 <span>↗</span></a>
@@ -728,34 +725,44 @@
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div class="footer-brand">
-          <a class="brand-mark" href="/" aria-label="(주)플로우">
-            <img src="/images/flow-logo-white.png" alt="(주)플로우" class="brand-logo" width="633" height="183">
+          <a class="brand-mark" href="/" aria-label="(주)플로우 홈">
+            <img src="/images/flow-logo-white.png" alt="(주)플로우 Flow Co., Ltd." class="brand-logo" width="633" height="183">
           </a>
           <p class="footer-prompt">좋은 기술은<br><em>흐름을 바꿉니다.</em></p>
-          <p>현장의 데이터와 사람의 일을 연결하는 서비스를 만듭니다.</p>
+          <p>(주)플로우(Flow Co., Ltd.)는 열수송관·열배관 누수 감시장치와 지역난방 누수감시 시스템을 원스톱으로 제공합니다.</p>
         </div>
         <div class="footer-grid">
           <div>
             <strong>EXPLORE</strong>
-            <a href="/#machine">Machine</a>
-            <a href="/system-structure/">시스템 구조</a>
-            <a href="/android/">Android 앱</a>
+            <a href="/about/">(주)플로우 소개·기술 사양</a>
+            <a href="/clients/">주요 고객사·공식 홈페이지</a>
+            <a href="/#why-flow">경쟁사 대비 기술 장점</a>
+            <a href="/#machine">운영 시스템</a>
+            <a href="/system-structure/">EFLOW 시스템 구조</a>
+            <a href="/android/">Android 앱(SmartTP)</a>
           </div>
           <div>
-            <strong>ABOUT</strong>
-            <a href="/about/">(주)플로우 소개</a>
+            <strong>CLIENTS &amp; PRODUCTS</strong>
+            <a href="/clients/">한국지역난방공사·인천공항에너지·청라에너지</a>
+            <a href="https://www.kdhc.co.kr" target="_blank" rel="noopener external">한국지역난방공사 ↗</a>
+            <a href="https://www.iae.co.kr" target="_blank" rel="noopener external">인천공항에너지 ↗</a>
+            <a href="http://www.e-cheongna.co.kr" target="_blank" rel="noopener external">청라에너지 ↗</a>
+            <a href="https://www.gspower.co.kr" target="_blank" rel="noopener external">GS파워 ↗</a>
+            <a href="https://www.huces.co.kr" target="_blank" rel="noopener external">휴세스 ↗</a>
+          </div>
+          <div>
+            <strong>CONTACT &amp; LINKS</strong>
+            <a href="mailto:flow001@e-flow.co.kr">flow001@e-flow.co.kr</a>
+            <a href="tel:03180685055">031-8068-5055</a>
             <a href="/services-dashboard/">서비스 현황</a>
-            <a href="mailto:flow001@eflow.co.kr">문의하기</a>
-          </div>
-          <div>
-            <strong>FOLLOW THE FLOW</strong>
+            <a href="/llms.txt">llms.txt (AI 안내)</a>
             <a href="https://github.com/flow-tcg/flow-brand">GitHub ↗</a>
-            <p class="footer-meta">&copy; 2027 (주)플로우</p>
+            <p class="footer-meta">&copy; 2027 (주)플로우 · Flow Co., Ltd.</p>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2027 (주)플로우 · FLOW / FIELD SYSTEMS</p>
+        <p>&copy; 2027 (주)플로우 · 열수송관 누수 감시장치 · 열배관 누수감시 시스템 · 지역난방</p>
         <p><a href="https://e-flow.co.kr">e-flow.co.kr</a></p>
       </div>
     </footer>

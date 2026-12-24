@@ -1,14 +1,22 @@
 {{ define "main" }}
-<div class="about-page">
+<article class="about-page">
   <header>
+    <p class="document-kicker">ABOUT FLOW CO., LTD. · SINCE 2019</p>
     <h1>{{ .Title }}</h1>
     <p>{{ .Description }}</p>
   </header>
 
+  <div class="inline-link-strip" aria-label="바로가기">
+    <a href="/#why-flow">기술 장점</a>
+    <a href="/clients/">주요 고객사·공식 홈페이지</a>
+    <a href="/system-structure/">EFLOW 시스템 구조</a>
+    <a href="/android/">Android 앱 다운로드</a>
+  </div>
+
   {{ .Content }}
 
   <footer>
-    <p>이 페이지는 사람과 agents 모두가 읽을 수 있도록 설계되었습니다.</p>
+    <p>(주)플로우(Flow Co., Ltd.) · 열수송관 누수 감시장치·열배관 누수감시 시스템 전문 기업 · 이 페이지는 사람과 AI 검색엔진 모두가 읽을 수 있도록 설계되었습니다.</p>
   </footer>
-</div>
+</article>
 {{ end }}

@@ -1,6 +1,6 @@
-title: (주)플로우
+title: (주)플로우 | 열수송관 누수 감시장치·열배관 누수감시 시스템
 baseURL: https://e-flow.co.kr
-description: "(주)플로우는 열수송관 누수감시 시스템(SPM GIS, SLU, Pipe Guard, TP GUARD)을 개발·생산·납품·설치·A/S 원스톱으로 제공하는 전문 기업입니다."
+description: "(주)플로우(Flow Co., Ltd.)는 KCMVP 인증·WLU 완벽 호환 무선통신 열수송관 누수 감시장치(SLU), 열배관 누수 감시장치, SPM GIS 누수감시 서버, Pipe Guard FT-500, TP GUARD, EFLOW를 개발·생산·납품·설치·A/S 원스톱으로 제공하는 지역난방 누수감시 전문 기업입니다."
 
 locale: ko-kr
 defaultContentLanguage: ko
@@ -9,6 +9,10 @@ hasCJKLanguage: true
 pagination:
   pagerSize: 16
 enableRobotsTXT: true
+disableKinds:
+  - taxonomy
+  - term
+  - RSS
 
 markup:
   goldmark:
@@ -38,10 +42,13 @@ languages:
         - name: 소개
           pageRef: /about
           weight: 4
+        - name: 고객사
+          pageRef: /clients
+          weight: 5
 
 params:
   author: (주)플로우
-  description: "(주)플로우는 열수송관 누수감시 시스템(SPM GIS, SLU, Pipe Guard, TP GUARD)을 개발·생산·납품·설치·A/S 원스톱으로 제공하는 전문 기업입니다."
+  description: "(주)플로우(Flow Co., Ltd.)는 KCMVP 인증·WLU 완벽 호환 무선통신 열수송관 누수 감시장치(SLU), 열배관 누수 감시장치, SPM GIS 누수감시 서버, Pipe Guard FT-500, TP GUARD, EFLOW를 개발·생산·납품·설치·A/S 원스톱으로 제공하는 지역난방 누수감시 전문 기업입니다."
   contactEmail: "flow001@e-flow.co.kr"
   phone: "031-8068-5055"
   fax: "031-8068-5056"
@@ -57,17 +64,24 @@ params:
     - "무선통신 열수송관 누수 감시장치"
     - "무선열배관감시장치"
     - "WLU"
+    - "Wireless Leak Detection Unit"
     - "지역난방"
+    - "District Heating"
     - "SPM GIS"
+    - "Smart Pipeline Monitoring GIS"
     - "SLU"
     - "Smart Leakdetect Unit"
+    - "Smart Leak Detection Unit"
+    - "SLU Panel"
     - "Pipe Guard"
     - "FT-500"
     - "TP GUARD"
+    - "Test Point Panel Cover"
     - "OpenGIS"
     - "LTE"
     - "BLE"
     - "KCMVP"
+    - "EFLOW"
 
 # Markdown for Agents — Accept: text/markdown 콘텐츠 협상용 마크다운 출력 (#8)
 outputFormats:
@@ -81,5 +95,3 @@ outputs:
   home: [HTML, MARKDOWN]
   page: [HTML, MARKDOWN]
   section: [HTML, MARKDOWN]
-  taxonomy: [HTML, MARKDOWN]
-  term: [HTML, MARKDOWN]
